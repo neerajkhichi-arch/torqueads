@@ -19,6 +19,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .flow .st .msi{color:var(--accent)}
 .flow .st b{font-size:13.5px;font-weight:500}
 .flow .st span{font-size:12.5px;color:var(--ink-2)}
+.opt.soon{opacity:.6;cursor:default;background:var(--sunk)}.opt.soon .soontag{margin-left:auto;font-size:11px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
 .fneed{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
 .fneed>div{flex:1}.fneed small{display:block;color:var(--ink-2);font-size:12px}
 .up{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -72,7 +73,8 @@ const CH = {
   meta:   {name:'Meta',              icon:'diversity_3',   desc:'Facebook and Instagram via Custom Audiences built from the same consented cohorts.', color:'var(--c3)'},
   network:{name:'Publisher network', icon:'hub',           desc:'Partner blogs and sites running the Torque tag, plus the open exchange via OpenRTB.', color:'var(--c4)'},
 };
-const CH_ORDER = ['owned','youtube','meta','network'];
+const CH_ORDER = ['youtube','meta','owned','network'];
+const LIVE_CH = ['youtube','meta'];   // Torque sites and the publisher network come in a later phase
 const OFFSITE = {
   consent:.58,        // share of cohort users who consented to off-site ad personalisation
   identifiable:.46,   // share with a hashed email / phone on file (logged-in, lead, app)
@@ -115,12 +117,16 @@ const chTag = ch => `<span class="chtag"><span class="msi" style="color:${CH[ch]
 
 /* ---------- existing sample campaigns get channels ---------- */
 const CH_SEED = {
-  'C-1041':{channels:['owned','youtube'], split:{owned:65,youtube:35}},
-  'C-1042':{channels:['owned','meta','network'], split:{owned:50,meta:30,network:20}, net:{cats:['Auto','Tech'],exchange:false,safety:'strict'}},
-  'C-1044':{channels:['owned','youtube','meta'], split:{owned:50,youtube:30,meta:20}},
-  'C-1045':{channels:['owned','network'], split:{owned:60,network:40}, net:{cats:['Auto','Finance','News'],exchange:true,safety:'standard'}},
+  'C-1041':{channels:['youtube','meta'], split:{youtube:60,meta:40}},
+  'C-1042':{channels:['meta'], split:{meta:100}},
+  'C-1043':{channels:['meta'], split:{meta:100}},
+  'C-1044':{channels:['youtube','meta'], split:{youtube:50,meta:50}},
+  'C-1045':{channels:['meta'], split:{meta:100}},
+  'C-1046':{channels:['youtube'], split:{youtube:100}, yt:{formats:['instream','shorts']}},
+  'C-1047':{channels:['meta'], split:{meta:100}},
+  'C-1039':{channels:['youtube','meta'], split:{youtube:40,meta:60}},
 };
-CAMPAIGNS.forEach(c=>{ Object.assign(c, {channels:['owned'], split:{owned:100}, yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']}, net:{cats:['Auto'],exchange:false,safety:'strict'}}, CH_SEED[c.id]||{}); });
+CAMPAIGNS.forEach(c=>{ Object.assign(c, {channels:['youtube','meta'], split:{youtube:50,meta:50}, yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']}, net:{cats:['Auto'],exchange:false,safety:'strict'}}, CH_SEED[c.id]||{}); });
 
 /* ---------- reach & forecast per channel ---------- */
 const cohortPool = aud => estimateAudience(aud, ['cd','bd','zw']).users;
@@ -179,15 +185,15 @@ function ga4Card(d){ const g = ga4State(d); const sites = (d.sites?.length? d.si
 WIZ[1] = 'Channels';
 const _newDraft = newDraft;
 newDraft = (extra={}) => Object.assign(_newDraft({}), {
-  channels:['owned','youtube'], split:{owned:60,youtube:25,meta:0,network:15},
+  channels:['youtube','meta'], split:{youtube:55,meta:45},
   yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']},
   net:{cats:['Auto','Finance'], exchange:false, safety:'strict'}, offsite:{headline:'', primary:'Built for every road. Book a test drive at your nearest dealer.'} }, extra);
-function ensureDraftChannels(d){ d.channels ||= ['owned']; d.split ||= {owned:100}; d.yt ||= {formats:['instream']}; d.meta ||= {platforms:['fb','ig'],placements:['feed']}; d.net ||= {cats:['Auto'],exchange:false,safety:'strict'}; d.offsite ||= {primary:''};
+function ensureDraftChannels(d){ d.channels = (d.channels||[]).filter(c=>LIVE_CH.includes(c)); if (!d.channels.length) d.channels = LIVE_CH.slice(); d.split ||= {owned:100}; d.yt ||= {formats:['instream']}; d.meta ||= {platforms:['fb','ig'],placements:['feed']}; d.net ||= {cats:['Auto'],exchange:false,safety:'strict'}; d.offsite ||= {primary:''};
   d.channels.forEach(ch=>{ if (!(+d.split[ch]>0)) d.split[ch] = ch==='owned'?60:20; }); }
 
 WIZ_STEPS[1] = d => { ensureDraftChannels(d); const has = ch => d.channels.includes(ch);
-  const card = ch => { const u = chAudience(ch, d); return `<button class="opt" data-act="toggle" data-path="draft.channels" data-val="${ch}" aria-pressed="${has(ch)}"><b style="display:flex;gap:8px;align-items:center"><span class="msi" style="color:${CH[ch].color}">${CH[ch].icon}</span>${CH[ch].name}</b><small>${CH[ch].desc}</small><small style="color:var(--ink)">${fmtN(u)} reachable in this audience</small></button>`; };
-  return `<p class="muted" style="margin:0">Run the same audience on our own sites and take it further — to YouTube, Meta and partner publishers. Your audience list is never shared with you or other advertisers; Torque runs the off-site buys in its own managed accounts.</p>
+  const card = ch => { const u = chAudience(ch, d); if (!LIVE_CH.includes(ch)) return `<div class="opt soon" aria-disabled="true"><b style="display:flex;gap:8px;align-items:center"><span class="msi" style="color:var(--ink-2)">${CH[ch].icon}</span>${CH[ch].name}<span class="soontag">Coming later</span></b><small>${CH[ch].desc}</small></div>`; return `<button class="opt" data-act="toggle" data-path="draft.channels" data-val="${ch}" aria-pressed="${has(ch)}"><b style="display:flex;gap:8px;align-items:center"><span class="msi" style="color:${CH[ch].color}">${CH[ch].icon}</span>${CH[ch].name}</b><small>${CH[ch].desc}</small><small style="color:var(--ink)">${fmtN(u)} reachable in this audience</small></button>`; };
+  return `<p class="muted" style="margin:0">Reach your audience on YouTube and Meta. Our own sites and partner publishers will be added in a later phase. Your audience list is never shared with you or other advertisers; Torque runs the off-site buys in its own managed accounts.</p>
   <div class="opt-grid">${CH_ORDER.map(card).join('')}</div>
   ${has('owned')?`<div class="chcard"><h3>${msi('language','s20')} Torque sites</h3>${chips('draft.sites',Object.values(SITES).map(s=>[s.id,`${s.name} <span class="muted">· ${fmtN(s.uv)} users</span>`]),d.sites)}</div>`:''}
   ${has('youtube')?`<div class="chcard"><h3>${msi('smart_display','s20')} YouTube formats</h3>${chips('draft.yt.formats',[['instream','In-stream'],['shorts','Shorts'],['infeed','In-feed'],['bumper','Bumper (6 s)']],d.yt.formats)}<p class="muted" style="margin:0;font-size:12.5px">${ga4Card(d)}Bought as a Demand Gen campaign in Torque's Google Ads account; Google places the ads across the YouTube surfaces you select.</p>${''}</div>`:''}
@@ -297,7 +303,7 @@ forecastPanel = function(){
   return `<header><h2>Delivery forecast</h2><span class="sp"></span><span class="sub">updates live</span></header><div class="body stack">
     <div><div class="eyebrow">Estimated reach, all channels</div><div class="big">${fmtN(fc.reach)}</div><div class="muted" style="font-size:12px">${fmtN(fc.imps)} impressions · ${fc.days} days · de-duplicated across channels</div></div>
     <div class="stack" style="gap:10px">${fc.rows.map(r=>`<div style="display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px"><span class="msi s20" style="color:${CH[r.ch].color}">${CH[r.ch].icon}</span><span>${CH[r.ch].name}</span><b style="font-weight:500">${fmtN(r.reach)}</b><span></span><span class="muted" style="font-size:12px">${fmtN(r.users)} in audience · ${fmtN(r.imps)} impr.</span><span class="muted" style="font-size:12px">${fmtINR(r.budget)}</span></div>`).join('')}</div>
-    <div class="funnel">${[['Selected audience', esc(d.audienceName)],['Torque-site placements', d.channels.includes('owned')?`${f.invCount} on ${d.sites.map(s=>SITES[s].name).join(', ')}`:'—'],['Flight', `${dstr(d.start)} – ${dstr(d.end)}`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right">${v}</b></div>`).join('')}</div>
+    <div class="funnel">${[['Selected audience', esc(d.audienceName)],...(d.channels.includes('owned')?[['Torque-site placements', `${f.invCount} on ${d.sites.map(s=>SITES[s].name).join(', ')}`]]:[]),['Flight', `${dstr(d.start)} – ${dstr(d.end)}`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right">${v}</b></div>`).join('')}</div>
     ${verdict}
     <p class="muted" style="font-size:11.5px;margin:0">Advertisers only ever see aggregated counts. Off-site figures assume consent, ID coverage and platform match rates shown in Reach planner.</p></div>`;
 };
@@ -306,7 +312,7 @@ forecastPanel = function(){
 BREAKDOWNS.channel = ['Channel', c => (c.channels||['owned']).map(ch=>[CH[ch].name, effSplit(c)[ch]])];
 
 /* ---------- navigation ---------- */
-ADV_RAIL.splice(1, 0, {key:'channels', icon:'hub', label:'Channels', items:[['reach','Reach planner'],['offsite','YouTube & Meta'],['network-adv','Publisher network']]});
+ADV_RAIL.splice(1, 0, {key:'channels', icon:'hub', label:'Channels', items:[['reach','Reach planner'],['offsite','YouTube & Meta']]});
 ADM_RAIL[1].items.splice(1, 0, ['network','Publisher network']);
 ADM_RAIL[2].items.splice(1, 0, ['activation','Audience activation']);
 Object.assign(VIEW_TITLE, {reach:'Reach planner', offsite:'YouTube & Meta', 'network-adv':'Publisher network', network:'Publisher network', activation:'Audience activation'});
