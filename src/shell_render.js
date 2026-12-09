@@ -36,16 +36,17 @@ function bannerHTML(){
   return `<div class="banner" role="status">${msi('warning')}<p><b>Complete financial services verification</b> — campaigns promoting loans or insurance need verification before they can run on EMI / finance pages.</p><button class="linkbtn" data-act="dismiss">Dismiss</button><button class="linkbtn" data-act="go" data-v="tracking">Learn more ${msi('open_in_new','s18')}</button><button class="btn fix" data-act="go" data-v="billing">Fix it</button></div>`;
 }
 
+const CHEV = '<span class="dd" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function scopeHTML(){
   const v=S.view;
-  if (S.console==='adv' && v==='campaigns') return `<div class="scope"><label class="scard cur"><span class="l">View (${S.campFilter==='all'?'no':'1'} filter${S.campFilter==='all'?'s':''})</span><span class="v">${msi('home_work')}${{all:'All campaigns',live:'Delivering campaigns',sched:'Scheduled campaigns',ended:'Completed campaigns'}[S.campFilter]}</span>${msi('arrow_drop_down','dd')}
+  if (S.console==='adv' && v==='campaigns') return `<div class="scope"><label class="scard cur"><span class="ic">${msi('filter_list')}</span><span class="tx"><span class="l">View · ${S.campFilter==='all'?'no filters':'1 filter'}</span><span class="v">${{all:'All campaigns',live:'Delivering campaigns',sched:'Scheduled campaigns',ended:'Completed campaigns'}[S.campFilter]}</span></span>${CHEV}
       <select aria-label="View" data-bind="campFilter" data-rr="1">${[['all','All campaigns'],['live','Delivering'],['sched','Scheduled'],['ended','Completed']].map(([k,l])=>`<option value="${k}" ${S.campFilter===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`;
   if (S.console==='adv' && (v==='reports'||v==='creatives')){
     const list=myCampaigns(); if (!list.length) return '';
     const path = v==='reports' ? 'rep.cid' : 'crPreview'; let cid=getPath(S,path); let c=list.find(x=>x.id===cid)||list[0]; setPath(S,path,c.id);
     const st=status(c);
-    return `<div class="scope"><button class="scard" data-act="go" data-v="campaigns"><span class="l">View (1 filter)</span><span class="v">${msi('home_work')}All campaigns</span>${msi('arrow_drop_down','dd')}</button>
-      <label class="scard cur"><span class="l">Campaign</span><span class="v">${msi(c.formats.includes('video')?'smart_display':'ad')}${esc(c.name)}</span>${msi('arrow_drop_down','dd')}<select aria-label="Campaign" data-bind="${path}" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
+    return `<div class="scope"><button class="scard" data-act="go" data-v="campaigns"><span class="ic">${msi('arrow_back')}</span><span class="tx"><span class="l">View</span><span class="v">All campaigns</span></span></button>
+      <label class="scard cur"><span class="ic">${msi('campaign')}</span><span class="tx"><span class="l">Campaign</span><span class="v">${esc(c.name)}</span></span>${CHEV}<select aria-label="Campaign" data-bind="${path}" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
       <div class="statusline">${pill(st)}<span><span class="k">Status:</span> <span class="u">${st==='live'?'Eligible':st==='limited'?'Limited by budget cap':STATUS_LABEL[st]}</span></span><span><span class="k">Type:</span> ${c.model}${c.model==='Sponsorship'?'':' ₹'+c.bid}</span><span><span class="k">Flight:</span> ${dstr(c.start)} – ${dstr(c.end)}</span><button class="linkbtn" data-act="edit-camp" data-id="${c.id}">${msi('settings','s20')} Campaign settings</button></div>`;
   }
   return '';
@@ -56,7 +57,7 @@ function topActions(){
   if (S.view==='reports'){
     const c=myCampaigns().find(x=>x.id===S.rep.cid); if (!c) return '';
     const f=flight(c); const rng_={all:`${dstr(f.s)} – ${dstr(Math.min(TODAY,f.e))}, ${f.s.getFullYear()}`,7:'Last 7 days',14:'Last 14 days',30:'Last 30 days'};
-    return `<div class="datepick"><span class="lbl">${S.rep.range==='all'?'Flight to date':'Custom'}</span><label class="box">${rng_[S.rep.range]}${msi('arrow_drop_down')}<select aria-label="Date range" data-bind="rep.range" data-rr="1">${Object.entries(rng_).map(([k,l])=>`<option value="${k}" ${String(S.rep.range)===k?'selected':''}>${k==='all'?'Flight to date':l}</option>`).join('')}</select></label>${S.rep.range!=='30'?'<button class="linkbtn" data-act="set" data-path="rep.range" data-val="30" data-rr="1">Show last 30 days</button>':''}</div>`;
+    return `<div class="datepick"><span class="lbl">${S.rep.range==='all'?'Flight to date':'Custom'}</span><label class="box">${rng_[S.rep.range]}${CHEV}<select aria-label="Date range" data-bind="rep.range" data-rr="1">${Object.entries(rng_).map(([k,l])=>`<option value="${k}" ${String(S.rep.range)===k?'selected':''}>${k==='all'?'Flight to date':l}</option>`).join('')}</select></label>${S.rep.range!=='30'?'<button class="linkbtn" data-act="set" data-path="rep.range" data-val="30" data-rr="1">Show last 30 days</button>':''}</div>`;
   }
   if (S.view==='adserver') return '';
   return '';
@@ -69,7 +70,7 @@ function render(){
   const a = ADVERTISERS.find(x=>x.id===S.advId);
   $('#acct').innerHTML = S.console==='pub' ? `<span class="a-top">Torque Publisher Network ${msi('chevron_right','s18')}</span><span class="a-main">${esc(PUB.name)} <small>${PUB.id}</small></span>`
     : S.console==='adv'
-    ? `<span class="a-top">Torque Ads · CarDekho Group ${msi('chevron_right','s18')}</span><span class="a-main">${esc(a.name)} <small>${ADV_IDS[a.id]}</small></span>${msi('arrow_drop_down','dd')}
+    ? `<span class="a-top">Torque Ads · CarDekho Group ${msi('chevron_right','s18')}</span><span class="a-main">${esc(a.name)} <small>${ADV_IDS[a.id]}</small></span>${CHEV}
        <select id="acct-pick" aria-label="Switch advertiser account" data-bind="advId" data-rr="1">${ADVERTISERS.filter(x=>x.status==='Active').map(x=>`<option value="${x.id}" ${x.id===S.advId?'selected':''}>${esc(x.name)} · ${ADV_IDS[x.id]}</option>`).join('')}</select>`
     : `<span class="a-top">Torque Ads ${msi('chevron_right','s18')}</span><span class="a-main">Publisher admin <small>CarDekho · BikeDekho · ZigWheels</small></span>`;
   $('#who').innerHTML = S.console==='adv' ? `${esc(a.name)}<small>Advertiser admin</small>` : S.console==='pub' ? `${esc(PUB.name)}<small>Publisher · ${PUB.id}</small>` : `Torque Ad Ops<small>Platform admin</small>`;

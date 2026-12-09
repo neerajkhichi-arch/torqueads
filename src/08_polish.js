@@ -151,6 +151,28 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .xs-grp{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3);padding:10px 12px 4px}
 .xs-host{cursor:pointer}
 .xs-host[aria-expanded="true"]{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+/* scope cards (View / Campaign) and account picker */
+.scope{gap:12px;padding:4px 0 14px}
+.scard{flex-direction:row!important;align-items:center;gap:12px;padding:10px 10px 10px 10px!important;min-width:250px;border-radius:16px!important;background:var(--surface);border:1px solid color-mix(in srgb, var(--line) 60%, transparent);box-shadow:var(--e1)!important;transition:transform .18s var(--ease),box-shadow .2s,border-color .2s;text-align:left}
+.scard:hover{background:var(--surface)!important;transform:translateY(-2px);box-shadow:var(--e2)!important;border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.scard.cur{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box, var(--grad) border-box!important}
+.scard.cur::after{display:none!important}
+.scard .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--grad-soft);color:var(--accent)}
+.scard .ic .msi{font-size:22px}
+.scard .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.scard .l{font-size:11.5px!important;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3)!important}
+.scard .v{font-size:15.5px!important;font-weight:600;text-decoration:none!important;color:var(--ink);display:block!important;max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.datepick .box{border-radius:12px!important;display:inline-flex!important;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px!important;border:1px solid var(--line-2)!important;background:var(--surface);font-weight:500;transition:border-color .2s,box-shadow .2s}
+.datepick .box:hover{border-color:var(--accent)!important}
+.datepick .box.xs-host[aria-expanded="true"]{border-color:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+.scard>.dd,.acct-sel>.dd,.datepick .box>.dd{position:static!important;transform:none!important;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;margin-left:6px;background:var(--sunk);color:var(--ink-2);transition:transform .25s var(--ease),background .2s,color .2s}
+.scard:hover>.dd,.acct-sel:hover>.dd,.datepick .box:hover>.dd{background:var(--accent-soft);color:var(--accent)}
+.xs-host[aria-expanded="true"]>.dd{transform:rotate(180deg)!important;background:var(--accent);color:#fff}
+.scard.xs-host[aria-expanded="true"]{box-shadow:var(--glow)!important}
+.acct-sel{border-left:0!important;flex-direction:row!important;align-items:center;gap:6px;padding:6px 6px 6px 14px!important;border-radius:12px!important;transition:background .2s}
+.acct-sel:hover{background:color-mix(in srgb, var(--accent) 6%, transparent)!important}
+.acct-sel .a-main{font-weight:500}
+.acct-sel.xs-host[aria-expanded="true"]{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
 .xs-empty{padding:14px 12px;color:var(--ink-2);font-size:13px}
 </style>`);
 

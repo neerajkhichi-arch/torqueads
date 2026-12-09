@@ -914,16 +914,17 @@ function bannerHTML(){
   return `<div class="banner" role="status">${msi('warning')}<p><b>Complete financial services verification</b> — campaigns promoting loans or insurance need verification before they can run on EMI / finance pages.</p><button class="linkbtn" data-act="dismiss">Dismiss</button><button class="linkbtn" data-act="go" data-v="tracking">Learn more ${msi('open_in_new','s18')}</button><button class="btn fix" data-act="go" data-v="billing">Fix it</button></div>`;
 }
 
+const CHEV = '<span class="dd" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function scopeHTML(){
   const v=S.view;
-  if (S.console==='adv' && v==='campaigns') return `<div class="scope"><label class="scard cur"><span class="l">View (${S.campFilter==='all'?'no':'1'} filter${S.campFilter==='all'?'s':''})</span><span class="v">${msi('home_work')}${{all:'All campaigns',live:'Delivering campaigns',sched:'Scheduled campaigns',ended:'Completed campaigns'}[S.campFilter]}</span>${msi('arrow_drop_down','dd')}
+  if (S.console==='adv' && v==='campaigns') return `<div class="scope"><label class="scard cur"><span class="ic">${msi('filter_list')}</span><span class="tx"><span class="l">View · ${S.campFilter==='all'?'no filters':'1 filter'}</span><span class="v">${{all:'All campaigns',live:'Delivering campaigns',sched:'Scheduled campaigns',ended:'Completed campaigns'}[S.campFilter]}</span></span>${CHEV}
       <select aria-label="View" data-bind="campFilter" data-rr="1">${[['all','All campaigns'],['live','Delivering'],['sched','Scheduled'],['ended','Completed']].map(([k,l])=>`<option value="${k}" ${S.campFilter===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`;
   if (S.console==='adv' && (v==='reports'||v==='creatives')){
     const list=myCampaigns(); if (!list.length) return '';
     const path = v==='reports' ? 'rep.cid' : 'crPreview'; let cid=getPath(S,path); let c=list.find(x=>x.id===cid)||list[0]; setPath(S,path,c.id);
     const st=status(c);
-    return `<div class="scope"><button class="scard" data-act="go" data-v="campaigns"><span class="l">View (1 filter)</span><span class="v">${msi('home_work')}All campaigns</span>${msi('arrow_drop_down','dd')}</button>
-      <label class="scard cur"><span class="l">Campaign</span><span class="v">${msi(c.formats.includes('video')?'smart_display':'ad')}${esc(c.name)}</span>${msi('arrow_drop_down','dd')}<select aria-label="Campaign" data-bind="${path}" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
+    return `<div class="scope"><button class="scard" data-act="go" data-v="campaigns"><span class="ic">${msi('arrow_back')}</span><span class="tx"><span class="l">View</span><span class="v">All campaigns</span></span></button>
+      <label class="scard cur"><span class="ic">${msi('campaign')}</span><span class="tx"><span class="l">Campaign</span><span class="v">${esc(c.name)}</span></span>${CHEV}<select aria-label="Campaign" data-bind="${path}" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
       <div class="statusline">${pill(st)}<span><span class="k">Status:</span> <span class="u">${st==='live'?'Eligible':st==='limited'?'Limited by budget cap':STATUS_LABEL[st]}</span></span><span><span class="k">Type:</span> ${c.model}${c.model==='Sponsorship'?'':' ₹'+c.bid}</span><span><span class="k">Flight:</span> ${dstr(c.start)} – ${dstr(c.end)}</span><button class="linkbtn" data-act="edit-camp" data-id="${c.id}">${msi('settings','s20')} Campaign settings</button></div>`;
   }
   return '';
@@ -934,7 +935,7 @@ function topActions(){
   if (S.view==='reports'){
     const c=myCampaigns().find(x=>x.id===S.rep.cid); if (!c) return '';
     const f=flight(c); const rng_={all:`${dstr(f.s)} – ${dstr(Math.min(TODAY,f.e))}, ${f.s.getFullYear()}`,7:'Last 7 days',14:'Last 14 days',30:'Last 30 days'};
-    return `<div class="datepick"><span class="lbl">${S.rep.range==='all'?'Flight to date':'Custom'}</span><label class="box">${rng_[S.rep.range]}${msi('arrow_drop_down')}<select aria-label="Date range" data-bind="rep.range" data-rr="1">${Object.entries(rng_).map(([k,l])=>`<option value="${k}" ${String(S.rep.range)===k?'selected':''}>${k==='all'?'Flight to date':l}</option>`).join('')}</select></label>${S.rep.range!=='30'?'<button class="linkbtn" data-act="set" data-path="rep.range" data-val="30" data-rr="1">Show last 30 days</button>':''}</div>`;
+    return `<div class="datepick"><span class="lbl">${S.rep.range==='all'?'Flight to date':'Custom'}</span><label class="box">${rng_[S.rep.range]}${CHEV}<select aria-label="Date range" data-bind="rep.range" data-rr="1">${Object.entries(rng_).map(([k,l])=>`<option value="${k}" ${String(S.rep.range)===k?'selected':''}>${k==='all'?'Flight to date':l}</option>`).join('')}</select></label>${S.rep.range!=='30'?'<button class="linkbtn" data-act="set" data-path="rep.range" data-val="30" data-rr="1">Show last 30 days</button>':''}</div>`;
   }
   if (S.view==='adserver') return '';
   return '';
@@ -947,7 +948,7 @@ function render(){
   const a = ADVERTISERS.find(x=>x.id===S.advId);
   $('#acct').innerHTML = S.console==='pub' ? `<span class="a-top">Torque Publisher Network ${msi('chevron_right','s18')}</span><span class="a-main">${esc(PUB.name)} <small>${PUB.id}</small></span>`
     : S.console==='adv'
-    ? `<span class="a-top">Torque Ads · CarDekho Group ${msi('chevron_right','s18')}</span><span class="a-main">${esc(a.name)} <small>${ADV_IDS[a.id]}</small></span>${msi('arrow_drop_down','dd')}
+    ? `<span class="a-top">Torque Ads · CarDekho Group ${msi('chevron_right','s18')}</span><span class="a-main">${esc(a.name)} <small>${ADV_IDS[a.id]}</small></span>${CHEV}
        <select id="acct-pick" aria-label="Switch advertiser account" data-bind="advId" data-rr="1">${ADVERTISERS.filter(x=>x.status==='Active').map(x=>`<option value="${x.id}" ${x.id===S.advId?'selected':''}>${esc(x.name)} · ${ADV_IDS[x.id]}</option>`).join('')}</select>`
     : `<span class="a-top">Torque Ads ${msi('chevron_right','s18')}</span><span class="a-main">Publisher admin <small>CarDekho · BikeDekho · ZigWheels</small></span>`;
   $('#who').innerHTML = S.console==='adv' ? `${esc(a.name)}<small>Advertiser admin</small>` : S.console==='pub' ? `${esc(PUB.name)}<small>Publisher · ${PUB.id}</small>` : `Torque Ad Ops<small>Platform admin</small>`;
@@ -2320,6 +2321,28 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .xs-grp{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3);padding:10px 12px 4px}
 .xs-host{cursor:pointer}
 .xs-host[aria-expanded="true"]{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+/* scope cards (View / Campaign) and account picker */
+.scope{gap:12px;padding:4px 0 14px}
+.scard{flex-direction:row!important;align-items:center;gap:12px;padding:10px 10px 10px 10px!important;min-width:250px;border-radius:16px!important;background:var(--surface);border:1px solid color-mix(in srgb, var(--line) 60%, transparent);box-shadow:var(--e1)!important;transition:transform .18s var(--ease),box-shadow .2s,border-color .2s;text-align:left}
+.scard:hover{background:var(--surface)!important;transform:translateY(-2px);box-shadow:var(--e2)!important;border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.scard.cur{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box, var(--grad) border-box!important}
+.scard.cur::after{display:none!important}
+.scard .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--grad-soft);color:var(--accent)}
+.scard .ic .msi{font-size:22px}
+.scard .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.scard .l{font-size:11.5px!important;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3)!important}
+.scard .v{font-size:15.5px!important;font-weight:600;text-decoration:none!important;color:var(--ink);display:block!important;max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.datepick .box{border-radius:12px!important;display:inline-flex!important;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px!important;border:1px solid var(--line-2)!important;background:var(--surface);font-weight:500;transition:border-color .2s,box-shadow .2s}
+.datepick .box:hover{border-color:var(--accent)!important}
+.datepick .box.xs-host[aria-expanded="true"]{border-color:var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+.scard>.dd,.acct-sel>.dd,.datepick .box>.dd{position:static!important;transform:none!important;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;margin-left:6px;background:var(--sunk);color:var(--ink-2);transition:transform .25s var(--ease),background .2s,color .2s}
+.scard:hover>.dd,.acct-sel:hover>.dd,.datepick .box:hover>.dd{background:var(--accent-soft);color:var(--accent)}
+.xs-host[aria-expanded="true"]>.dd{transform:rotate(180deg)!important;background:var(--accent);color:#fff}
+.scard.xs-host[aria-expanded="true"]{box-shadow:var(--glow)!important}
+.acct-sel{border-left:0!important;flex-direction:row!important;align-items:center;gap:6px;padding:6px 6px 6px 14px!important;border-radius:12px!important;transition:background .2s}
+.acct-sel:hover{background:color-mix(in srgb, var(--accent) 6%, transparent)!important}
+.acct-sel .a-main{font-weight:500}
+.acct-sel.xs-host[aria-expanded="true"]{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
 .xs-empty{padding:14px 12px;color:var(--ink-2);font-size:13px}
 </style>`);
 
