@@ -2290,14 +2290,18 @@ tbody tr td{transition:background .15s}
    normal 'change' event, so all existing bindings keep working. */
 document.head.insertAdjacentHTML('beforeend', `<style>
 .xs-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important}
-.xs-trig{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0 8px 0 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .2s,background .15s,transform .15s}
+.xs-trig{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:40px;min-height:40px;padding:0 7px 0 14px;font-weight:500;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .2s,background .15s,transform .15s}
 .xs-trig:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 4%, var(--surface))}
 .xs-trig:active{transform:scale(.99)}
 .xs-trig[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent)}
 .xs-trig:disabled{opacity:.55;cursor:not-allowed}
 .xs-trig .xs-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.xs-trig .xs-c{font-size:20px;color:var(--ink-2);transition:transform .25s var(--ease),color .2s;flex:none}
-.xs-trig[aria-expanded="true"] .xs-c{transform:rotate(180deg);color:var(--accent)}
+.xs-trig .xs-c{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--ink-2);background:var(--sunk);transition:transform .25s var(--ease),color .2s,background .2s}
+.xs-trig .xs-c svg{display:block}
+.xs-trig:hover .xs-c{background:var(--accent-soft);color:var(--accent)}
+.xs-trig[aria-expanded="true"] .xs-c{transform:rotate(180deg);background:var(--accent);color:#fff}
+.rule{align-items:start!important}
+.rule .xs-trig{margin-top:-4px}
 .xs-pop{position:fixed;z-index:1000;background:var(--surface);border:1px solid color-mix(in srgb, var(--line) 60%, transparent);border-radius:14px;box-shadow:var(--e2),0 0 0 1px rgba(0,0,0,.02);padding:6px;display:flex;flex-direction:column;animation:xsin .18s var(--ease);transform-origin:top center}
 .xs-pop.up{transform-origin:bottom center;animation-name:xsup}
 @keyframes xsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
@@ -2339,7 +2343,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
       t.setAttribute('aria-haspopup','listbox'); t.setAttribute('aria-expanded','false');
       const lab = sel.getAttribute('aria-label') || (sel.id && document.querySelector(`label[for="${CSS.escape(sel.id)}"]`)?.childNodes[0]?.textContent?.trim());
       if (lab) t.setAttribute('aria-label', lab + ': ' + txt(sel));
-      t.innerHTML = '<span class="xs-v"></span><span class="msi xs-c" aria-hidden="true">expand_more</span>';
+      t.innerHTML = '<span class="xs-v"></span><span class="xs-c" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
       t.querySelector('.xs-v').textContent = txt(sel);
       if (sel.style.width) t.style.width = sel.style.width;
       if (sel.style.height) t.style.minHeight = sel.style.height;
