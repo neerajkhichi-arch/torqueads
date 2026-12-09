@@ -70,25 +70,25 @@ const _chCpm = chCpm;
 chCpm = (ch, d) => (ch==='youtube'||ch==='meta') ? (quoteFor(d).cpm[ch] || _chCpm(ch,d)) : _chCpm(ch,d);
 
 // ----- advertiser UI: locked price card -----
-const LOCK = '<span class="msi s20" aria-hidden="true">lock</span>';
+const LOCK = '<span class="msi s20" aria-hidden="true">sell</span>';
 function priceCard(d, {compact=false}={}){
   const q = quoteFor(d); const chs = (d.channels||LIVE_CH).filter(c=>q.cpm[c]);
   const drivers = q.factors.length ? q.factors.map(x=>`<span class="pdrv" title="${esc(x.why)}">${esc(x.l)} <b>+${Math.round((x.m-1)*100)}%</b></span>`).join('') : '<span class="pdrv">Broad in-market audience · base rate</span>';
-  if (compact) return `<div class="pcard sm"><div class="pc-h">${LOCK}<span>Your CPM</span><span class="pc-fix">Fixed by Torque</span></div>
+  if (compact) return `<div class="pcard sm"><div class="pc-h">${LOCK}<span>Your CPM</span><span class="pc-fix">Audience rate</span></div>
     <div class="pc-rows">${chs.map(c=>`<div><span class="msi s20" style="color:${CH[c].color}">${CH[c].icon}</span>${CH[c].name}<b>₹${q.cpm[c]}</b></div>`).join('')}</div>
     <div class="pc-drv">${drivers}</div></div>`;
-  return `<div class="pcard"><div class="pc-h">${LOCK}<span>Your CPM for this audience</span><span class="pc-fix">Fixed by Torque · not editable</span></div>
+  return `<div class="pcard"><div class="pc-h">${LOCK}<span>Your CPM for this audience</span><span class="pc-fix">Rate guaranteed for your flight</span></div>
     <div class="pc-big">${chs.map(c=>`<div class="pc-ch"><span class="muted"><span class="msi s20" style="color:${CH[c].color}">${CH[c].icon}</span>${CH[c].name}</span><b>₹${q.cpm[c]}</b><small>per 1,000 impressions</small></div>`).join('')}
       ${chs.length>1?`<div class="pc-ch blend"><span class="muted">Blended at your split</span><b>₹${Math.round(blendedCpm(d))}</b><small>${fmtN(d.budget/blendedCpm(d)*1000)} impressions</small></div>`:''}</div>
     <div class="pc-why"><span class="eyebrow">Why this price</span><div class="pc-drv">${drivers}</div>
-      <p class="muted">${q.factors.length?`Audience premium ×${q.mult.toFixed(2)}${q.capped?' (capped)':''} on the base rate. The narrower and higher-intent the audience, the higher the CPM — broaden it to lower the price.`:'You are on the base rate. Narrowing by price segment, intent or recency adds a premium.'} The price is locked when you launch and holds for the whole flight.</p></div></div>`;
+      <p class="muted">${q.factors.length?`Audience premium ×${q.mult.toFixed(2)}${q.capped?' (capped)':''} on the base rate. The narrower and higher-intent the audience, the higher the CPM — broaden it to lower the price.`:'You are on the base rate. Narrowing by price segment, intent or recency adds a premium.'} Once you launch, this rate is guaranteed for the whole flight — it won't rise with auction prices.</p></div></div>`;
 }
 
 // Budget step: price card on top, split table shows the locked CPM (no cost breakdown)
 const _bud4 = WIZ_STEPS[4];
 WIZ_STEPS[4] = d => priceCard(d) + _bud4(d)
   .replace('<th class="n">Buying CPM</th>','<th class="n">Your CPM</th>')
-  .replace(/Off-site CPM = platform media[^.]*\./, 'CPMs are fixed by Torque from your audience.');
+  .replace(/Off-site CPM = platform media[^.]*\./, 'CPMs are set by the audience you choose.');
 
 // Forecast side panel: live CPM while the audience is narrowed
 const _fp = forecastPanel;
@@ -97,7 +97,8 @@ forecastPanel = function(){ const d=S.draft; const h=_fp(); if (!d || S.wiz===4)
 
 // Review step: show the price
 const _rev7 = WIZ_STEPS[7];
-WIZ_STEPS[7] = d => { const q = quoteFor(d); return _rev7(d).replace(' · bought on CPM', ` · CPM ${(d.channels||LIVE_CH).filter(c=>q.cpm[c]).map(c=>`${CH[c].name} ₹${q.cpm[c]}`).join(' · ')} (fixed)`); };
+WIZ_STEPS[7] = d => { const q = quoteFor(d); return _rev7(d).replace(' · bought on CPM', ` · CPM ${(d.channels||LIVE_CH).filter(c=>q.cpm[c]).map(c=>`${CH[c].name} ₹${q.cpm[c]}`)
+.join(' · ')} (audience rate)`); };
 
 // Launch: lock the price on the campaign
 const _launch = ACT.launch;
