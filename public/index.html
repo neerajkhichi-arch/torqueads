@@ -577,11 +577,11 @@ const CAMPAIGNS = [
    pageTypes:['model','compare','carpages','home'], devices:['desktop','mobile'], formats:['970x250','300x250','300x600','native','video','320x100'], geos:[],
    start:'2026-09-01', end:'2026-09-30', budget:1000000, daily:40000, model:'CPM', bid:320, freq:{n:3,per:'day'}, priority:7, paused:false,
    creative:mkCreative('The Terrain. Built for every road.','Ex-showroom from ₹21.9L*','Book a test drive','#1B2B3A','#0A6F6A','https://example.com/terrain')},
-  {id:'C-1042', name:'Voltra E3 — EV Conquest', adv:'v2', objective:'Lead Generation', sites:['cd','bd','zw'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
+  {id:'C-1042', name:'Voltra E3 — EV Conquest', adv:'v2', objective:'Traffic', sites:['cd','bd','zw'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile','desktop'], formats:['300x250','native','320x50','320x100','carousel'], geos:['Delhi NCR','Mumbai','Bengaluru','Pune','Hyderabad'],
    start:'2026-09-05', end:'2026-10-20', budget:750000, daily:18000, model:'CPL', bid:450, freq:{n:5,per:'day'}, priority:6, paused:false,
    creative:mkCreative('Go electric for ₹1.9/km.','Voltra E3 · 410 km range','Get on-road price','#10302E','#35B7AE','https://example.com/e3')},
-  {id:'C-1043', name:'Northstar Auto Loan — Festive', adv:'v3', objective:'Lead Generation', sites:['cd'], audienceName:'Finance-ready hatchback buyers', audience:AUDIENCES[2].aud,
+  {id:'C-1043', name:'Northstar Auto Loan — Festive', adv:'v3', objective:'Traffic', sites:['cd'], audienceName:'Finance-ready hatchback buyers', audience:AUDIENCES[2].aud,
    pageTypes:['emi','offers','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100','728x90'], geos:[],
    start:'2026-09-10', end:'2026-10-31', budget:600000, daily:12000, model:'CPC', bid:14, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Car loans from 8.6% p.a.','Approval in 30 minutes','Check eligibility','#2A2150','#3D5BA9','https://example.com/loan')},
@@ -597,11 +597,11 @@ const CAMPAIGNS = [
    pageTypes:['home'], devices:['desktop','mobile'], formats:['970x250','expandable','320x100'], geos:['Delhi NCR','Mumbai','Bengaluru'],
    start:'2026-09-20', end:'2026-09-26', budget:420000, daily:60000, model:'Sponsorship', bid:420000, freq:{n:1,per:'day'}, priority:10, paused:false,
    creative:mkCreative('Luxury, delivered.','Private previews at Meridian','Book a preview','#1A1A1A','#6B5A3A','https://example.com/meridian')},
-  {id:'C-1047', name:'Apex Hatch — Festive Offers', adv:'v1', objective:'Dealer Lead Generation', sites:['cd'], audienceName:'Entry Car Buyers', audience:PACKAGES[1].aud,
+  {id:'C-1047', name:'Apex Hatch — Festive Offers', adv:'v1', objective:'Traffic', sites:['cd'], audienceName:'Entry Car Buyers', audience:PACKAGES[1].aud,
    pageTypes:['offers','listing','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100'], geos:[],
    start:'2026-10-01', end:'2026-10-31', budget:800000, daily:26000, model:'CPM', bid:190, freq:{n:3,per:'day'}, priority:6, paused:false,
    creative:mkCreative('Festive offers on the Apex Hatch','Benefits up to ₹65,000','View offers','#3A2A12','#C9820C','https://example.com/hatch')},
-  {id:'C-1039', name:'Voltra Scooter — Summer Test Ride', adv:'v2', objective:'Test Drive', sites:['bd'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
+  {id:'C-1039', name:'Voltra Scooter — Summer Test Ride', adv:'v2', objective:'Engagement', sites:['bd'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile'], formats:['320x50','300x250'], geos:[],
    start:'2026-06-01', end:'2026-07-15', budget:250000, daily:6000, model:'CPM', bid:220, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Book a free test ride','Voltra S1 · 0 emissions','Book now','#10302E','#35B7AE','https://example.com/s1')},
@@ -1053,7 +1053,7 @@ ACT['open-rep'] = el => { S.rep.cid = el.dataset.id; go('reports'); };
 ACT.pause = el => { const c=CAMPAIGNS.find(x=>x.id===el.dataset.id); c.paused=!c.paused; audit(S.console==='adv'?'marketing@'+advName(c.adv).split(' ')[0].toLowerCase():'ops@torque', S.console==='adv'?'Advertiser':'Admin', c.paused?'Paused campaign':'Resumed campaign', c.id+' · '+c.name); toast(c.paused?'Campaign paused':'Campaign resumed'); render(); };
 
 /* ---- Create campaign wizard ---- */
-const OBJECTIVES = [['Awareness','Maximise reach among in-market automotive users.'],['Traffic','Drive visits to your site or model page.'],['Engagement','Video views, carousel swipes and rich-media interactions.'],['Lead Generation','Collect enquiries through your form or ours.'],['Product/Model Launch','High-impact placements and roadblocks for a launch window.'],['Test Drive','Drive test-drive bookings near your dealers.'],['Dealer Lead Generation','Local leads routed to specific dealerships.']];
+const OBJECTIVES = [['Awareness','Maximise reach among in-market automotive users.'],['Traffic','Drive visits to your site or model page.'],['Engagement','Video views, carousel swipes and rich-media interactions.'],['Product/Model Launch','High-impact placements and roadblocks for a launch window.']];  // lead objectives (Lead Generation, Test Drive, Dealer Lead Generation) come in a later phase
 const WIZ = ['Objective','Websites','Audience','Inventory','Budget','Frequency','Creative','Review'];
 VIEWS.create = () => {
   if (!S.draft) S.draft = newDraft();
@@ -1090,7 +1090,7 @@ function forecastPanel(){
 
 const WIZ_STEPS = [
   d => `<label class="f" for="d-name">Campaign name<input id="d-name" type="text" data-bind="draft.name" value="${esc(d.name)}"></label>
-    <div><div class="eyebrow" style="margin-bottom:8px">Objective</div><div class="opt-grid">${OBJECTIVES.map(([o,t])=>`<button class="opt" data-act="set" data-path="draft.objective" data-val="${o}" aria-pressed="${d.objective===o}"><b>${o}</b><small>${t}</small></button>`).join('')}</div></div>`,
+    <div><div class="eyebrow" style="margin-bottom:8px">Objective</div><div class="opt-grid">${OBJECTIVES.map(([o,t])=>`<button class="opt" data-act="set" data-path="draft.objective" data-val="${o}" aria-pressed="${d.objective===o}"><b>${o}</b><small>${t}</small></button>`).join('')}</div><p class="muted" style="margin:8px 0 0;font-size:12.5px">Lead generation, test drive and dealer lead objectives are coming in a later phase.</p></div>`,
   d => `<p class="muted" style="margin:0">Pick one or more owned properties. Users seen on more than one site are counted once.</p><div class="opt-grid">${Object.values(SITES).map(s=>`<button class="opt" data-act="toggle" data-path="draft.sites" data-val="${s.id}" aria-pressed="${d.sites.includes(s.id)}"><b>${s.name}</b><small>${fmtN(s.uv)} monthly users · ${fmtN(s.pv)} page views</small><small>${s.car&&s.bike?'Car + bike content':s.car?'New & used cars':'Bikes & scooters'}</small></button>`).join('')}</div>`,
   d => { const src=d.audSrc;
     const pk = PACKAGES.map(p=>{ const e=estimateAudience(p.aud,d.sites); return `<button class="opt" data-act="pick-aud" data-kind="pkg" data-id="${p.id}" aria-pressed="${d.audienceName===p.name}"><b>${p.name}</b><small>${p.desc}</small><span class="optmeta"><span><b>${fmtN(e.users)}</b> users</span><span>₹${p.cpm} CPM</span></span></button>`; }).join('');

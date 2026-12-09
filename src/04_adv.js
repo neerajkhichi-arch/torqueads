@@ -50,7 +50,7 @@ ACT['open-rep'] = el => { S.rep.cid = el.dataset.id; go('reports'); };
 ACT.pause = el => { const c=CAMPAIGNS.find(x=>x.id===el.dataset.id); c.paused=!c.paused; audit(S.console==='adv'?'marketing@'+advName(c.adv).split(' ')[0].toLowerCase():'ops@torque', S.console==='adv'?'Advertiser':'Admin', c.paused?'Paused campaign':'Resumed campaign', c.id+' · '+c.name); toast(c.paused?'Campaign paused':'Campaign resumed'); render(); };
 
 /* ---- Create campaign wizard ---- */
-const OBJECTIVES = [['Awareness','Maximise reach among in-market automotive users.'],['Traffic','Drive visits to your site or model page.'],['Engagement','Video views, carousel swipes and rich-media interactions.'],['Lead Generation','Collect enquiries through your form or ours.'],['Product/Model Launch','High-impact placements and roadblocks for a launch window.'],['Test Drive','Drive test-drive bookings near your dealers.'],['Dealer Lead Generation','Local leads routed to specific dealerships.']];
+const OBJECTIVES = [['Awareness','Maximise reach among in-market automotive users.'],['Traffic','Drive visits to your site or model page.'],['Engagement','Video views, carousel swipes and rich-media interactions.'],['Product/Model Launch','High-impact placements and roadblocks for a launch window.']];  // lead objectives (Lead Generation, Test Drive, Dealer Lead Generation) come in a later phase
 const WIZ = ['Objective','Websites','Audience','Inventory','Budget','Frequency','Creative','Review'];
 VIEWS.create = () => {
   if (!S.draft) S.draft = newDraft();
@@ -87,7 +87,7 @@ function forecastPanel(){
 
 const WIZ_STEPS = [
   d => `<label class="f" for="d-name">Campaign name<input id="d-name" type="text" data-bind="draft.name" value="${esc(d.name)}"></label>
-    <div><div class="eyebrow" style="margin-bottom:8px">Objective</div><div class="opt-grid">${OBJECTIVES.map(([o,t])=>`<button class="opt" data-act="set" data-path="draft.objective" data-val="${o}" aria-pressed="${d.objective===o}"><b>${o}</b><small>${t}</small></button>`).join('')}</div></div>`,
+    <div><div class="eyebrow" style="margin-bottom:8px">Objective</div><div class="opt-grid">${OBJECTIVES.map(([o,t])=>`<button class="opt" data-act="set" data-path="draft.objective" data-val="${o}" aria-pressed="${d.objective===o}"><b>${o}</b><small>${t}</small></button>`).join('')}</div><p class="muted" style="margin:8px 0 0;font-size:12.5px">Lead generation, test drive and dealer lead objectives are coming in a later phase.</p></div>`,
   d => `<p class="muted" style="margin:0">Pick one or more owned properties. Users seen on more than one site are counted once.</p><div class="opt-grid">${Object.values(SITES).map(s=>`<button class="opt" data-act="toggle" data-path="draft.sites" data-val="${s.id}" aria-pressed="${d.sites.includes(s.id)}"><b>${s.name}</b><small>${fmtN(s.uv)} monthly users · ${fmtN(s.pv)} page views</small><small>${s.car&&s.bike?'Car + bike content':s.car?'New & used cars':'Bikes & scooters'}</small></button>`).join('')}</div>`,
   d => { const src=d.audSrc;
     const pk = PACKAGES.map(p=>{ const e=estimateAudience(p.aud,d.sites); return `<button class="opt" data-act="pick-aud" data-kind="pkg" data-id="${p.id}" aria-pressed="${d.audienceName===p.name}"><b>${p.name}</b><small>${p.desc}</small><span class="optmeta"><span><b>${fmtN(e.users)}</b> users</span><span>₹${p.cpm} CPM</span></span></button>`; }).join('');
