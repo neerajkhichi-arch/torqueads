@@ -114,3 +114,146 @@ tbody tr td{transition:background .15s}
   rr = function(mode){ _rr.apply(this, arguments); if (mode==='fc') countUps(); };
   render();
 })();
+
+/* ---------- Modern dropdowns ----------
+   Every native <select> gets a styled trigger and an animated list (search for long lists,
+   keyboard support). The native select stays in the page and receives the choice as a
+   normal 'change' event, so all existing bindings keep working. */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.xs-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important}
+.xs-trig{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0 8px 0 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .2s,background .15s,transform .15s}
+.xs-trig:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 4%, var(--surface))}
+.xs-trig:active{transform:scale(.99)}
+.xs-trig[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent)}
+.xs-trig:disabled{opacity:.55;cursor:not-allowed}
+.xs-trig .xs-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.xs-trig .xs-c{font-size:20px;color:var(--ink-2);transition:transform .25s var(--ease),color .2s;flex:none}
+.xs-trig[aria-expanded="true"] .xs-c{transform:rotate(180deg);color:var(--accent)}
+.xs-pop{position:fixed;z-index:1000;background:var(--surface);border:1px solid color-mix(in srgb, var(--line) 60%, transparent);border-radius:14px;box-shadow:var(--e2),0 0 0 1px rgba(0,0,0,.02);padding:6px;display:flex;flex-direction:column;animation:xsin .18s var(--ease);transform-origin:top center}
+.xs-pop.up{transform-origin:bottom center;animation-name:xsup}
+@keyframes xsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes xsup{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.xs-search{display:flex;align-items:center;gap:6px;margin:2px 2px 6px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.xs-search input{border:0!important;background:transparent!important;box-shadow:none!important;height:36px;flex:1;padding:0;min-width:0;outline:none}
+.xs-search .msi{font-size:18px;color:var(--ink-3)}
+.xs-list{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.xs-opt{white-space:nowrap;display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 12px;border-radius:10px;font-size:14px;color:var(--ink);text-align:left;cursor:pointer;transition:background .12s}
+.xs-opt .ck{font-size:18px;color:var(--accent);opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--ease);flex:none}
+.xs-opt>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xs-opt[aria-selected="true"]{font-weight:500;color:var(--accent)}
+.xs-opt[aria-selected="true"] .ck{opacity:1;transform:none}
+.xs-opt.act{background:var(--grad-soft)}
+.xs-opt:disabled{opacity:.45;cursor:not-allowed}
+.xs-grp{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3);padding:10px 12px 4px}
+.xs-host{cursor:pointer}
+.xs-host[aria-expanded="true"]{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+.xs-empty{padding:14px 12px;color:var(--ink-2);font-size:13px}
+</style>`);
+
+(function(){
+  let cur = null;   // {sel, trig, pop, items, act}
+  const txt = sel => { const o = sel.options[sel.selectedIndex]; return o ? o.textContent.trim() : ''; };
+
+  function enhance(){
+    document.querySelectorAll('select:not([data-xs])').forEach(sel=>{
+      if (sel.multiple || sel.size > 1) return;
+      sel.dataset.xs = '1';
+      if (getComputedStyle(sel).opacity === '0'){   // overlay select on a custom card: open our list from the card itself
+        const host = sel.parentElement; sel.classList.add('xs-hidden'); sel.tabIndex = -1; sel.setAttribute('aria-hidden','true');
+        host.classList.add('xs-host'); host.tabIndex = 0; host.setAttribute('role','button'); host.setAttribute('aria-haspopup','listbox'); host.setAttribute('aria-expanded','false');
+        if (sel.getAttribute('aria-label')) host.setAttribute('aria-label', sel.getAttribute('aria-label') + ': ' + txt(sel));
+        host.addEventListener('click', e=>{ if (cur && cur.pop.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); cur && cur.sel===sel ? close() : open(sel, host); });
+        host.addEventListener('keydown', e=>{ if (['ArrowDown','Enter',' '].includes(e.key)){ e.preventDefault(); open(sel, host); } });
+        return;
+      }
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'xs-trig';
+      t.setAttribute('aria-haspopup','listbox'); t.setAttribute('aria-expanded','false');
+      const lab = sel.getAttribute('aria-label') || (sel.id && document.querySelector(`label[for="${CSS.escape(sel.id)}"]`)?.childNodes[0]?.textContent?.trim());
+      if (lab) t.setAttribute('aria-label', lab + ': ' + txt(sel));
+      t.innerHTML = '<span class="xs-v"></span><span class="msi xs-c" aria-hidden="true">expand_more</span>';
+      t.querySelector('.xs-v').textContent = txt(sel);
+      if (sel.style.width) t.style.width = sel.style.width;
+      if (sel.style.height) t.style.minHeight = sel.style.height;
+      t.disabled = sel.disabled;
+      sel.classList.add('xs-hidden'); sel.tabIndex = -1; sel.setAttribute('aria-hidden','true');
+      sel.after(t);
+      t.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); cur && cur.sel===sel ? close() : open(sel, t); });
+      t.addEventListener('keydown', e=>{ if (['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){ e.preventDefault(); open(sel, t); } });
+    });
+  }
+
+  function open(sel, trig){
+    close();
+    const opts = [...sel.options], long = opts.length > 8;
+    const pop = document.createElement('div'); pop.className = 'xs-pop'; pop.setAttribute('role','listbox');
+    pop.innerHTML = (long ? '<label class="xs-search"><span class="msi" aria-hidden="true">search</span><input type="text" placeholder="Search" aria-label="Search options"></label>' : '') + '<div class="xs-list"></div>';
+    document.body.appendChild(pop);
+    cur = {sel, trig, pop, items: [], act: -1};
+    trig.setAttribute('aria-expanded','true');
+    draw('');
+    place();
+    const q = pop.querySelector('input');
+    if (q){ q.addEventListener('input', ()=>draw(q.value)); q.addEventListener('keydown', keys); setTimeout(()=>q.focus(), 0); }
+    else pop.tabIndex = -1, pop.addEventListener('keydown', keys), setTimeout(()=>pop.focus({preventScroll:true}), 0);
+    cur.items[cur.act]?.scrollIntoView({block:'nearest'});
+  }
+
+  function draw(query){
+    const {sel, pop} = cur, list = pop.querySelector('.xs-list'), ql = query.trim().toLowerCase();
+    list.innerHTML = ''; cur.items = []; let lastGrp = null;
+    [...sel.options].forEach((o, i)=>{
+      const label = o.textContent.trim(); if (ql && !label.toLowerCase().includes(ql)) return;
+      const g = o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : null;
+      if (g && g !== lastGrp){ const h = document.createElement('div'); h.className = 'xs-grp'; h.textContent = g; list.appendChild(h); } lastGrp = g;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'xs-opt'; b.setAttribute('role','option');
+      b.setAttribute('aria-selected', String(i === sel.selectedIndex)); b.disabled = o.disabled; b.dataset.i = i;
+      b.innerHTML = '<span class="msi ck" aria-hidden="true">check</span><span></span>'; b.lastChild.textContent = label;
+      b.addEventListener('click', e=>{ e.stopPropagation(); choose(i); });
+      b.addEventListener('mousemove', ()=>setAct(cur.items.indexOf(b)));
+      list.appendChild(b); cur.items.push(b);
+    });
+    if (!cur.items.length) list.innerHTML = '<div class="xs-empty">No matches</div>';
+    setAct(Math.max(0, cur.items.findIndex(b=>b.getAttribute('aria-selected')==='true')));
+  }
+
+  function setAct(k){ if (!cur) return; cur.items.forEach(b=>b.classList.remove('act')); cur.act = k; const b = cur.items[k]; if (b){ b.classList.add('act'); b.scrollIntoView({block:'nearest'}); } }
+
+  function place(){
+    if (!cur) return; const {trig, pop} = cur;
+    if (!trig.isConnected) return close();
+    const r = trig.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
+    pop.style.minWidth = Math.min(Math.max(r.width, 240), vw - 16) + 'px'; pop.style.maxWidth = Math.min(480, vw - 16) + 'px';
+    const w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+    const below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
+    const maxH = Math.min(380, up ? above : below); pop.style.maxHeight = Math.max(160, maxH) + 'px';
+    pop.classList.toggle('up', up);
+    if (up){ pop.style.top = ''; pop.style.bottom = (vh - r.top + 6) + 'px'; } else { pop.style.bottom = ''; pop.style.top = (r.bottom + 6) + 'px'; }
+  }
+
+  function keys(e){
+    if (!cur) return; const n = cur.items.length;
+    if (e.key === 'ArrowDown'){ e.preventDefault(); setAct(Math.min(n-1, cur.act+1)); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); setAct(Math.max(0, cur.act-1)); }
+    else if (e.key === 'Enter'){ e.preventDefault(); const b = cur.items[cur.act]; if (b && !b.disabled) choose(+b.dataset.i); }
+    else if (e.key === 'Escape' || e.key === 'Tab'){ e.preventDefault(); const t = cur.trig; close(); t.focus(); }
+    else if (!cur.pop.querySelector('input') && e.key.length === 1){ const k = cur.items.findIndex(b=>b.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k >= 0) setAct(k); }
+  }
+
+  function choose(i){
+    const {sel, trig} = cur; close();
+    if (sel.selectedIndex !== i){ sel.selectedIndex = i; const v = trig.querySelector('.xs-v'); if (v) v.textContent = txt(sel);
+      sel.dispatchEvent(new Event('input', {bubbles:true})); sel.dispatchEvent(new Event('change', {bubbles:true})); }
+    if (trig.isConnected) trig.focus();
+  }
+
+  function close(){ if (!cur) return; cur.pop.remove(); cur.trig.setAttribute('aria-expanded','false'); cur = null; }
+
+  document.addEventListener('pointerdown', e=>{ if (cur && !cur.pop.contains(e.target) && e.target !== cur.trig && !cur.trig.contains(e.target)) close(); }, true);
+  addEventListener('resize', place);
+  addEventListener('scroll', e=>{ if (cur && !cur.pop.contains(e.target)) place(); }, true);
+  // labels that point at a hidden select open the dropdown instead
+  document.addEventListener('click', e=>{ const l = e.target.closest('label[for]'); if (!l || e.target.closest('.xs-trig')) return;
+    const s = document.getElementById(l.htmlFor); if (s && s.dataset.xs){ e.preventDefault(); s.nextElementSibling?.focus(); } });
+  new MutationObserver(()=>{ if (cur && !cur.trig.isConnected) close(); enhance(); }).observe(document.body, {childList:true, subtree:true});
+  enhance();
+})();
