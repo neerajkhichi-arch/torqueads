@@ -83,7 +83,7 @@ const OFFSITE = {
   googleMatch:.72,    // share of consented GA4 visitors Google can recognise on YouTube (signed-in)
   minList:{youtube:1000, meta:10000},   // Google won't serve lists under ~1,000; Torque rule for Meta uploads
   perUser:{youtube:7, meta:9, network:12},    // monthly ad opportunities per matched user
-  media:{youtube:95, meta:125, network:70, exchange:48},  // ₹ CPM, sample
+  media:{youtube:80, meta:40, network:70, exchange:48},  // ₹ CPM, 2026 P75 buying cost
   dataFee:40,          // ₹ CPM Torque audience fee on off-site delivery
   mgmt:.15,            // managed-service fee on media
   minMatched:10000,

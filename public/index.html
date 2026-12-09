@@ -1581,7 +1581,7 @@ const OFFSITE = {
   googleMatch:.72,    // share of consented GA4 visitors Google can recognise on YouTube (signed-in)
   minList:{youtube:1000, meta:10000},   // Google won't serve lists under ~1,000; Torque rule for Meta uploads
   perUser:{youtube:7, meta:9, network:12},    // monthly ad opportunities per matched user
-  media:{youtube:95, meta:125, network:70, exchange:48},  // ₹ CPM, sample
+  media:{youtube:80, meta:40, network:70, exchange:48},  // ₹ CPM, 2026 P75 buying cost
   dataFee:40,          // ₹ CPM Torque audience fee on off-site delivery
   mgmt:.15,            // managed-service fee on media
   minMatched:10000,
@@ -2191,12 +2191,17 @@ render();
    margin floor over expected media cost. Locked on the campaign at launch.
    ===================================================================== */
 const PRICING = {
-  base:{youtube:170, meta:210},     // ₹ sell CPM for a broad in-market auto audience
-  cost:{youtube:95,  meta:125},     // expected media buy CPM in Torque's accounts (internal)
+  // Learned from 2026 Media Sales campaigns (1 Jan – 8 Dec): 75th-percentile buying CPM
+  // YouTube / Demand Gen: MS-Cars-2026 DG P50 ₹61 · P75 ₹86 (167M impr); Audience-Layering DG ₹20, Video P75 ₹42
+  // Meta: Media Sales -AUTO ₹36 avg on 1.83B impr (top campaigns ₹17–42)
+  cost:{youtube:80, meta:40},       // expected media buy CPM (internal)
+  markup:2.5,                       // sell base = cost × markup
+  festive:.15,                      // Oct–Nov uplift (buying CPMs rise)
   minMargin:.40,                    // sell CPM never below cost × (1 + minMargin)
   cap:2.6,                          // max audience premium
   step:5,                           // round to ₹5
 };
+PRICING.base = {youtube: PRICING.cost.youtube*PRICING.markup, meta: PRICING.cost.meta*PRICING.markup};
 const PX = {
   price_car:{'u5':1,'5-10':1,'10-15':1.08,'15-20':1.15,'20-30':1.25,'30-50':1.4,'50+':1.6},
   price_bike:{'u1':.95,'1-2':1,'2-3':1.1,'3-5':1.2,'5+':1.35},
@@ -2233,13 +2238,17 @@ function priceFactors(aud, geos){
   return out.sort((a,b)=>b.m-a.m);
 }
 const r5 = v => Math.round(v/PRICING.step)*PRICING.step;
-function priceQuote(aud, geos){
-  const f = priceFactors(aud, geos); const raw = f.reduce((a,x)=>a*x.m, 1); const mult = Math.min(raw, PRICING.cap);
+// share of the flight that falls in the festive window (1 Oct – 30 Nov)
+function festiveShare(start, end){ if (!start||!end) return 0; const a=new Date(start), b=new Date(end); let n=0, f=0;
+  for (let t=new Date(a); t<=b && n<400; t.setDate(t.getDate()+1)){ n++; if ([9,10].includes(t.getMonth())) f++; } return n? f/n : 0; }
+function priceQuote(aud, geos, dates){
+  const f = priceFactors(aud, geos);
+  const fs = festiveShare(dates?.start, dates?.end); if (fs>0.01) f.push({l:'Festive season', m:1+PRICING.festive*fs, why:`${Math.round(fs*100)}% of the flight is in Oct–Nov`}); const raw = f.reduce((a,x)=>a*x.m, 1); const mult = Math.min(raw, PRICING.cap);
   const cpm = {}; LIVE_CH.forEach(ch=>{ cpm[ch] = Math.max(r5(PRICING.base[ch]*mult), r5(PRICING.cost[ch]*(1+PRICING.minMargin)+2)); });
   return {factors:f, mult, capped: raw>PRICING.cap, cpm};
 }
 // what the advertiser pays: locked price on a launched campaign, live quote on a draft
-const quoteFor = d => d.cpmLock || priceQuote(d.audience, d.geos);
+const quoteFor = d => d.cpmLock || priceQuote(d.audience, d.geos, d);
 const blendedCpm = d => { const q = quoteFor(d); const sp = effSplit(d); const chs = (d.channels||LIVE_CH).filter(c=>q.cpm[c]);
   const imps = sum(chs.map(c=>d.budget*sp[c]/q.cpm[c])); return imps ? d.budget/imps : 0; };
 
@@ -2278,7 +2287,7 @@ WIZ_STEPS[7] = d => { const q = quoteFor(d); return _rev7(d).replace(' · bought
 
 // Launch: lock the price on the campaign
 const _launch = ACT.launch;
-ACT.launch = () => { const d=S.draft; if (d && !d.cpmLock){ const q=priceQuote(d.audience,d.geos); d.cpmLock = {cpm:q.cpm, mult:q.mult, factors:q.factors, capped:q.capped, at:new Date().toISOString()}; d.bid = Math.round(blendedCpm(d)); } _launch(); };
+ACT.launch = () => { const d=S.draft; if (d && !d.cpmLock){ const q=priceQuote(d.audience,d.geos,d); d.cpmLock = {cpm:q.cpm, mult:q.mult, factors:q.factors, capped:q.capped, at:new Date().toISOString()}; d.bid = Math.round(blendedCpm(d)); } _launch(); };
 
 // Packages: price comes from the engine too
 const pkgRange = p => { const q = priceQuote(p.aud, []); const v = LIVE_CH.map(c=>q.cpm[c]); return Math.min(...v)===Math.max(...v) ? `₹${v[0]}` : `₹${Math.min(...v)}–${Math.max(...v)}`; };
@@ -2286,12 +2295,16 @@ PACKAGES.forEach(p=>{ Object.defineProperty(p, 'cpm', {get(){ return pkgRange(p)
 
 // ----- admin: rate card & pricing engine -----
 VIEWS.pricing = () => `<p class="muted" style="margin:0;max-width:80ch">Advertisers never set a price. Torque quotes a fixed CPM from the audience they build: channel base rate × audience premium, never below the margin floor. The quote is locked on the campaign at launch.</p>
+  ${panel('Learned buying cost — 2026 campaigns', `<div class="tbl-wrap"><table><thead><tr><th>Source (1 Jan – 8 Dec 2026)</th><th class="n">Impressions</th><th class="n">Spend</th><th class="n">Avg CPM</th><th class="n">Median</th><th class="n">75th pct</th></tr></thead><tbody>
+    ${[['Google · MS-Cars-2026 · Demand Gen','167M','₹88L','₹53','₹61','₹86'],['Google · Audience-Layering · Demand Gen','58M','₹11.8L','₹20','₹22','₹28'],['Google · Audience-Layering · YouTube Video','6.4M','₹4.0L','₹63','₹40','₹42'],['Meta · Media Sales -AUTO (all objectives)','1.83B','₹6.69 Cr','₹36','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="muted" style="margin:10px 16px 14px;font-size:12.5px">Expected cost is set near the 75th percentile so most campaigns land under it. Luxury brands bought at ~1.2–1.5× mass brands (BMW ₹82, Citroen ₹91 vs Tata ₹47, Honda ₹53), so most of the audience premium is margin. Refresh weekly from live Torque delivery.</p>`, {pad:false, sub:'Feeds expected media cost below'})}
   ${panel('Base rates and margin floor', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n">Base sell CPM (₹)</th><th class="n">Expected media cost</th><th class="n">Floor (cost + ${pct(PRICING.minMargin,0)})</th><th class="n">Margin at base</th></tr></thead><tbody>
-    ${LIVE_CH.map(c=>`<tr><td>${chTag(c)}</td><td class="n"><input type="number" min="1" id="pb-${c}" aria-label="${CH[c].name} base CPM" value="${PRICING.base[c]}" data-act-change="px-base" data-ch="${c}" style="width:90px;text-align:right;padding:4px 6px"></td><td class="n">₹${PRICING.cost[c]}</td><td class="n">₹${r5(PRICING.cost[c]*(1+PRICING.minMargin)+2)}</td><td class="n">${pct(1-PRICING.cost[c]/PRICING.base[c],0)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:`Premium capped at ×${PRICING.cap}`})}
+    ${LIVE_CH.map(c=>`<tr><td>${chTag(c)}</td><td class="n"><input type="number" min="1" id="pb-${c}" aria-label="${CH[c].name} base CPM" value="${PRICING.base[c]}" data-act-change="px-base" data-ch="${c}" style="width:90px;text-align:right;padding:4px 6px"></td><td class="n">₹${PRICING.cost[c]}</td><td class="n">₹${r5(PRICING.cost[c]*(1+PRICING.minMargin)+2)}</td><td class="n">${pct(1-PRICING.cost[c]/PRICING.base[c],0)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:`Base = cost × ${PRICING.markup} · premium capped at ×${PRICING.cap} · festive +${Math.round(PRICING.festive*100)}% in Oct–Nov`})}
   <div class="grid g2">${panel('Audience premiums', `<div class="tbl-wrap"><table><thead><tr><th>Driver</th><th>Values</th></tr></thead><tbody>
     ${Object.entries(PX).map(([k,vs])=>`<tr><td>${PX_LABEL[k]}</td><td class="ink2" style="font-size:12.5px">${Object.entries(vs).filter(([,m])=>m!==1).map(([v,m])=>`${dimLabel(k,v)} <b>${m<1?'−':'+'}${Math.round(Math.abs(m-1)*100)}%</b>`).join(' · ')}</td></tr>`).join('')}
     <tr><td>Model / brand conquest</td><td class="ink2" style="font-size:12.5px">1–2 models <b>+22%</b> · 3+ models <b>+15%</b> · brand <b>+10%</b></td></tr>
     <tr><td>Location</td><td class="ink2" style="font-size:12.5px">Metro cities only <b>+10%</b></td></tr>
+    <tr><td>Festive season</td><td class="ink2" style="font-size:12.5px">Flight in Oct–Nov <b>+${Math.round(PRICING.festive*100)}%</b> (pro-rated by days)</td></tr>
     <tr><td>Niche audience</td><td class="ink2" style="font-size:12.5px">&lt;2% of visitors <b>+20%</b> · &lt;5% <b>+12%</b> · &lt;15% <b>+5%</b></td></tr></tbody></table></div>`, {pad:false})}
   ${panel('Package quotes', `<div class="tbl-wrap"><table><thead><tr><th>Package</th><th class="n">Premium</th>${LIVE_CH.map(c=>`<th class="n">${CH[c].name}</th>`).join('')}<th class="n">Margin</th></tr></thead><tbody>
     ${PACKAGES.map(p=>{ const q=priceQuote(p.aud,[]); const mg = 1 - sum(LIVE_CH.map(c=>PRICING.cost[c]))/sum(LIVE_CH.map(c=>q.cpm[c])); return `<tr><td><b>${p.name}</b></td><td class="n">×${q.mult.toFixed(2)}</td>${LIVE_CH.map(c=>`<td class="n">₹${q.cpm[c]}</td>`).join('')}<td class="n">${pct(mg,0)}</td></tr>`; }).join('')}</tbody></table></div>`, {pad:false, sub:'Margin = sell CPM vs expected media cost'})}</div>`;
