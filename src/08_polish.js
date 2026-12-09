@@ -2,20 +2,20 @@
    Loaded last so it sits on top of every other stylesheet. Respects reduced motion. */
 document.head.insertAdjacentHTML('beforeend', `<style>
 :root{
-  --grad:linear-gradient(135deg,#1A73E8 0%,#5B5CF0 55%,#8B5CF6 100%);
-  --grad-soft:linear-gradient(135deg,#EEF4FF 0%,#F1EEFF 100%);
+  --grad:linear-gradient(135deg,#F58B5E 0%,#EC6A3C 50%,#D9472A 100%);
+  --grad-soft:linear-gradient(135deg,#FFF4EE 0%,#FDEBE4 100%);
   --e1:0 1px 2px rgba(16,24,40,.05),0 2px 10px rgba(16,24,40,.06);
   --e2:0 10px 28px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06);
-  --glow:0 8px 22px rgba(70,90,240,.30);
+  --glow:0 8px 22px rgba(228,87,46,.30);
   --ease:cubic-bezier(.2,.8,.2,1);
   --r:16px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --grad-soft:linear-gradient(135deg,#16233D 0%,#221B3D 100%); --e1:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.3); --e2:0 10px 28px rgba(0,0,0,.5); --glow:0 8px 22px rgba(120,130,255,.25);} }
-:root[data-theme="dark"]{ --grad-soft:linear-gradient(135deg,#16233D 0%,#221B3D 100%); --e1:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.3); --e2:0 10px 28px rgba(0,0,0,.5); --glow:0 8px 22px rgba(120,130,255,.25); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --grad-soft:linear-gradient(135deg,#2B1A14 0%,#2A1610 100%); --e1:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.3); --e2:0 10px 28px rgba(0,0,0,.5); --glow:0 8px 22px rgba(255,120,80,.25);} }
+:root[data-theme="dark"]{ --grad-soft:linear-gradient(135deg,#2B1A14 0%,#2A1610 100%); --e1:0 1px 2px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.3); --e2:0 10px 28px rgba(0,0,0,.5); --glow:0 8px 22px rgba(255,120,80,.25); }
 
 body{background:
   radial-gradient(1100px 520px at 105% -8%, rgba(139,92,246,.10), transparent 60%),
-  radial-gradient(900px 480px at -8% -6%, rgba(26,115,232,.10), transparent 55%), var(--ground);
+  radial-gradient(900px 480px at -8% -6%, rgba(236,106,60,.07), transparent 55%), var(--ground);
   background-attachment:fixed}
 .gbar{background:color-mix(in srgb, var(--ground) 78%, transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 
@@ -46,7 +46,7 @@ body{background:
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--e1)}
 .btn{border-radius:999px;transition:transform .15s var(--ease),box-shadow .2s,background .2s}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 2px 8px rgba(70,90,240,.25)}
+.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 2px 8px rgba(228,87,46,.25)}
 .btn.pri:hover{background:var(--grad);box-shadow:var(--glow);transform:translateY(-1px)}
 
 /* inputs */
@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb, 
 .nitem[aria-current="page"]:hover{background:var(--grad)}
 .steps button{transition:color .2s,border-color .25s}
 .steps button[aria-current="step"]{border-bottom-width:3px}
-.steps button[aria-current="step"] .k,.steps button.done .k{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(70,90,240,.3)}
+.steps button[aria-current="step"] .k,.steps button.done .k{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(228,87,46,.3)}
 
 /* forecast */
 .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;letter-spacing:-.5px}
