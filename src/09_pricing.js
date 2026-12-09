@@ -71,7 +71,7 @@ chCpm = (ch, d) => (ch==='youtube'||ch==='meta') ? (quoteFor(d).cpm[ch] || _chCp
 
 // ----- advertiser UI: locked price card -----
 const LOCK = '<span class="msi s20" aria-hidden="true">sell</span>';
-function priceCard(d, {compact=false}={}){
+let priceCard = function(d, {compact=false}={}){
   const q = quoteFor(d); const chs = (d.channels||LIVE_CH).filter(c=>q.cpm[c]);
   const drivers = q.factors.length ? q.factors.map(x=>`<span class="pdrv" title="${esc(x.why)}">${esc(x.l)} <b>+${Math.round((x.m-1)*100)}%</b></span>`).join('') : '<span class="pdrv">Broad in-market audience · base rate</span>';
   if (compact) return `<div class="pcard sm"><div class="pc-h">${LOCK}<span>Your CPM</span><span class="pc-fix">Audience rate</span></div>
@@ -82,7 +82,7 @@ function priceCard(d, {compact=false}={}){
       ${chs.length>1?`<div class="pc-ch blend"><span class="muted">Blended at your split</span><b>₹${Math.round(blendedCpm(d))}</b><small>${fmtN(d.budget/blendedCpm(d)*1000)} impressions</small></div>`:''}</div>
     <div class="pc-why"><span class="eyebrow">Why this price</span><div class="pc-drv">${drivers}</div>
       <p class="muted">${q.factors.length?`Audience premium ×${q.mult.toFixed(2)}${q.capped?' (capped)':''} on the base rate. The narrower and higher-intent the audience, the higher the CPM — broaden it to lower the price.`:'You are on the base rate. Narrowing by price segment, intent or recency adds a premium.'} Once you launch, this rate is guaranteed for the whole flight — it won't rise with auction prices.</p></div></div>`;
-}
+};
 
 // Budget step: price card on top, split table shows the locked CPM (no cost breakdown)
 const _bud4 = WIZ_STEPS[4];
@@ -93,7 +93,7 @@ WIZ_STEPS[4] = d => priceCard(d) + _bud4(d)
 // Forecast side panel: live CPM while the audience is narrowed
 const _fp = forecastPanel;
 forecastPanel = function(){ const d=S.draft; const h=_fp(); if (!d || S.wiz===4) return h;
-  return h.replace('<div class="funnel">', priceCard(d,{compact:true}) + '<div class="funnel">'); };
+  return h.replace('<div class="funnel">', estCard(d,{compact:true}) + '<div class="funnel">'); };
 
 // Review step: show the price
 const _rev7 = WIZ_STEPS[7];
@@ -146,4 +146,50 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .pcard.sm .pc-rows{display:grid;gap:4px}
 .pcard.sm .pc-rows>div{display:flex;align-items:center;gap:8px;font-size:13px}
 .pcard.sm .pc-rows b{margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums}
+</style>`);
+
+/* ---------- Google-style projection: estimated results with ranges ---------- */
+const RNG = {cpmLo:.92, cpmHi:1.08, reach:.12, vtr:{youtube:[.25,.32]}, ctr:{youtube:[.004,.007], meta:[.009,.014]}};
+const floorCpm = ch => r5(PRICING.cost[ch]*(1+PRICING.minMargin)+2);
+const cpmRange = (ch, q) => [Math.max(floorCpm(ch), r5(q*RNG.cpmLo)), r5(q*RNG.cpmHi)];
+const xrng = (a,b,f=fmtN) => { const x=f(a), y=f(b); return x===y ? x : `${x}–${y}`; };
+const inr = v => '₹'+Math.round(v).toLocaleString('en-IN');
+function projection(d){
+  const q = quoteFor(d); const fc = forecastChannels(d);
+  const rows = fc.rows.filter(r=>q.cpm[r.ch]).map(r=>{ const [lo,hi] = cpmRange(r.ch, q.cpm[r.ch]); const cap = (r.avail||r.imps)*.6;
+    const iLo = Math.min(r.budget/hi*1000, cap), iHi = Math.min(r.budget/lo*1000, cap);
+    const v = RNG.vtr[r.ch], c = RNG.ctr[r.ch]||[.005,.01];
+    return {ch:r.ch, cpm:[lo,hi], imps:[iLo,iHi], budget:r.budget, views: v?[iLo*v[0], iHi*v[1]]:null, clicks:[iLo*c[0], iHi*c[1]], reach:r.reach}; });
+  const S2 = k => [sum(rows.map(r=>r[k]?.[0]||0)), sum(rows.map(r=>r[k]?.[1]||0))];
+  const imps = S2('imps'); const spend = sum(rows.map(r=>r.budget));
+  return {q, rows, imps, cpm:[spend/imps[1]*1000, spend/imps[0]*1000], reach:[fc.reach*(1-RNG.reach), fc.reach*(1+RNG.reach)], views:S2('views'), clicks:S2('clicks'), days:fc.days, hasYT: rows.some(r=>r.views)};
+}
+function estCard(d, {compact=false}={}){
+  const p = projection(d); const drivers = p.q.factors.map(x=>`<span class="pdrv" title="${esc(x.why)}">${esc(x.l)}</span>`).join('');
+  const metric = (l, v, sub='') => `<div class="em"><span>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const grid = `<div class="em-grid">${compact?'':metric('Impressions', xrng(...p.imps))+metric('Reach', xrng(...p.reach), 'unique people')}${metric('Avg. CPM', xrng(...p.cpm, inr))}${p.hasYT?metric('Video views', xrng(...p.views), 'YouTube'):''}${metric('Clicks', xrng(...p.clicks))}</div>`;
+  const foot = `<p class="muted em-foot">Estimates for the whole flight (${p.days} days), based on similar automotive campaigns and the size of your audience. They aren't guaranteed.</p>`;
+  if (compact) return `<div class="pcard sm"><div class="pc-h"><span class="msi s20" aria-hidden="true">insights</span><span>Your estimated results</span></div>${grid}${foot}</div>`;
+  return `<div class="pcard"><div class="pc-h"><span class="msi s20" aria-hidden="true">insights</span><span>Your estimated results</span><span class="pc-fix">${inr(d.budget)} budget</span></div>${grid}
+    <div class="tbl-wrap"><table class="em-tbl"><thead><tr><th>Channel</th><th class="n">Budget</th><th class="n">Impressions</th><th class="n">Avg. CPM</th>${p.hasYT?'<th class="n">Views</th>':''}<th class="n">Clicks</th></tr></thead><tbody>
+      ${p.rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtINR(r.budget)}</td><td class="n">${xrng(...r.imps)}</td><td class="n">${xrng(...r.cpm, inr)}</td>${p.hasYT?`<td class="n">${r.views?xrng(...r.views):'—'}</td>`:''}<td class="n">${xrng(...r.clicks)}</td></tr>`).join('')}</tbody></table></div>
+    ${drivers?`<div class="pc-why"><span class="eyebrow">What's shaping your CPM</span><div class="pc-drv">${drivers}</div><p class="muted">Narrow, high-intent audiences cost more to reach. Broaden the audience to lower the CPM and reach more people.</p></div>`:''}
+    ${foot}</div>`;
+}
+// swap the price card for the projection everywhere
+priceCard = estCard;
+WIZ_STEPS[4] = d => estCard(d) + _bud4(d)
+  .replace(/<th class="n">(Buying|Your) CPM<\/th>/,'<th class="n">Avg. CPM (est.)</th>')
+  .replace(/<td class="n">₹(\d+)<\/td><\/tr>/g, (m,v)=>{ const ch = LIVE_CH.find(c=>quoteFor(S.draft).cpm[c]===+v); return ch ? `<td class="n">${xrng(...cpmRange(ch,+v), inr)}</td></tr>` : m; })
+  .replace(/Off-site CPM = platform media[^.]*\.|CPMs are set by the audience you choose\./, 'CPM ranges are estimates for this audience.');
+WIZ_STEPS[7] = d => { const p = projection(d); return _rev7(d).replace(' · bought on CPM', ` · est. ${xrng(...p.imps)} impressions at ${xrng(...p.cpm, inr)} avg. CPM`); };
+document.head.insertAdjacentHTML('beforeend', `<style>
+.em-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.em{background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.em span{font-size:12px;color:var(--ink-2)}.em b{font-size:18px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.em small{font-size:11px;color:var(--ink-2)}
+.pcard.sm .em-grid{grid-template-columns:1fr 1fr}.pcard.sm .em b{font-size:15px}
+.em-foot{margin:0;font-size:11.5px}
+.pcard .pc-h .msi{color:#E4572E}
+.em-tbl td,.em-tbl th{padding:8px 10px;font-size:13px}
 </style>`);
