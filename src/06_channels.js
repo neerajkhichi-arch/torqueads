@@ -19,6 +19,36 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .flow .st .msi{color:var(--accent)}
 .flow .st b{font-size:13.5px;font-weight:500}
 .flow .st span{font-size:12.5px;color:var(--ink-2)}
+.fneed{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.fneed>div{flex:1}.fneed small{display:block;color:var(--ink-2);font-size:12px}
+.up{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.up label.btn{cursor:pointer}
+.previews{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pcol{display:flex;flex-direction:column;gap:6px}.pcol.h{flex:1 1 300px;max-width:420px}.pcol.v{flex:0 0 190px}.pcol.f{flex:0 1 280px}
+.pv{position:relative;overflow:hidden;border-radius:10px;color:#fff;background:#111}
+.pv video,.pv img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15}
+.pv-h{aspect-ratio:16/9;width:100%}
+.pv-h .adlab{position:absolute;left:10px;bottom:10px;font-size:11px;background:#000a;padding:2px 6px;border-radius:3px}
+.pv-h .skip{position:absolute;right:0;bottom:14px;font-size:12px;background:#000c;padding:6px 12px;border:1px solid #fff5;border-right:0}
+.pv-h .ttl{position:absolute;left:0;right:0;top:0;padding:8px 10px;font-size:12.5px;background:linear-gradient(#000a,#0000)}
+.pv-h .prog{position:absolute;left:0;bottom:0;height:3px;width:28%;background:#F2B233}
+.pv-v{aspect-ratio:9/16;width:190px;border:6px solid #1c1c1f;border-radius:18px}
+.pv-v .top{position:absolute;left:10px;top:8px;font-size:12px;font-weight:600;text-shadow:0 1px 2px #0008;right:10px}
+.pv-v .top .bar{display:block;height:3px;border-radius:2px;background:#fff9}
+.pv-v .side{position:absolute;right:6px;bottom:70px;display:flex;flex-direction:column;gap:10px}
+.pv-v .side .msi{font-size:20px;text-shadow:0 1px 2px #0008}
+.pv-v .bot{position:absolute;left:0;right:0;bottom:0;padding:8px;background:linear-gradient(#0000,#000b);display:flex;flex-direction:column;gap:6px}
+.pv-v .who{display:flex;gap:6px;align-items:center;font-size:11px;padding-right:34px}.pv-v .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px;font-weight:600}.pv-v .who small{opacity:.8;white-space:nowrap}
+.pv-v .av,.pv-f .av{width:22px;height:22px;border-radius:50%;flex:none}
+.pv-v .cta{background:#fff;color:#111;border-radius:6px;text-align:center;font-size:12px;font-weight:600;padding:6px}
+.pv-f{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12.5px;width:100%;max-width:280px}
+.pv-f .hd{display:flex;gap:8px;align-items:center;padding:8px 10px}.pv-f .hd small{display:block;color:var(--ink-2);font-size:11px}
+.pv-f .tx{padding:0 10px 8px}
+.pv-f .m{position:relative;aspect-ratio:4/5;color:#fff}
+.pv-f .ft{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--sunk);gap:8px}
+.pv-f .ft small{color:var(--ink-2);font-size:11px;display:block}
+.pv-f .ft .b{background:var(--line);border-radius:4px;padding:5px 9px;font-weight:500;white-space:nowrap}
 .vmock{position:relative;aspect-ratio:16/9;width:100%;max-width:420px;border-radius:8px;overflow:hidden;color:#fff;font-family:var(--display);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 .vmock .hl{font-size:22px;font-weight:700;line-height:1.1}
 .vmock .adlab{position:absolute;left:10px;bottom:10px;font-size:11px;background:#000a;padding:2px 6px;border-radius:3px;font-family:var(--body)}
@@ -187,17 +217,68 @@ WIZ_STEPS[4] = d => { ensureDraftChannels(d); const sp = effSplit(d);
     <p class="muted" style="margin:0;font-size:12.5px">Shares are normalised to 100%. Off-site CPM = platform media + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} Torque audience fee. ${d.model!=='CPM'&&d.model!=='Sponsorship'?`Your ${d.model} price applies to Torque sites; off-site channels are bought on CPM and reported against the same goal.`:''}</p></div>` : '';
   return _bud(d) + split; };
 
-/* Creative step: add off-site previews */
+/* Creative step: ad formats per channel (horizontal 16:9, vertical 9:16, feed 4:5 / 1:1) */
 const _cr = WIZ_STEPS[6];
-function videoMock(cr){ return `<div class="vmock" style="background:linear-gradient(120deg,${cr.c1},${cr.c2})"><span class="hl">${esc(cr.headline)}</span><span class="adlab">Ad · 0:06</span><span class="skip">Skip ▸</span><span class="prog"></span></div>`; }
-function feedMock(cr, text){ return `<div class="fmock"><div class="hd"><span class="av" style="background:linear-gradient(120deg,${cr.c1},${cr.c2})"></span><span><b>${esc(advName(S.advId))}</b><small>Sponsored</small></span></div><div class="tx">${esc(text||cr.sub)}</div><div class="img" style="background:linear-gradient(120deg,${cr.c1},${cr.c2})">${esc(cr.headline)}</div><div class="ft"><span><small>${esc((cr.url||'').replace(/^https?:\/\//,'').split('/')[0])}</small>${esc(cr.sub)}</span><span class="b">${esc(cr.cta)}</span></div></div>`; }
-WIZ_STEPS[6] = d => { ensureDraftChannels(d); const yt=d.channels.includes('youtube'), mt=d.channels.includes('meta');
-  if (!yt && !mt) return _cr(d);
-  return _cr(d) + `<div class="chcard"><h3>${msi('ios_share','s20')} Off-site creative</h3>
-    <div class="grid g2"><div class="stack">${mt?`<label class="f" for="os-pt">Primary text (Meta)<textarea id="os-pt" maxlength="200" data-bind="draft.offsite.primary" data-live="1">${esc(d.offsite.primary)}</textarea></label>`:''}
-      ${yt?`<label class="f" for="os-vid">Video for YouTube (MP4, 6–30 s)<input id="os-vid" type="file" accept="video/mp4"></label>`:''}
-      <p class="muted" style="margin:0;font-size:12.5px">Headline, call to action and landing page are reused from above. Each platform reviews ads against its own policies before they run.</p></div>
-    <div class="row" style="align-items:flex-start;gap:16px">${yt?`<div class="stack" style="gap:6px;flex:1 1 260px"><span class="eyebrow">YouTube in-stream</span>${videoMock(d.creative)}</div>`:''}${mt?`<div class="stack" style="gap:6px;flex:0 1 300px"><span class="eyebrow">Meta feed</span>${feedMock(d.creative, d.offsite.primary)}</div>`:''}</div></div></div>`; };
+const SHAPES = {
+  h: {label:'Horizontal video · 16:9', spec:'1920×1080 MP4. 15–30 s works best; bumpers are 6 s.', accept:'video/*', ratios:[16/9], icon:'crop_landscape'},
+  v: {label:'Vertical video · 9:16', spec:'1080×1920 MP4 (or an image for Stories). 15–30 s works best. Keep text and logo in the middle; the top and bottom are covered by app buttons.', accept:'video/*,image/*', ratios:[9/16], icon:'crop_portrait'},
+  f: {label:'Feed · 4:5 or 1:1', spec:'1080×1350 or 1080×1080, image or MP4.', accept:'image/*,video/*', ratios:[4/5,1], icon:'crop_square'},
+};
+const PLACEMENTS = {
+  youtube: {instream:['In-stream','h','Skippable after 5 s, before or during videos'], bumper:['Bumper','h','6 s, non-skippable'], infeed:['In-feed','h','In search and home feed, with headline'], shorts:['Shorts','v','Full-screen vertical, between Shorts']},
+  meta: {feed:['Feed','f','Facebook and Instagram feeds'], reels:['Reels','v','Full-screen vertical, sound on'], stories:['Stories','v','Full-screen vertical, between Stories']},
+};
+function neededShapes(d){ const out = {}; // shape -> [[channel, placementKey]]
+  if (d.channels.includes('youtube')) (d.yt.formats||[]).forEach(k=>{ const p=PLACEMENTS.youtube[k]; if(p) (out[p[1]] ||= []).push(['youtube',k]); });
+  if (d.channels.includes('meta')) (d.meta.placements||[]).forEach(k=>{ const p=PLACEMENTS.meta[k]; if(p) (out[p[1]] ||= []).push(['meta',k]); });
+  return out; }
+function assetFor(d, shape){ const a=(d.assets||{})[shape]; if (a) return {a, adapted:false};
+  const fb = shape==='h' ? null : (d.assets||{}).h; // no vertical / feed file: we adapt the horizontal one
+  return fb ? {a:fb, adapted:true} : {a:null, adapted:false}; }
+function media(a, cr, fit){ if (!a) return `<div class="ph" style="background:linear-gradient(140deg,${cr.c1},${cr.c2})"><span>${esc(cr.headline)}</span></div>`;
+  return a.type.startsWith('video') ? `<video src="${a.url}" muted autoplay loop playsinline style="object-fit:${fit||'cover'}"></video>` : `<img src="${a.url}" alt="${esc(cr.headline)}" style="object-fit:${fit||'cover'}">`; }
+function ytH(cr, a, k){ return `<div class="pv pv-h">${media(a,cr)}<span class="adlab">Ad · ${k==='bumper'?'0:06':'0:15'}</span>${k==='bumper'?'':'<span class="skip">Skip ▸</span>'}${k==='infeed'?`<span class="ttl">${esc(cr.headline)}</span>`:''}<span class="prog"></span></div>`; }
+function vert(cr, a, ch, k){ const yt = ch==='youtube';
+  return `<div class="pv pv-v">${media(a,cr)}<div class="top">${yt?'Shorts':(k==='stories'?'<span class="bar"></span>':'Reels')}</div>
+    <div class="side">${['favorite','chat_bubble','send'].map(i=>`<span class="msi">${i}</span>`).join('')}</div>
+    <div class="bot"><div class="who"><span class="av" style="background:linear-gradient(140deg,${cr.c1},${cr.c2})"></span><b>${esc(advName(S.advId))}</b><small>Sponsored</small></div><div class="cta">${esc(cr.cta)}</div></div></div>`; }
+function feed(cr, a, text){ return `<div class="pv pv-f"><div class="hd"><span class="av" style="background:linear-gradient(140deg,${cr.c1},${cr.c2})"></span><span><b>${esc(advName(S.advId))}</b><small>Sponsored</small></span></div><div class="tx">${esc(text||cr.sub)}</div><div class="m">${media(a,cr)}</div><div class="ft"><span><small>${esc((cr.url||'').replace(/^https?:\/\//,'').split('/')[0])}</small>${esc(cr.sub)}</span><span class="b">${esc(cr.cta)}</span></div></div>`; }
+function shapeCheck(sh, a){ if (!a || !a.w) return '';
+  const r = a.w/a.h, ok = SHAPES[sh].ratios.some(x=>Math.abs(r-x)/x < .04);
+  const dur = a.dur ? ` · ${Math.round(a.dur)} s` : '';
+  return ok ? `<span class="pill live">${a.w}×${a.h}${dur}</span>` : `<span class="pill limited">${a.w}×${a.h}${dur} · wrong shape, will be cropped</span>`; }
+WIZ_STEPS[6] = d => { ensureDraftChannels(d); d.assets ||= {}; const cr=d.creative;
+  const owned = d.channels.includes('owned'); const need = neededShapes(d); const shapes = Object.keys(SHAPES).filter(s=>need[s]);
+  let base = _cr(d);
+  if (!owned){ // no banner or site preview when our sites are not a channel
+    base = base.replace(/<label class="f" for="cr-file">[\s\S]*?<\/label>/, '');
+    const i = base.indexOf('<div class="stack"><div class="eyebrow">Preview on');
+    base = base.slice(0, i) + `<div class="stack"><div class="eyebrow">Formats this campaign needs</div>${shapes.length? shapes.map(s=>`<div class="fneed">${msi(SHAPES[s].icon,'s20')}<div><b>${SHAPES[s].label}</b><small>${need[s].map(([ch,k])=>CH[ch].name+' '+PLACEMENTS[ch][k][0]).join(' · ')}</small></div>${(d.assets[s])?'<span class="pill live">Uploaded</span>':'<span class="pill limited">To upload</span>'}</div>`).join('') : '<p class="muted">Pick YouTube formats or Meta placements in the Channels step.</p>'}</div></div>`;
+  }
+  if (!shapes.length) return base;
+  const uploads = shapes.map(s=>{ const a=d.assets[s]; const fb = !a && s!=='h' && d.assets.h;
+    return `<div class="up">
+      <div class="row" style="gap:8px">${msi(SHAPES[s].icon,'s20')}<b style="font-weight:500">${SHAPES[s].label}</b><span style="flex:1"></span>${a?shapeCheck(s,a):(fb?'<span class="pill limited">Will adapt your 16:9 video</span>':'')}</div>
+      <small class="muted">Used for: ${need[s].map(([ch,k])=>CH[ch].name+' '+PLACEMENTS[ch][k][0]).join(', ')}. ${SHAPES[s].spec}</small>
+      <div class="row" style="gap:8px"><label class="btn sm" for="as-${s}">${a?'Replace file':'Upload file'}<input id="as-${s}" type="file" accept="${SHAPES[s].accept}" data-act-change="asset" data-shape="${s}" style="display:none"></label>${a?`<span class="muted" style="font-size:12.5px">${esc(a.name)}</span><button class="linkbtn" data-act="asset-clear" data-shape="${s}">Remove</button>`:''}</div></div>`; }).join('');
+  const prev = [];
+  if (d.channels.includes('youtube')) (d.yt.formats||[]).forEach(k=>{ const p=PLACEMENTS.youtube[k]; if(!p) return; const {a}=assetFor(d,p[1]);
+    prev.push(`<div class="pcol ${p[1]}"><span class="eyebrow">YouTube ${p[0]}</span>${p[1]==='v'?vert(cr,a,'youtube',k):ytH(cr,a,k)}<small class="muted">${p[2]}</small></div>`); });
+  if (d.channels.includes('meta')) (d.meta.placements||[]).forEach(k=>{ const p=PLACEMENTS.meta[k]; if(!p) return; const {a}=assetFor(d,p[1]);
+    prev.push(`<div class="pcol ${p[1]}"><span class="eyebrow">Meta ${p[0]}</span>${p[1]==='v'?vert(cr,a,'meta',k):feed(cr,a,d.offsite.primary)}<small class="muted">${p[2]}</small></div>`); });
+  const missingV = need.v && !d.assets.v, missingF = need.f && !d.assets.f;
+  return base + `<div class="chcard"><h3>${msi('movie','s20')} Video and social formats</h3>
+    <p class="muted" style="margin:0;font-size:13px">Upload one file per shape. Each is reused for every placement that needs that shape.</p>
+    <div class="grid g2" style="align-items:start"><div class="stack" style="gap:12px">${uploads}
+      ${d.channels.includes('meta')?`<label class="f" for="os-pt">Primary text (Meta)<textarea id="os-pt" maxlength="200" data-bind="draft.offsite.primary" data-live="1">${esc(d.offsite.primary)}</textarea></label>`:''}
+      ${(missingV||missingF)?`<div class="note warn">${[missingV&&'vertical 9:16',missingF&&'feed 4:5'].filter(Boolean).join(' and ')} not uploaded: we'll centre-crop your horizontal video${d.assets.h?'':' once it is uploaded'}. A purpose-made vertical cut usually performs better on Shorts and Reels.</div>`:''}
+      <p class="muted" style="margin:0;font-size:12.5px">Headline, call to action and landing page come from above. YouTube and Meta review every ad against their own policies before it runs.</p></div>
+    <div class="previews">${prev.join('')}</div></div></div>`; };
+ACT_CHANGE.asset = el => { const f=el.files[0]; if(!f) return; const s=el.dataset.shape; const url=URL.createObjectURL(f);
+  const a = {name:f.name, type:f.type||'video/mp4', url}; const done=()=>{ S.draft.assets[s]=a; render(); };
+  if (a.type.startsWith('video')){ const v=document.createElement('video'); v.preload='metadata'; v.onloadedmetadata=()=>{ a.w=v.videoWidth; a.h=v.videoHeight; a.dur=v.duration; done(); }; v.onerror=done; v.src=url; }
+  else { const im=new Image(); im.onload=()=>{ a.w=im.naturalWidth; a.h=im.naturalHeight; done(); }; im.onerror=done; im.src=url; } };
+ACT['asset-clear'] = el => { const s=el.dataset.shape; const a=S.draft.assets?.[s]; if (a) URL.revokeObjectURL(a.url); delete S.draft.assets[s]; render(); };
 
 /* Review step: add channels */
 const _rev = WIZ_STEPS[7];
