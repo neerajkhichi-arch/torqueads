@@ -326,3 +326,12 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .scard .v{font-size:14.5px!important}
 .scard>.dd{width:26px;height:26px}
 </style>`);
+
+/* ---------- Brand: CarDekho colours in the wordmark (no T mark) ---------- */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.logo svg{display:none}
+.logo{padding-left:6px}
+.logo b{font-size:27px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+.logo b .tq{background:linear-gradient(100deg,#F58B5E 0%,#EC6A3C 45%,#D9472A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .by strong{color:#E4572E}
+</style>`);
