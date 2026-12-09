@@ -2470,4 +2470,47 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   enhance();
 })();
 
+/* ---------- Declutter: bigger logo, lighter navigation, compact scope cards ---------- */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.gbar{min-height:76px}
+.logo{gap:12px;padding-right:8px}
+.logo svg{width:42px;height:42px}
+.logo b{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.4px}
+.logo .by{font-size:12.5px;margin-top:3px}
+.acct-sel{margin-left:20px!important}
+.acct-sel .a-main{font-size:16px}
+.acct-sel .a-main small{font-size:12.5px}
+
+.shell{grid-template-columns:84px 240px minmax(0,1fr)}
+.shell.collapsed{grid-template-columns:84px minmax(0,1fr)}
+.rail{gap:10px}
+.fab{width:48px;height:48px;border-radius:16px;background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.fab:hover{background:var(--grad);transform:translateY(-1px)}
+.fab .msi{font-size:26px}
+.fablbl{font-size:12px;margin:-4px 0 10px}
+.rail-item{font-size:12px;width:76px}
+.rail-item .ic{width:52px;height:30px}
+
+.subnav{gap:2px;padding:6px 12px 40px 4px}
+.nitem{min-height:42px;font-size:14.5px;border-radius:12px;padding:0 14px}
+.nitem[aria-current="page"],.nitem[aria-current="page"]:hover{background:var(--accent-soft);color:var(--accent-soft-ink);box-shadow:none;font-weight:600}
+.nitem .ct{background:var(--sunk);border-radius:99px;padding:1px 8px;opacity:1;font-size:12px}
+.nitem[aria-current="page"] .ct{background:var(--surface)}
+.ngroup{background:transparent;padding:0;border-radius:0;margin-top:14px}
+.ngroup>.nitem{font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--ink-3);min-height:30px;font-weight:500;font-family:var(--body)}
+.ngroup>.nitem:hover{background:transparent;color:var(--ink-2)}
+.ngroup>.nitem .msi{font-size:18px}
+.ngroup .kids{gap:2px}
+.ngroup .kids .nitem{padding-left:14px}
+
+.scope{padding:2px 0 10px}
+.scard{padding:6px 8px!important;min-width:220px;border-radius:14px!important}
+.scard.cur{border:1px solid color-mix(in srgb, var(--line) 60%, transparent);background:var(--surface)!important}
+.scard .ic{width:34px;height:34px;border-radius:10px}
+.scard .ic .msi{font-size:19px}
+.scard .l{font-size:11px!important}
+.scard .v{font-size:14.5px!important}
+.scard>.dd{width:26px;height:26px}
+</style>`);
+
 </script>
