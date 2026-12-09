@@ -183,6 +183,7 @@ function ga4Card(d){ const g = ga4State(d); const sites = (d.sites?.length? d.si
 
 /* ---------- wizard: Channels step replaces Websites ---------- */
 WIZ[1] = 'Channels';
+WIZ[3] = 'Locations';   // only geography until our own sites (page inventory) launch
 const _newDraft = newDraft;
 newDraft = (extra={}) => Object.assign(_newDraft({}), {
   channels:['youtube','meta'], split:{youtube:55,meta:45},
