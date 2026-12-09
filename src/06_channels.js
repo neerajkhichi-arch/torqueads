@@ -217,12 +217,25 @@ WIZ_STEPS[3] = d => { ensureDraftChannels(d); const offs = d.channels.filter(c=>
 
 /* Budget step: add channel split */
 const _bud = WIZ_STEPS[4];
+const _freq = WIZ_STEPS[5];
+// Off-site only (YouTube / Meta): no pricing model, bid or sponsorship fee — platforms are bought on CPM
+function budgetOffsite(d){ d.model='CPM'; const days=Math.max(1,Math.round((new Date(d.end)-new Date(d.start))/DAY)+1);
+  return `<div class="grid g2"><label class="f" for="d-bud">Total campaign budget (₹)<input id="d-bud" type="number" min="10000" step="10000" data-bind="draft.budget" data-live="fc" value="${d.budget}"></label>
+    <label class="f" for="d-daily">Daily budget cap (₹)<input id="d-daily" type="number" min="0" step="1000" data-bind="draft.daily" data-live="fc" value="${d.daily}"></label>
+    <label class="f" for="d-start">Start<input id="d-start" type="date" data-bind="draft.start" data-rr="1" value="${d.start}"></label>
+    <label class="f" for="d-end">End<input id="d-end" type="date" data-bind="draft.end" data-rr="1" value="${d.end}"></label></div>
+    <div class="note">Even pacing target: <b>${fmtINRx(d.budget/days)}/day</b> over ${days} days. YouTube and Meta are bought on CPM in Torque's accounts; delivery stops automatically when spend reaches the total budget.</div>`; }
+WIZ_STEPS[5] = d => { ensureDraftChannels(d); if (d.channels.includes('owned')) return _freq(d);
+  return `<div class="opt-grid">${[[1,'1 per person / day','Best for launches'],[3,'3 per person / day','Balance of reach and recall'],[2,'2 per person / week','Light-touch, always-on']].map(([n,l,t])=>{ const per = l.includes('week')?'week':'day'; return `<button class="opt" data-act="freq" data-n="${n}" data-per="${per}" aria-pressed="${d.freq.n===n&&d.freq.per===per}"><b>${l}</b><small>${t}</small></button>`; }).join('')}</div>
+     <div class="grid g2"><label class="f" for="d-fn">Custom cap — impressions<input id="d-fn" type="number" min="1" max="50" data-bind="draft.freq.n" data-rr="1" value="${d.freq.n}"></label>
+     <label class="f" for="d-fp">per<select id="d-fp" data-bind="draft.freq.per" data-rr="1"><option value="day" ${d.freq.per==='day'?'selected':''}>day</option><option value="week" ${d.freq.per==='week'?'selected':''}>week</option></select></label></div>
+     <div class="note">The cap is set on each platform where the campaign type supports it. Where it doesn't, YouTube and Meta manage frequency automatically.</div>`; };
 WIZ_STEPS[4] = d => { ensureDraftChannels(d); const sp = effSplit(d);
   const split = d.channels.length>1 ? `<div class="chcard"><h3>${msi('donut_large','s20')} Budget split by channel</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n">Share (%)</th><th class="n">Budget</th><th class="n">Buying CPM</th></tr></thead><tbody>
     ${d.channels.map(ch=>`<tr><td>${chTag(ch)}</td><td class="n"><input type="number" min="0" max="100" id="sp-${ch}" aria-label="${CH[ch].name} share" value="${Math.round((+d.split[ch]||0))}" data-bind="draft.split.${ch}" data-live="fc" data-rr="1" style="width:90px;text-align:right;height:34px"></td><td class="n">${fmtINR(d.budget*sp[ch])}</td><td class="n">₹${Math.round(chCpm(ch,d))}</td></tr>`).join('')}</tbody></table></div>
-    <p class="muted" style="margin:0;font-size:12.5px">Shares are normalised to 100%. Off-site CPM = platform media + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} Torque audience fee. ${d.model!=='CPM'&&d.model!=='Sponsorship'?`Your ${d.model} price applies to Torque sites; off-site channels are bought on CPM and reported against the same goal.`:''}</p></div>` : '';
-  return _bud(d) + split; };
+    <p class="muted" style="margin:0;font-size:12.5px">Shares are normalised to 100%. Off-site CPM = platform media + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} Torque audience fee. ${d.channels.includes('owned')&&d.model!=='CPM'&&d.model!=='Sponsorship'?`Your ${d.model} price applies to Torque sites; off-site channels are bought on CPM and reported against the same goal.`:''}</p></div>` : '';
+  return (d.channels.includes('owned') ? _bud(d) : budgetOffsite(d)) + split; };
 
 /* Creative step: ad formats per channel (horizontal 16:9, vertical 9:16, feed 4:5 / 1:1) */
 const _cr = WIZ_STEPS[6];
@@ -259,6 +272,8 @@ WIZ_STEPS[6] = d => { ensureDraftChannels(d); d.assets ||= {}; const cr=d.creati
   let base = _cr(d);
   if (!owned){ // no banner or site preview when our sites are not a channel
     base = base.replace(/<label class="f" for="cr-file">[\s\S]*?<\/label>/, '');
+    base = base.replace(/<div class="grid g2" style="gap:6px"><label class="f" for="cr-c1">[\s\S]*?<\/label><\/div>/, '');
+    base = base.replace('utm_source=torque&amp;utm_medium=display', 'utm_source={youtube|meta}&amp;utm_medium=paid_video');
     const i = base.indexOf('<div class="stack"><div class="eyebrow">Preview on');
     base = base.slice(0, i) + `<div class="stack"><div class="eyebrow">Formats this campaign needs</div>${shapes.length? shapes.map(s=>`<div class="fneed">${msi(SHAPES[s].icon,'s20')}<div><b>${SHAPES[s].label}</b><small>${need[s].map(([ch,k])=>CH[ch].name+' '+PLACEMENTS[ch][k][0]).join(' · ')}</small></div>${(d.assets[s])?'<span class="pill live">Uploaded</span>':'<span class="pill limited">To upload</span>'}</div>`).join('') : '<p class="muted">Pick YouTube formats or Meta placements in the Channels step.</p>'}</div></div>`;
   }
@@ -314,6 +329,7 @@ forecastPanel = function(){
 BREAKDOWNS.channel = ['Channel', c => (c.channels||['owned']).map(ch=>[CH[ch].name, effSplit(c)[ch]])];
 
 /* ---------- navigation ---------- */
+(()=>{ const c=ADV_RAIL.find(r=>r.key==='campaigns'); const g=c&&c.items.find(i=>i.group); if (g) g.items=g.items.filter(i=>i[0]!=='inventory'); })();
 ADV_RAIL.splice(1, 0, {key:'channels', icon:'hub', label:'Channels', items:[['reach','Reach planner'],['offsite','YouTube & Meta']]});
 ADM_RAIL[1].items.splice(1, 0, ['network','Publisher network']);
 ADM_RAIL[2].items.splice(1, 0, ['activation','Audience activation']);
