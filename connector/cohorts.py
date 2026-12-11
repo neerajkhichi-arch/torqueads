@@ -29,7 +29,7 @@ INTENTS = {   # what the visitor did, beyond viewing pages in the category
     "reviews":  {"url": ["/reviews", "/user-reviews"]},
     "lead":     {"event": ["generate_lead", "lead_submit", "test_drive_request"]},
 }
-RECENCY_DAYS = [7, 30, 90]
+RECENCY_DAYS = [7, 14, 30, 60, 90]   # 60 = default lookback (ReachIQ)
 
 # ---- how blocks map to GA4 on each site -------------------------------------------------
 # Each rule is (event parameter, [values it CONTAINS]) — OR across the values.

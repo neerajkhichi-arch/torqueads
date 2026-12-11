@@ -197,7 +197,7 @@ WIZ_STEPS[1] = d => { ensureDraftChannels(d); const has = ch => d.channels.inclu
   return `<p class="muted" style="margin:0">Reach your audience on YouTube and Meta. Our own sites and partner publishers will be added in a later phase. Your audience list is never shared with you or other advertisers; Torque runs the off-site buys in its own managed accounts.</p>
   <div class="opt-grid">${CH_ORDER.map(card).join('')}</div>
   ${has('owned')?`<div class="chcard"><h3>${msi('language','s20')} Torque sites</h3>${chips('draft.sites',Object.values(SITES).map(s=>[s.id,`${s.name} <span class="muted">· ${fmtN(s.uv)} users</span>`]),d.sites)}</div>`:''}
-  ${has('youtube')?`<div class="chcard"><h3>${msi('smart_display','s20')} YouTube formats</h3>${chips('draft.yt.formats',[['instream','In-stream'],['shorts','Shorts'],['infeed','In-feed'],['bumper','Bumper (6 s)']],d.yt.formats)}<p class="muted" style="margin:0;font-size:12.5px">${ga4Card(d)}Bought as a Demand Gen campaign in Torque's Google Ads account; Google places the ads across the YouTube surfaces you select.</p>${''}</div>`:''}
+  ${has('youtube')?`<div class="chcard"><h3>${msi('smart_display','s20')} YouTube formats</h3>${chips('draft.yt.formats',[['instream','Skippable in-stream'],['nonskip','Non-skippable (≤15 s)'],['bumper','Bumper (6 s)'],['shorts','Shorts'],['infeed','In-feed']],d.yt.formats)}<p class="muted" style="margin:0;font-size:12.5px">${ga4Card(d)}Bought as a Demand Gen campaign in Torque's Google Ads account; Google places the ads across the YouTube surfaces you select.</p>${''}</div>`:''}
   ${has('meta')?`<div class="chcard"><h3>${msi('diversity_3','s20')} Meta placements</h3>${chips('draft.meta.platforms',[['fb','Facebook'],['ig','Instagram']],d.meta.platforms)}${chips('draft.meta.placements',[['feed','Feed'],['stories','Stories'],['reels','Reels']],d.meta.placements)}</div>`:''}
   ${has('network')?`<div class="chcard"><h3>${msi('hub','s20')} Publisher network</h3><div class="f"><span>Content categories</span>${chips('draft.net.cats',NET_CATS.map(c=>[c,`${c} <span class="muted">· ${netLive().filter(p=>p.cat===c).length}</span>`]),d.net.cats)}</div>
      <label class="chk" for="net-ex"><input id="net-ex" type="checkbox" data-bind="draft.net.exchange" data-rr="1" ${d.net.exchange?'checked':''}> Also buy the open exchange (OpenRTB) — ${EXCHANGE.sites}</label>
@@ -245,7 +245,7 @@ const SHAPES = {
   f: {label:'Feed · 4:5 or 1:1', spec:'1080×1350 or 1080×1080, image or MP4.', accept:'image/*,video/*', ratios:[4/5,1], icon:'crop_square'},
 };
 const PLACEMENTS = {
-  youtube: {instream:['In-stream','h','Skippable after 5 s, before or during videos'], bumper:['Bumper','h','6 s, non-skippable'], infeed:['In-feed','h','In search and home feed, with headline'], shorts:['Shorts','v','Full-screen vertical, between Shorts']},
+  youtube: {instream:['Skippable in-stream','h','Skippable after 5 s, before or during videos'], nonskip:['Non-skippable in-stream','h','Up to 15 s, can’t be skipped'], bumper:['Bumper','h','6 s, non-skippable'], infeed:['In-feed','h','In search and home feed, with headline'], shorts:['Shorts','v','Full-screen vertical, between Shorts']},
   meta: {feed:['Feed','f','Facebook and Instagram feeds'], reels:['Reels','v','Full-screen vertical, sound on'], stories:['Stories','v','Full-screen vertical, between Stories']},
 };
 function neededShapes(d){ const out = {}; // shape -> [[channel, placementKey]]
@@ -257,7 +257,7 @@ function assetFor(d, shape){ const a=(d.assets||{})[shape]; if (a) return {a, ad
   return fb ? {a:fb, adapted:true} : {a:null, adapted:false}; }
 function media(a, cr, fit){ if (!a) return `<div class="ph" style="background:linear-gradient(140deg,${cr.c1},${cr.c2})"><span>${esc(cr.headline)}</span></div>`;
   return a.type.startsWith('video') ? `<video src="${a.url}" muted autoplay loop playsinline style="object-fit:${fit||'cover'}"></video>` : `<img src="${a.url}" alt="${esc(cr.headline)}" style="object-fit:${fit||'cover'}">`; }
-function ytH(cr, a, k){ return `<div class="pv pv-h">${media(a,cr)}<span class="adlab">Ad · ${k==='bumper'?'0:06':'0:15'}</span>${k==='bumper'?'':'<span class="skip">Skip ▸</span>'}${k==='infeed'?`<span class="ttl">${esc(cr.headline)}</span>`:''}<span class="prog"></span></div>`; }
+function ytH(cr, a, k){ return `<div class="pv pv-h">${media(a,cr)}<span class="adlab">Ad · ${k==='bumper'?'0:06':'0:15'}</span>${['bumper','nonskip'].includes(k)?'':'<span class="skip">Skip ▸</span>'}${k==='infeed'?`<span class="ttl">${esc(cr.headline)}</span>`:''}<span class="prog"></span></div>`; }
 function vert(cr, a, ch, k){ const yt = ch==='youtube';
   return `<div class="pv pv-v">${media(a,cr)}<div class="top">${yt?'Shorts':(k==='stories'?'<span class="bar"></span>':'Reels')}</div>
     <div class="side">${['favorite','chat_bubble','send'].map(i=>`<span class="msi">${i}</span>`).join('')}</div>
