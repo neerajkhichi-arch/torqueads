@@ -2724,6 +2724,24 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .grid.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 </style>`);
 
+/* ---------- BigQuery route: custom cohorts → Google customer list (+ Meta) ---------- */
+const BQ = {matchYT:.52};   // customer-list match rate on Google (typ. 20–60%)
+const _chA = chAudience;
+chAudience = function(ch, d){
+  if (ch!=='youtube') return _chA(ch, d);
+  const pool = cohortPool(d.audience);
+  const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT;       // logged-in users via BigQuery
+  return ga4State(d).ready ? Math.max(_chA(ch, d), bq) : bq;                    // GA4 list (anonymous too) when the cohort has one
+};
+ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience);
+  const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT, ga = pool * OFFSITE.consent * OFFSITE.googleMatch;
+  const row = (ok, icon, title, sub) => `<div class="ga4row"><span class="msi" style="color:${ok?'var(--good)':'var(--warn)'}">${icon}</span><div><b style="font-weight:500">${title}</b><div class="muted" style="font-size:12.5px">${sub}</div></div></div>`;
+  return row(g.ready, g.ready?'check_circle':'block', `GA4 audience${g.ready?': '+esc(g.key):' — not used'}`, g.ready ? `Ready · reaches every consented visitor Google recognises, logged in or not (~${fmtN(ga)})` : 'Custom cohorts skip GA4 (limited audience slots per property)')
+       + row(true, 'database', 'BigQuery customer list', `Built from the GA4 export, refreshed daily (first fill up to 48 h). Logged-in, consented users only (~${fmtN(bq)} matched)`); };
+CH.youtube.desc = 'Reaches YouTube two ways: a GA4 audience (every consented visitor) for ready cohorts, and a BigQuery customer list (logged-in users, refreshed daily) for any cohort. Runs as Demand Gen: in-stream, Shorts and feeds.';
+const _w1bq = WIZ_STEPS[1];
+WIZ_STEPS[1] = d => _w1bq(d).replace(/<b>YouTube<\/b> reaches them through GA4 audiences[^.]*\./, '<b>YouTube</b> reaches them through GA4 audiences (ready cohorts, any consented visitor) and BigQuery customer lists (any cohort, logged-in users with a hashed email or phone).');
+
 /* ---------- Visual polish: modern look, motion, count-up numbers ----------
    Loaded last so it sits on top of every other stylesheet. Respects reduced motion. */
 document.head.insertAdjacentHTML('beforeend', `<style>

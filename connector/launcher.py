@@ -26,6 +26,20 @@ def launch(conn, line_item_id, activate=False):
     li = dict(li)
     platform = "google" if li["channel"] == "youtube" else "meta"
     budget = media_budget(li)
+    if platform == "google" and GOOGLE_AUDIENCE_SOURCE == "both":
+        # Both routes: GA4 lists (anonymous visitors) + the BigQuery customer list (logged-in users), whichever are ready
+        lists, why = ga4_audiences.ready_lists(conn, li["cohort_id"])
+        m = conn.execute("SELECT * FROM platform_audience_map WHERE cohort_id=? AND platform='google'", (li["cohort_id"],)).fetchone()
+        if m and m["status"] == "ready" and m["platform_audience_id"]:
+            lists = list(lists or []) + [m["platform_audience_id"]]
+        if not lists:
+            raise SystemExit(f"Cohort {li['cohort_id']} has no ready Google list yet: GA4 ({why}) and the BigQuery "
+                             "customer list (run bq_cohorts.py pull + audience_sync.py; first fill takes up to 48 h).")
+        print(f"\n▶ Launching {line_item_id} on youtube · cohort {li['cohort_id']} → lists {lists}"
+              f" · media budget ₹{budget:,.0f} (of ₹{float(li['budget_total']):,.0f})")
+        if not li["youtube_video_id"]:
+            raise SystemExit("YouTube needs the video on YouTube first (youtube_video_id).")
+        return _save(conn, line_item_id, platform, google_ads.launch(li, lists, budget), activate)
     if platform == "google" and GOOGLE_AUDIENCE_SOURCE == "ga4":
         # GA4 path: the cohort is a GA4 audience per site, shared to Google Ads by the GA4 link
         lists, why = ga4_audiences.ready_lists(conn, li["cohort_id"])

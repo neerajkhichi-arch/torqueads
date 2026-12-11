@@ -12,7 +12,8 @@ This service connects the two halves: **our audience base** (cohorts built on Ca
 |---|---|---|
 | ① Identity join | `schema.sql` (`identity`, `consent`, `cohort_membership`) | none, internal |
 | ②a Google audience | `ga4_audiences.py`, `cohorts.py`, `destinations/ga4.py` | **GA4 Admin API** (v1alpha) `properties.audiences.create`; the GA4 → Google Ads link shares it; **Google Ads API** finds the shared list |
-| ②b Meta audience | `audience_sync.py` | Meta **Marketing API** `/{audience_id}/users` (hashed, consented). Google Customer Match via the **Data Manager API** is optional: `GOOGLE_AUDIENCE_SOURCE=customer_match` |
+| ②b BigQuery route | `bq_cohorts.py` → `audience_sync.py` | **BigQuery** (GA4 export) → **Google Ads Data Manager** customer list + Meta custom audience |
+| ②c Meta audience | `audience_sync.py` | Meta **Marketing API** `/{audience_id}/users` (hashed, consented). Google Customer Match via the **Data Manager API** is optional: `GOOGLE_AUDIENCE_SOURCE=customer_match` |
 | ③ Launch | `launcher.py` | Google **Ads API**: Demand Gen campaign, ad group targeting the list, video ad · Meta **Marketing API**: campaign → ad set (`custom_audiences`) → creative → ad |
 | ④ Sync back | `monitor.py` | Google Ads API reporting · Meta Insights API |
 
@@ -35,6 +36,34 @@ and `archive-stale` frees slots so a property never hits its audience cap.
 **Setup:** add the connector's service account to each GA4 property (Editor or Marketer), and set
 `GA4_PROP_ZIGWHEELS`. Price bands use model-page lists until a `price_bucket` event parameter is registered
 in GA4. Then set `GA4_PRICE_PARAM_<SITE>=price_bucket` and price matching becomes exact.
+
+## Google: the BigQuery route (custom cohorts, no GA4 audience cap)
+
+GA4 audiences reach every consented visitor, including anonymous ones, but each GA4 property holds a limited
+number of audiences. The BigQuery route has no cap, so every custom cohort sales builds becomes its own list.
+
+```
+GA4 → BigQuery export ─► bq_cohorts.py build ─► reachiq_audiences.c_<cohort> ─► Google Ads Data Manager (customer list, daily)
+   (events_*)             (cohort SQL + identity       (hashed email/phone,        └► or: bq_cohorts.py pull → audience_sync.py
+                           + consent join)               consented only)               → Data Manager API + Meta
+```
+
+* `python bq_cohorts.py size car.suv.10_20l.any.60d` shows visitors vs logged-in vs identifiable vs consented. Run this first:
+  it tells you how much of a cohort the BigQuery route can reach.
+* `build` writes the cohort table; connect it once in Google Ads › Audience manager › Customer list › BigQuery, with a daily schedule.
+* `pull` loads members locally so `audience_sync.py` uploads only adds and removes, to Google and Meta.
+
+**Limits.** Only identifiable users (hashed email or phone from login, lead or app) with off-site consent are sent.
+Customer lists take 6–48 h to fill after each upload, so this route refreshes daily; it is not real-time.
+Match rates are typically 20–60%.
+
+**Which route is used.** `GOOGLE_AUDIENCE_SOURCE=both` (default): YouTube targets the GA4 lists (if the cohort has one)
+plus the BigQuery customer list, whichever are ready. `ga4` or `bigquery` use one route only.
+
+**Setup.** Set `BQ_PROJECT`, the export datasets (`BQ_DS_CARDEKHO`, `BQ_DS_BIKEDEKHO`, `BQ_DS_ZIGWHEELS`),
+and identity/consent tables keyed by the GA4 `user_id` (`BQ_IDENTITY_TABLE`, `BQ_CONSENT_TABLE`).
+The service account needs BigQuery Data Viewer on the export, Data Editor on `reachiq_audiences`, and
+Google Ads admin access for the Data Manager connection.
 
 ## Try it now (no credentials needed)
 
