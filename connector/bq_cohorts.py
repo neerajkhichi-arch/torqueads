@@ -25,8 +25,9 @@ from datetime import datetime
 
 import cohorts
 import db
-from config import (BQ_CONSENT_TABLE, BQ_GA4_DATASETS, BQ_IDENTITY_TABLE, BQ_LOCATION, BQ_OUT_DATASET,
-                    BQ_PROJECT, DRY_RUN)
+from config import (BQ_CONSENT_TABLE, BQ_FLAT_DATASET, BQ_FLAT_DATE_COL, BQ_FLAT_PROJECT, BQ_FLAT_TABLES,
+                    BQ_GA4_DATASETS, BQ_IDENTITY_TABLE, BQ_LOCATION, BQ_OUT_DATASET, BQ_PROJECT, BQ_RAW_PROJECT,
+                    BQ_SOURCE, DRY_RUN)
 
 
 def _p(key: str) -> str:
@@ -74,12 +75,23 @@ def cohort_sql(key: str) -> str:
     c = cohorts.parse(key)
     parts = []
     for site in cohorts.VERTICALS[c["vertical"]]:
-        ds = BQ_GA4_DATASETS.get(site)
         where = _site_where(site, c)
-        if not ds or not where:
+        if not where:
+            continue
+        flat = BQ_FLAT_TABLES.get(site) if BQ_SOURCE == "flat" else None
+        if flat:   # cheaper flat tables; they keep the raw event_params array, so the same filters apply
+            dcol = f"SAFE.PARSE_DATE('%Y%m%d', REPLACE(CAST({BQ_FLAT_DATE_COL} AS STRING), '-', ''))"
+            parts.append(f"""  SELECT user_pseudo_id, user_id, MAX(TIMESTAMP_MICROS(event_timestamp)) AS last_seen, '{site}' AS site
+  FROM `{BQ_FLAT_PROJECT}.{BQ_FLAT_DATASET}.{flat}`
+  WHERE {dcol} >= DATE_SUB(CURRENT_DATE('Asia/Kolkata'), INTERVAL {c['days']} DAY)
+    AND {where}
+  GROUP BY 1, 2""")
+            continue
+        ds = BQ_GA4_DATASETS.get(site)
+        if not ds:
             continue
         parts.append(f"""  SELECT user_pseudo_id, user_id, MAX(TIMESTAMP_MICROS(event_timestamp)) AS last_seen, '{site}' AS site
-  FROM `{BQ_PROJECT or 'PROJECT'}.{ds}.events_*`
+  FROM `{BQ_RAW_PROJECT}.{ds}.events_*`
   WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE('Asia/Kolkata'), INTERVAL {c['days']} DAY))
                           AND FORMAT_DATE('%Y%m%d', CURRENT_DATE('Asia/Kolkata'))
     AND {where}

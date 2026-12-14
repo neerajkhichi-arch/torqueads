@@ -63,7 +63,7 @@ const _w6 = WIZ_STEPS[6];
 WIZ_STEPS[6] = d => { ensureDraftChannels(d); const rows = specRows(d);
   return `<div class="chcard"><h3>${msi('rule','s20')} Format specs for this campaign</h3><div class="tbl-wrap"><table><thead><tr><th>Placement</th><th>Aspect</th><th>Size</th><th>Duration</th><th>Assets</th><th>Status</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${chTag(r.ch)} ${r.name}</td><td>${r.ar}</td><td>${r.size}</td><td>${durTxt(r.dur)}</td><td class="ink2">${r.assets}</td><td><span class="pill ${r.st==='ok'?'live':r.st==='bad'?'bad':'limited'}">${esc(r.msg)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Pick formats in the Channels step.</td></tr>'}</tbody></table></div>
-    <p class="muted" style="margin:0;font-size:12.5px">Video length must sit within each placement's range (6–30 s overall; bumpers 6 s; non-skippable up to 15 s). Wrong lengths block launch.</p></div>` + _w6(d); };
+    <p class="muted" style="margin:0;font-size:12.5px">Each length needs its own upload: bumpers 6 s, non-skippable up to 15 s, skippable at the length you chose (up to 3 min main films and 30–50 s cutdowns). Wrong lengths, wrong shapes, or a vertical crop without OEM sign-off block launch.</p></div>` + _w6(d); };
 
 /* ---------- 5. buying model on the Budget step ---------- */
 const _w4b = WIZ_STEPS[4];

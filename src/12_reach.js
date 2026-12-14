@@ -9,6 +9,8 @@
    ===================================================================== */
 
 /* ---- inputs that now move the forecast ---- */
+const TEMP = {hot:{size:.22, price:1.30, label:"Hot", desc:"High intent, price checks, repeat visits, last 14 days"}, warm:{size:1, price:1, label:"Warm", desc:"Researched in the last 60 days"}, mix:{size:1.6, price:.80, label:"Warm + Cool", desc:"Adds older or lighter engagement (61–180 days); sold only in this mix"}};
+const tempSize = d => (TEMP[d.temp]||TEMP.warm).size;
 const geoShare = d => d.geos?.length ? Math.min(1, sum(d.geos.map(g=>GEO_SHARE[GEOS.indexOf(g)]||0))) : 1;   // GEO_SHARE from the engine
 const flightDays = d => Math.max(1, Math.round((new Date(d.end)-new Date(d.start))/DAY)+1);
 const YT_FMT = { instream:{cpm:1.00}, nonskip:{cpm:1.20, c100:.85}, bumper:{cpm:.90, c100:.92}, shorts:{cpm:.80, c100:.30}, infeed:{cpm:.70, c100:.20} };
@@ -26,7 +28,7 @@ const SPREAD = 2.2;                              // how fast reach saturates wit
 function freqCapTotal(d){ const n = +d.freq?.n || 3, days = flightDays(d); return d.freq?.per==='week' ? n*Math.ceil(days/7) : n*days; }
 
 /* geo applies to everything downstream; off-site campaigns use all three sites */
-const _chA0 = chAudience; chAudience = (ch, d) => _chA0(ch, d) * geoShare(d);
+const _chA0 = chAudience; chAudience = (ch, d) => _chA0(ch, d) * geoShare(d) * tempSize(d);
 const _edc0 = ensureDraftChannels; ensureDraftChannels = d => { _edc0(d); if (!d.channels.includes('owned')) d.sites = ['cd','bd','zw']; d.ytLen ||= 15; };
 
 /* consistent CPV: CPV = CPM ÷ 1000 ÷ view rate */
@@ -37,7 +39,7 @@ cpvQuote = d => { const q = quoteFor(d).cpm.youtube * ytMix(d).cpm; const v = vt
 /* ---- THE model ---- */
 function reachModel(d){
   ensureDraftChannels(d);
-  const days = flightDays(d), geo = geoShare(d), cohort = cohortPool(d.audience) * geo;
+  const days = flightDays(d), geo = geoShare(d), cohort = cohortPool(d.audience) * geo * tempSize(d);
   const q = quoteFor(d), sp = effSplit(d), mix = ytMix(d), cap = freqCapTotal(d), target = d.freqMode==='target' ? (+d.freqTarget||9) : 0;
   const rows = d.channels.filter(ch=>LIVE_CH.includes(ch)).map(ch=>{
     const budget = d.budget * sp[ch];

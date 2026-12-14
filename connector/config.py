@@ -43,7 +43,7 @@ YOUTUBE_MIN_LIST_SIZE = int(os.getenv("YOUTUBE_MIN_LIST_SIZE", "1000"))  # Googl
 
 # --- BigQuery route (GA4 export → cohort tables → Google customer list + Meta audience) ---
 # GOOGLE_AUDIENCE_SOURCE: ga4 (GA4 audiences only) | bigquery (customer lists from BigQuery only) | both (default for ReachIQ)
-BQ_PROJECT = os.getenv("BQ_PROJECT", "")                              # GCP project that holds the GA4 export
+BQ_PROJECT = os.getenv("BQ_PROJECT", "ga4-insights-490409")                              # GCP project that holds the GA4 export
 BQ_GA4_DATASETS = {                                                   # GA4 → BigQuery export dataset per site
     "cardekho": os.getenv("BQ_DS_CARDEKHO", "analytics_151299973"),
     "bikedekho": os.getenv("BQ_DS_BIKEDEKHO", "analytics_346078998"),
@@ -53,4 +53,14 @@ BQ_GA4_DATASETS = {                                                   # GA4 → 
 BQ_IDENTITY_TABLE = os.getenv("BQ_IDENTITY_TABLE", "reachiq.identity")   # ga4_user_id, email_sha256, phone_sha256, phone_meta_sha256
 BQ_CONSENT_TABLE = os.getenv("BQ_CONSENT_TABLE", "reachiq.consent")      # ga4_user_id, offsite_personalisation
 BQ_OUT_DATASET = os.getenv("BQ_OUT_DATASET", "reachiq_audiences")        # one table per cohort; Data Manager reads these
-BQ_LOCATION = os.getenv("BQ_LOCATION", "asia-south1")
+BQ_LOCATION = os.getenv("BQ_LOCATION", "asia-south1")   # flat tables are in asia-south1
+
+# Ambika (13 Dec 2026): raw export lives in ga4-insights-490409; daily flat ("bronze") tables in
+# product-dashboard-487908.ga4_raw_data (asia-south1), one row per event, params as columns plus the raw
+# event_params array, data from Mar 2026, ready ~07:30 IST. Flat tables are much cheaper to query.
+BQ_SOURCE = os.getenv("BQ_SOURCE", "flat")                            # flat | raw
+BQ_RAW_PROJECT = os.getenv("BQ_RAW_PROJECT", "ga4-insights-490409")
+BQ_FLAT_PROJECT = os.getenv("BQ_FLAT_PROJECT", "product-dashboard-487908")
+BQ_FLAT_DATASET = os.getenv("BQ_FLAT_DATASET", "ga4_raw_data")
+BQ_FLAT_TABLES = {"cardekho": "cardekho_events_flat", "bikedekho": "bikedekho_events_flat"}   # ZigWheels: not in the flat set yet
+BQ_FLAT_DATE_COL = os.getenv("BQ_FLAT_DATE_COL", "event_date")       # confirm name/type on first run (DATE or 'YYYYMMDD')

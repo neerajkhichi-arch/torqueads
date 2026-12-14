@@ -60,6 +60,13 @@ Match rates are typically 20–60%.
 **Which route is used.** `GOOGLE_AUDIENCE_SOURCE=both` (default): YouTube targets the GA4 lists (if the cohort has one)
 plus the BigQuery customer list, whichever are ready. `ga4` or `bigquery` use one route only.
 
+**Where the data is (Ambika, 13 Dec 2026).** Raw export: `ga4-insights-490409` (`analytics_151299973` CarDekho,
+`analytics_346078998` BikeDekho). Flat daily tables (default, cheaper): `product-dashboard-487908.ga4_raw_data`
+(`cardekho_events_flat`, `bikedekho_events_flat`; app tables `*_app_events_flat`; ignore `*_bak_adr0043`),
+asia-south1, from Mar 2026, ready ~07:30 IST. `BQ_SOURCE=flat|raw`. ZigWheels falls back to the raw export.
+On the first live run, confirm the flat tables' date column (`BQ_FLAT_DATE_COL`) and that `user_pseudo_id`,
+`user_id`, `event_timestamp` and `event_params` are present.
+
 **Setup.** Set `BQ_PROJECT`, the export datasets (`BQ_DS_CARDEKHO`, `BQ_DS_BIKEDEKHO`, `BQ_DS_ZIGWHEELS`),
 and identity/consent tables keyed by the GA4 `user_id` (`BQ_IDENTITY_TABLE`, `BQ_CONSENT_TABLE`).
 The service account needs BigQuery Data Viewer on the export, Data Editor on `reachiq_audiences`, and
