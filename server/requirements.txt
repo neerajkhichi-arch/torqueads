@@ -1,0 +1,7 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.1        # Cloud SQL Postgres
+google-cloud-bigquery>=3.25 # cohort sizes (REACHIQ_SIZES=bigquery)
+requests>=2.31              # connector
+google-auth>=2.29           # connector (Data Manager API)

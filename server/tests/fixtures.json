@@ -1,0 +1,1669 @@
+[
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 1868374.8771861026,
+   "imps": 5915789.47368421,
+   "spend": 1000000,
+   "freq": 3.1662754332223653,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 928029.9029740286,
+     "imps": 2315789.4736842103,
+     "cpm": 237.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1022758.9570414502,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "temp": "hot",
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 2533710.7840000005,
+   "reach": 802431.0512842769,
+   "imps": 4508649.245491351,
+   "spend": 1000000,
+   "freq": 5.618737258827829,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 325,
+    "meta": 165
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 1058077.6233984,
+     "reach": 533827.8146549314,
+     "imps": 1781376.5182186235,
+     "cpm": 308.75,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 412356.362674432,
+     "reach": 340301.37147872767,
+     "imps": 2727272.7272727275,
+     "cpm": 165,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "temp": "mix",
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 18426987.520000003,
+   "reach": 2507404.261770594,
+   "imps": 7394736.842105264,
+   "spend": 1000000,
+   "freq": 2.9491601952066153,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 200,
+    "meta": 100
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 7695109.988352,
+     "reach": 1191889.5037353025,
+     "imps": 2894736.8421052634,
+     "cpm": 190,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 2998955.36490496,
+     "reach": 1406488.8987469631,
+     "imps": 4500000,
+     "cpm": 100,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 4000000,
+   "daily": 40000,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytBuy": "CPV",
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 3827542.0284778397,
+   "imps": 23589640.768588137,
+   "spend": 4000000,
+   "freq": 6.163130435427096,
+   "over": false,
+   "daily": true,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 2616543.0750584956,
+     "imps": 9189640.768588137,
+     "cpm": 239.4,
+     "cpv": 0.63,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1567011.9346312275,
+     "imps": 14400000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [
+    "Delhi NCR"
+   ],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 1612361.4080000003,
+   "reach": 637714.5470481621,
+   "imps": 5915789.47368421,
+   "spend": 1000000,
+   "freq": 9.276547792530492,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 673322.1239808,
+     "reach": 481358.233979259,
+     "imps": 2315789.4736842103,
+     "cpm": 237.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 262408.59442918404,
+     "reach": 222902.01378766613,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 120
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 1796891.149704965,
+   "imps": 5695238.095238095,
+   "spend": 1000000,
+   "freq": 3.1694953231714713,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 849579.3498349695,
+     "imps": 2095238.0952380954,
+     "cpm": 262.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1022758.9570414502,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 1,
+    "per": "week"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 2133760.4058320653,
+   "imps": 5915789.47368421,
+   "spend": 1000000,
+   "freq": 2.7724712941129552,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 1103769.987719155,
+     "imps": 2315789.4736842103,
+     "cpm": 237.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1139167.5906654287,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "freqMode": "target",
+   "freqTarget": 9,
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 648373.1382370044,
+   "imps": 5915789.47368421,
+   "spend": 1000000,
+   "freq": 9.12405083555724,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 257309.9415204678,
+     "imps": 2315789.4736842103,
+     "cpm": 237.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 400000,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "seq": {
+    "on": true,
+    "mainLen": 150,
+    "mainShare": 60,
+    "cutFreq": 6
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 1451596.620526659,
+   "imps": 5465217.391304348,
+   "spend": 1000000,
+   "freq": 3.764969767786792,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 470632.3116146034,
+     "imps": 1865217.391304348,
+     "cpm": 294.87179487179486,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1022758.9570414502,
+     "imps": 3600000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "meta"
+   ],
+   "split": {
+    "meta": 100
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 1430632.6198301709,
+   "imps": 8000000,
+   "spend": 1000000,
+   "freq": 5.591931771379345,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 1430632.6198301709,
+     "imps": 8000000,
+     "cpm": 125,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "Luxury Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "price_car",
+        "vals": [
+         "50+"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [
+    "Delhi NCR"
+   ],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 8000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 1,
+    "per": "week"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 196629.4399999999,
+   "reach": 78809.18079827979,
+   "imps": 387985.90763340774,
+   "spend": 79906.25216425594,
+   "freq": 4.923105451717581,
+   "over": true,
+   "daily": true,
+   "cpm": {
+    "youtube": 250,
+    "meta": 125
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 82112.45414399994,
+     "reach": 62231.97633553868,
+     "imps": 279182.3440895998,
+     "cpm": 237.5,
+     "cpv": null,
+     "over": true
+    },
+    {
+     "ch": "meta",
+     "matched": 32001.048101119977,
+     "reach": 24253.18411076688,
+     "imps": 108803.56354380792,
+     "cpm": 125,
+     "cpv": null,
+     "over": true
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "custom",
+   "audienceName": "Custom audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "price_car",
+        "vals": [
+         "20-30"
+        ]
+       },
+       {
+        "dim": "intent_lvl",
+        "vals": [
+         "high"
+        ]
+       },
+       {
+        "dim": "recency",
+        "vals": [
+         "7d"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-12-21",
+   "end": "2027-01-17",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 372072.0578400007,
+   "reach": 89271.43437016477,
+   "imps": 2114525.2420005016,
+   "spend": 466447.7301990603,
+   "freq": 23.68647100742892,
+   "over": true,
+   "daily": false,
+   "cpm": {
+    "youtube": 300,
+    "meta": 150
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 51619.789016490344,
+     "reach": 43876.35551804184,
+     "imps": 1105695.8807332232,
+     "cpm": 285,
+     "cpv": null,
+     "over": true
+    },
+    {
+     "ch": "meta",
+     "matched": 60553.98326934444,
+     "reach": 51463.92924959515,
+     "imps": 1008829.3612672782,
+     "cpm": 150,
+     "cpv": null,
+     "over": true
+    }
+   ]
+  }
+ },
+ {
+  "draft": {
+   "name": "Apex Terrain — Festive push",
+   "adv": "v1",
+   "objective": "Awareness",
+   "sites": [
+    "cd",
+    "bd",
+    "zw"
+   ],
+   "audSrc": "package",
+   "audienceName": "SUV Audience",
+   "audience": {
+    "groups": [
+     {
+      "rules": [
+       {
+        "dim": "body_car",
+        "vals": [
+         "SUV"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pageTypes": [
+    "model",
+    "compare",
+    "carpages"
+   ],
+   "devices": [
+    "mobile",
+    "desktop"
+   ],
+   "formats": [
+    "300x250",
+    "970x250",
+    "native",
+    "320x100"
+   ],
+   "geos": [],
+   "start": "2026-10-01",
+   "end": "2026-10-28",
+   "budget": 1000000,
+   "daily": 35800,
+   "model": "CPM",
+   "bid": 260,
+   "freq": {
+    "n": 3,
+    "per": "day"
+   },
+   "priority": 5,
+   "paused": false,
+   "pvFmt": "300x250",
+   "channels": [
+    "youtube",
+    "meta"
+   ],
+   "split": {
+    "youtube": 55,
+    "meta": 45
+   },
+   "yt": {
+    "formats": [
+     "instream",
+     "bumper"
+    ]
+   },
+   "meta": {
+    "platforms": [
+     "fb",
+     "ig"
+    ],
+    "placements": [
+     "feed",
+     "reels"
+    ]
+   },
+   "net": {
+    "cats": [
+     "Auto",
+     "Finance"
+    ],
+    "exchange": false,
+    "safety": "strict"
+   },
+   "offsite": {
+    "headline": "",
+    "primary": "Built for every road. Meet the new Terrain."
+   },
+   "ytLen": 15
+  },
+  "out": {
+   "cohort": 11516867.200000001,
+   "reach": 1683590.5363281916,
+   "imps": 5099818.511796733,
+   "spend": 1000000,
+   "freq": 3.029132322707828,
+   "over": false,
+   "daily": false,
+   "cpm": {
+    "youtube": 290,
+    "meta": 145
+   },
+   "rows": [
+    {
+     "ch": "youtube",
+     "matched": 4809443.7427199995,
+     "reach": 813782.4941798113,
+     "imps": 1996370.2359346643,
+     "cpm": 275.5,
+     "cpv": null,
+     "over": false
+    },
+    {
+     "ch": "meta",
+     "matched": 1874347.1030656,
+     "reach": 935941.7388771614,
+     "imps": 3103448.275862069,
+     "cpm": 145,
+     "cpv": null,
+     "over": false
+    }
+   ]
+  }
+ }
+]

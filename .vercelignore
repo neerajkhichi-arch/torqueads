@@ -7,3 +7,6 @@ src/
 *.db
 *.db-journal
 torque_prototype.html
+server/
+Dockerfile
+.dockerignore

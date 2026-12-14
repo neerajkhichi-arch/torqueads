@@ -17,3 +17,4 @@ service-account*.json
 .DS_Store
 .vscode/
 .idea/
+.pytest_cache/
