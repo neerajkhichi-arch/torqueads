@@ -188,7 +188,7 @@ const _newDraft = newDraft;
 newDraft = (extra={}) => Object.assign(_newDraft({}), {
   channels:['youtube','meta'], split:{youtube:55,meta:45},
   yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']},
-  net:{cats:['Auto','Finance'], exchange:false, safety:'strict'}, offsite:{headline:'', primary:'Built for every road. Book a test drive at your nearest dealer.'} }, extra);
+  net:{cats:['Auto','Finance'], exchange:false, safety:'strict'}, offsite:{headline:'', primary:'Built for every road. Meet the new Terrain.'} }, extra);
 function ensureDraftChannels(d){ d.channels = (d.channels||[]).filter(c=>LIVE_CH.includes(c)); if (!d.channels.length) d.channels = LIVE_CH.slice(); d.split ||= {owned:100}; d.yt ||= {formats:['instream']}; d.meta ||= {platforms:['fb','ig'],placements:['feed']}; d.net ||= {cats:['Auto'],exchange:false,safety:'strict'}; d.offsite ||= {primary:''};
   d.channels.forEach(ch=>{ if (!(+d.split[ch]>0)) d.split[ch] = ch==='owned'?60:20; }); }
 

@@ -17,7 +17,7 @@ SEG_DIMS.push('age','gender');
 PRICING.cpvCost = 0.15;   // 2026 TrueView avg CPV in Media Sales accounts ≈ ₹0.09–0.15
 const VTR = [.25,.32];
 const r05 = v => Math.round(v*20)/20;
-const cpvQuote = d => { const t = tierOf(d.audience); const fest = 1+PRICING.festive*festiveShare(d.start,d.end); const v = PRICING.cpvCost*PRICING.markup*t.up*fest; return {rec:r05(v), range:[r05(Math.max(PRICING.cpvCost*1.4, v*.92)), r05(v*1.08)]}; };
+let cpvQuote = d => { const t = tierOf(d.audience); const fest = 1+PRICING.festive*festiveShare(d.start,d.end); const v = PRICING.cpvCost*PRICING.markup*t.up*fest; return {rec:r05(v), range:[r05(Math.max(PRICING.cpvCost*1.4, v*.92)), r05(v*1.08)]}; };
 const canCPV = d => d.channels.includes('youtube') && (d.yt?.formats||[]).includes('instream');
 
 /* ---------- 2/3/5. projection: frequency, negotiated CPM, CPV buying ---------- */

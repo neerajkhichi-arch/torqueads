@@ -3,7 +3,7 @@ function newDraft(extra={}){
   return Object.assign({ name:'Apex Terrain — Festive push', adv:S.advId, objective:'Awareness', sites:['cd','zw'], audSrc:'package', audienceName:'SUV Audience', audience:clone(PACKAGES[5].aud),
     pageTypes:['model','compare','carpages'], devices:['mobile','desktop'], formats:['300x250','970x250','native','320x100'], geos:[],
     start:'2026-10-01', end:'2026-10-30', budget:1000000, daily:40000, model:'CPM', bid:260, freq:{n:3,per:'day'}, priority:5, paused:false,
-    creative:{type:'banner', headline:'The Terrain. Built for every road.', sub:'Ex-showroom from ₹21.9L*', cta:'Book a test drive', c1:'#1B2B3A', c2:'#0A6F6A', url:'https://example.com/terrain', img:null}, pvFmt:'300x250' }, extra);
+    creative:{type:'banner', headline:'The Terrain. Built for every road.', sub:'Ex-showroom from ₹21.9L*', cta:'Learn more', c1:'#1B2B3A', c2:'#0A6F6A', url:'https://example.com/terrain', img:null}, pvFmt:'300x250' }, extra);
 }
 
 /* ---- Campaigns ---- */
@@ -50,7 +50,7 @@ ACT['open-rep'] = el => { S.rep.cid = el.dataset.id; go('reports'); };
 ACT.pause = el => { const c=CAMPAIGNS.find(x=>x.id===el.dataset.id); c.paused=!c.paused; audit(S.console==='adv'?'marketing@'+advName(c.adv).split(' ')[0].toLowerCase():'ops@torque', S.console==='adv'?'Advertiser':'Admin', c.paused?'Paused campaign':'Resumed campaign', c.id+' · '+c.name); toast(c.paused?'Campaign paused':'Campaign resumed'); render(); };
 
 /* ---- Create campaign wizard ---- */
-const OBJECTIVES = [['Awareness','Maximise reach among in-market automotive users.'],['Traffic','Drive visits to your site or model page.'],['Engagement','Video views and interactions on YouTube and Meta.'],['Product/Model Launch','Concentrated reach around a launch window.']];  // lead objectives (Lead Generation, Test Drive, Dealer Lead Generation) come in a later phase
+const OBJECTIVES = [['Awareness','Maximise unique reach among in-market buyers in your cohort.'],['Product/Model Launch','Build reach and frequency fast around a launch window.'],['Video completion','Get the film watched: plan for 50% and full views.']];  // ReachIQ is reach and branding only
 const WIZ = ['Objective','Websites','Audience','Inventory','Budget','Frequency','Creative','Review'];
 VIEWS.create = () => {
   if (!S.draft) S.draft = newDraft();
@@ -119,7 +119,7 @@ const WIZ_STEPS = [
       <label class="f" for="cr-file">Upload banner, video or native image<input id="cr-file" type="file" accept="image/*,video/mp4" data-act-change="upload"></label>
       <label class="f" for="cr-hl">Headline<input id="cr-hl" type="text" maxlength="60" data-bind="draft.creative.headline" data-live="1" value="${esc(cr.headline)}"></label>
       <label class="f" for="cr-sub">Supporting line<input id="cr-sub" type="text" maxlength="80" data-bind="draft.creative.sub" data-live="1" value="${esc(cr.sub)}"></label>
-      <div class="grid g2" style="gap:10px"><label class="f" for="cr-cta">Call to action<select id="cr-cta" data-bind="draft.creative.cta" data-rr="1">${['Book a test drive','Get on-road price','View offers','Check eligibility','Explore','Get quote','Learn more'].map(o=>`<option ${o===cr.cta?'selected':''}>${o}</option>`).join('')}</select></label>
+      <div class="grid g2" style="gap:10px"><label class="f" for="cr-cta">Call to action<select id="cr-cta" data-bind="draft.creative.cta" data-rr="1">${['Learn more','Watch now','Explore the model','See the film','Visit site'].map(o=>`<option ${o===cr.cta?'selected':''}>${o}</option>`).join('')}</select></label>
       <div class="grid g2" style="gap:6px"><label class="f" for="cr-c1">Colour A<input id="cr-c1" type="color" data-bind="draft.creative.c1" data-rr="1" value="${cr.c1}" style="width:100%;height:34px"></label><label class="f" for="cr-c2">Colour B<input id="cr-c2" type="color" data-bind="draft.creative.c2" data-rr="1" value="${cr.c2}" style="width:100%;height:34px"></label></div></div>
       <label class="f" for="cr-url">Landing page URL<input id="cr-url" type="url" data-bind="draft.creative.url" data-live="1" value="${esc(cr.url)}"></label>
       <div class="note mono" style="word-break:break-all;font-size:11.5px">Click-through: ${esc(cr.url)}?utm_source=torque&amp;utm_medium=display&amp;utm_campaign=${esc((d.name||'campaign').toLowerCase().replace(/\W+/g,'_'))}&amp;utm_content={placement}_{size}</div>
