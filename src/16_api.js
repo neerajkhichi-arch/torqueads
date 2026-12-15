@@ -24,4 +24,4 @@ ACT['prop-save'] = () => { if (!S.api) return _saveA(); const p = S.prop, d = pr
 const _shellA = typeof bannerHTML === 'function' ? bannerHTML : null;
 document.head.insertAdjacentHTML('beforeend', `<style>.datasrc{position:fixed;right:14px;bottom:12px;z-index:50;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);box-shadow:var(--e1)}</style>`);
 const _renderA = render; render = function(){ _renderA(); let el = document.querySelector('.datasrc'); if (!el){ el = document.createElement('div'); el.className='datasrc'; document.body.appendChild(el); }
-  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : 'Demo · sample data'; };
+  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : (typeof LIVE!=='undefined' ? `Audience sizes · BigQuery, 30 days to ${LIVE.asOf}` : 'Demo · sample data'); };

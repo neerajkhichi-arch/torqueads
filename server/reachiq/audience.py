@@ -29,7 +29,14 @@ def rule_share(r):
     d = DIMS.get(r["dim"])
     if not d or not r["vals"]:
         return 1
-    s = clamp(sum((d["vals"].get(v) or [None, 0])[1] for v in r["vals"]), 0, 1)
+    ss = [(d["vals"].get(v) or [None, 0])[1] for v in r["vals"]]
+    if d.get("live"):            # measured shares overlap (one visitor, several bands): union, not sum
+        u = 1.0
+        for x in ss:
+            u *= 1 - x
+        s = clamp(1 - u, 0, 1)
+    else:
+        s = clamp(sum(ss), 0, 1)
     return 1 - s if r.get("neg") else s
 
 
@@ -42,12 +49,14 @@ def estimate_audience(aud, sites=("cd", "bd", "zw")):
     not_reached = 1.0
     for g in groups:
         pool = site_pool(sites, group_scope(g))
-        shares = [rule_share(r) for r in g["rules"] if r["vals"] and not (r["dim"] == "vehicle" and not r.get("neg"))]
+        rules = [r for r in g["rules"] if r["vals"] and not (r["dim"] == "vehicle" and not r.get("neg"))]
+        shares = [rule_share(r) for r in rules]
         p = 1.0
         for s in shares:
             p *= s
         if len(shares) > 1:
-            p = min(p * 1.45 ** (len(shares) - 1), min(shares))
+            k = 1.13 if all(DIMS.get(r["dim"], {}).get("live") for r in rules) else 1.45   # measured co-occurrence
+            p = min(p * k ** (len(shares) - 1), min(shares))
         not_reached *= 1 - clamp(pool * p / all_, 0, 1)
     return all_ * (1 - not_reached)
 

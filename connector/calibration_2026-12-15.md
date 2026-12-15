@@ -1,0 +1,35 @@
+# First BigQuery sizing — CarDekho web (cardekho_events_flat), 15 Dec 2026
+
+Source: product-dashboard-487908.ga4_raw_data.cardekho_events_flat, event_name = page_view, last 60 days.
+Counts are distinct user_pseudo_id (browser/device IDs, not people; expect ~1.3–1.5x more IDs than people).
+One query, 53 GB scanned.
+
+| Cohort (60d unless noted)        | Devices   |
+|----------------------------------|-----------|
+| All page viewers                 | 36.6M     |
+| SUV (any price)                  | 22.2M     |
+| SUV ₹10–20L                      | 16.6M     |
+| SUV ₹10–20L, last 30d            | 8.5M      |
+| SUV ₹10–20L + price-page intent  | 7.3M      |
+| Hatchback ₹5–10L                 | 6.0M      |
+| Sedan ₹10–20L                    | 1.7M      |
+| MUV / MPV                        | 4.3M      |
+| Any ₹20–50L                      | 11.2M     |
+| Any ₹50L+                        | 3.8M      |
+
+Schema findings (fixed in bq_cohorts.py / cohorts.py):
+- event_date is a DATE partition column -> filter it directly (PARSE_DATE wrapper disabled pruning = full 18 TB scan).
+- Flat columns exist for vehicle_segment, vehicle_price, fuel_type, page_template, oem/model -> no UNNEST needed.
+- No user_id column in the flat tables -> logged-in / hashed-identity matching still needs an identity view.
+- Segment values are messy ("suv cars", "suv", "sport utilities"; "mpv cars", "muv", "minivans").
+- vehicle_price is a comma list of bands from filter pages; ~1/3 of page views have no price.
+- Daily CarDekho web reach ~1.0M devices.
+
+## 30-day shares loaded into the forecast (src/17_live.js, server taxonomy.json)
+CarDekho web 20.03M devices + app 0.76M; BikeDekho web 8.40M + app 0.26M; people = devices × 0.75.
+Car body: SUV .591, Hatch .182, Sedan .140, MUV .127, Luxury .019, Pickup .015
+Car price: <5L .101, 5–10 .415, 10–15 .468, 15–20 .388, 20–30 .278, 30–50 .078, 50+ .092 (overlapping; union used)
+Bike: Commuter .133, Scooter .193, Sports .280, Cruiser .061, Adventure .044; price <1L .254, 1–2 .317, 2–3 .199, 3–5 .134, 5+ .060
+Fuel EV .125, Petrol .626, Diesel .257, CNG .214 · Used .085 · On-road price .293, Compare .065, EMI .025
+Repeat .407 · Active in 7d .288, 14d .525
+Co-occurrence boost for live dims: 1.13 (measured), sample dims keep 1.45. Not yet live: ZigWheels, brand, model, intent level, city tier.

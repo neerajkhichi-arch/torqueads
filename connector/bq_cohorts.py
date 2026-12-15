@@ -30,8 +30,18 @@ from config import (BQ_CONSENT_TABLE, BQ_FLAT_DATASET, BQ_FLAT_DATE_COL, BQ_FLAT
                     BQ_SOURCE, DRY_RUN)
 
 
+# GA4 event parameter -> column in the flat (bronze) tables. Reading a column is far cheaper than
+# UNNEST(event_params), and the flat tables are clustered so the scan stays small.
+FLAT_COLS = {"vehicleSegment": "vehicle_segment", "vehiclePrice": "vehicle_price", "fuelType": "fuel_type",
+             "pageTemplates": "page_template", "page_location": "page_location",
+             "oemName": "oem_name", "modelName": "model_name"}
+_FLAT = False   # set per site while building SQL
+
+
 def _p(key: str) -> str:
-    """GA4 export: a string event parameter, lowercased."""
+    """A string event parameter, lowercased: a flat-table column when there is one, else from event_params."""
+    if _FLAT and key in FLAT_COLS:
+        return f"LOWER(IFNULL({FLAT_COLS[key]}, ''))"
     return f"LOWER(IFNULL((SELECT value.string_value FROM UNNEST(event_params) WHERE key = '{key}'), ''))"
 
 
@@ -72,18 +82,21 @@ def _site_where(site: str, c: dict) -> str | None:
 
 def cohort_sql(key: str) -> str:
     """Users in the cohort over its lookback, across every site that has a GA4 export."""
+    global _FLAT
     c = cohorts.parse(key)
     parts = []
     for site in cohorts.VERTICALS[c["vertical"]]:
+        flat = BQ_FLAT_TABLES.get(site) if BQ_SOURCE == "flat" else None
+        _FLAT = bool(flat)
         where = _site_where(site, c)
+        _FLAT = False
         if not where:
             continue
-        flat = BQ_FLAT_TABLES.get(site) if BQ_SOURCE == "flat" else None
-        if flat:   # cheaper flat tables; they keep the raw event_params array, so the same filters apply
-            dcol = f"SAFE.PARSE_DATE('%Y%m%d', REPLACE(CAST({BQ_FLAT_DATE_COL} AS STRING), '-', ''))"
-            parts.append(f"""  SELECT user_pseudo_id, user_id, MAX(TIMESTAMP_MICROS(event_timestamp)) AS last_seen, '{site}' AS site
+        if flat:   # flat tables: event_date is a DATE partition column, so filter it directly (keeps pruning)
+            # The flat tables carry no user_id column yet; logged-in matching needs the raw export or an identity view.
+            parts.append(f"""  SELECT user_pseudo_id, CAST(NULL AS STRING) AS user_id, MAX(TIMESTAMP_MICROS(event_timestamp)) AS last_seen, '{site}' AS site
   FROM `{BQ_FLAT_PROJECT}.{BQ_FLAT_DATASET}.{flat}`
-  WHERE {dcol} >= DATE_SUB(CURRENT_DATE('Asia/Kolkata'), INTERVAL {c['days']} DAY)
+  WHERE {BQ_FLAT_DATE_COL} >= DATE_SUB(CURRENT_DATE('Asia/Kolkata'), INTERVAL {c['days']} DAY)
     AND {where}
   GROUP BY 1, 2""")
             continue

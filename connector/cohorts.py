@@ -43,12 +43,16 @@ SITE_RULES = {
     "cardekho": {
         "property_id": os.getenv("GA4_PROP_CARDEKHO", "151299973"),
         "host": "www.cardekho.com",
-        "category": {"suv": ("vehicleSegment", ["suv"]), "sedan": ("vehicleSegment", ["sedan"]),
-                     "hatchback": ("vehicleSegment", ["hatchback"]), "muv": ("vehicleSegment", ["muv"]),
-                     "ev": ("fuelType", ["electric"]), "luxury": ("vehicleSegment", ["luxury"])},   # sedan..luxury: confirm
-        "price": ("vehiclePrice", {"5_10l": ["5lakh-10lakh"],                                    # confirm
+        # Values checked against cardekho_events_flat (Dec 2026): segments appear as "suv cars", "suv",
+        # "sport utilities", "sedan cars", "sedans", "mpv cars", "muv"...; prices as comma lists of bands.
+        "category": {"suv": ("vehicleSegment", ["suv", "sport utilities"]), "sedan": ("vehicleSegment", ["sedan"]),
+                     "hatchback": ("vehicleSegment", ["hatchback"]), "muv": ("vehicleSegment", ["muv", "mpv", "minivan"]),
+                     "ev": ("fuelType", ["electric"]), "luxury": ("vehicleSegment", ["luxury"])},
+        "price": ("vehiclePrice", {"under_5l": ["1lakh-5lakh", "2lakh-5lakh"],
+                                   "5_10l": ["5lakh-10lakh", "5lakh-8lakh", "8lakh-10lakh"],
                                    "10_20l": ["10lakh-15lakh", "15lakh-20lakh"],
-                                   "20_50l": ["20lakh-35lakh", "35lakh-50lakh"]}),               # 35-50: confirm
+                                   "20_50l": ["20lakh-35lakh", "35lakh-50lakh", "20lakh-50lakh"],
+                                   "50l_plus": ["50lakh-1crore", "above1crore"]}),
         "intent": ("pageTemplates", {"price": ["pricetab"], "compare": ["compare"], "reviews": ["review"]}),
     },
     "zigwheels_car": {
