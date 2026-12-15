@@ -53,6 +53,28 @@ if photo:
     vals["HERO_MEDIA"] = f'<img alt="" src="data:{mt};base64,' + base64.b64encode(photo.read_bytes()).decode() + '">'
 else:
     vals["HERO_MEDIA"] = (sd / "hero_scene.svg").read_text()
+
+names = {"RE":"Royal Enfield","OlaE":"Ola Electric","LandRover":"Land Rover","Suzuki2W":"Suzuki (2W)","MG":"MG"}
+bodyic = {"SUV":"directions_car","Hatchback":"directions_car","Sedan":"directions_car","MUV":"airport_shuttle","Luxury":"diamond","Pickup":"local_shipping",
+          "Scooter":"moped","Commuter":"two_wheeler","Sports":"sports_motorsports","Premium":"workspace_premium","Cruiser":"motorcycle","Adventure":"landscape"}
+def plab(k, unit):
+    return {"u5":"<5L","50+":"50L+","u1":"<1L","5+":"5L+"}.get(k, k.replace("-", "–") + "L")
+ordered = lambda dct: sorted(dct.items(), key=lambda kv: -kv[1])
+expl = {"pool": pool, "base": {"cd": cd, "bd": bd, "all": pool}, "dims": {
+  "body": {"items": [{"id":k,"n":k,"s":v,"b":"cd","ic":bodyic.get(k,"directions_car")} for k,v in ordered(sh["body_car"]) if k!="Pickup"] +
+                    [{"id":k,"n":k,"s":v,"b":"bd","ic":bodyic.get(k,"two_wheeler")} for k,v in ordered(sh["body_bike"])]},
+  "price": {"items": [{"id":"c"+k,"n":"₹"+plab(k,"car"),"s":v,"b":"cd"} for k,v in sh["price_car"].items()] +
+                     [{"id":"b"+k,"n":"₹"+plab(k,"bike"),"s":v,"b":"bd"} for k,v in sh["price_bike"].items()]},
+  "fuel": {"items": [{"id":k,"n":("Electric" if k=="EV" else k),"s":v,"b":"all"} for k,v in sh["fuel"].items()]},
+  "brand": {"items": [{"id":k,"n":names.get(k,k),"s":v,"b":"all"} for k,v in ordered(sh["brand"]) if k not in ("JSW",)][:18]},
+  "tier": {"excl": True, "items": [{"id":"metro","n":"Metros","s":tier["metro"],"b":"all","d":"Delhi NCR, Mumbai, Bengaluru…"},
+                                   {"id":"tier1","n":"Tier 1 cities","s":tier["tier1"],"b":"all","d":"Jaipur, Lucknow, Indore…"},
+                                   {"id":"tier2","n":"Tier 2 & beyond","s":tier["tier2"],"b":"all","d":"Smaller cities and towns"}]},
+  "intent": {"excl": True, "items": [{"id":"high","n":"High intent","s":lv["high"],"b":"all","d":"Last 14 days: on-road price, EMI or finance, dealers, comparisons"},
+                                     {"id":"medium","n":"Medium intent","s":lv["medium"],"b":"all","d":"Model or variant pages on 2+ days, or 3+ models"},
+                                     {"id":"low","n":"Low intent","s":lv["low"],"b":"all","d":"Browsing the category in the last 60 days"}]},
+}}
+vals["EXPL"] = json.dumps(expl, ensure_ascii=False)
 landing = (sd / "landing.html").read_text()
 for k, v in vals.items():
     landing = landing.replace("{{" + k + "}}", v)

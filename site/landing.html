@@ -188,6 +188,90 @@ section{padding:104px 0}
 @media (max-width:1100px){h1{font-size:60px}.scene{height:560px}.scene .hc{width:360px}}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.tel{display:none}.scene{height:auto;display:grid;gap:16px}.frame{position:relative;width:100%;height:380px;top:0}.prog{width:100%}.skip{right:20px}.scene .hc{position:relative;top:0;width:100%}.annc div{font-size:15px;border-radius:20px}.annc a{display:none}}
 @media (max-width:620px){h1{font-size:44px}.lead{font-size:18px}h2{font-size:34px}}
+
+/* ---- audience explorer ---- */
+.presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-14px 0 26px}
+.presets>span{font:600 14px var(--disp);color:var(--ink3);margin-right:4px}
+.pre{border:1px solid #DADCE0;background:#fff;border-radius:999px;padding:9px 16px;font:500 14.5px var(--disp);color:var(--ink);cursor:pointer;transition:.15s}
+.pre:hover{border-color:var(--a);color:var(--a);background:#F6F9FE}
+.pre.on{background:var(--a);border-color:var(--a);color:#fff}
+.ex{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:stretch}
+.ex-tabs{display:grid;gap:10px;align-content:start}
+.xt{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:20px;padding:14px 16px;cursor:pointer;position:relative;overflow:hidden;transition:.2s;font:inherit;color:inherit}
+.xt:hover{border-color:#C7D5F7}
+.xt .ic{margin:0;flex:none;transition:.2s}
+.xt b{display:block;font:600 16px var(--disp)}
+.xt small{display:block;font-size:13px;color:var(--ink3);line-height:1.35}
+.xt.on{border-color:var(--a);box-shadow:0 10px 30px -18px rgba(36,87,214,.6);background:linear-gradient(90deg,#F3F7FF,#fff)}
+.xt.on .ic{background:var(--a);color:#fff}
+.xt .cnt{margin-left:auto;min-width:24px;height:24px;border-radius:12px;background:var(--a);color:#fff;font:700 12px var(--disp);display:grid;place-items:center;padding:0 7px}
+.xt .cnt:empty{display:none}
+.xt i.tm{position:absolute;left:0;bottom:0;height:3px;background:var(--a);width:0}
+.xt.on.auto i.tm{animation:tm 5s linear forwards}
+@keyframes tm{to{width:100%}}
+.ex-panel{border:1px solid var(--line);border-radius:28px;background:#fff;display:flex;flex-direction:column;overflow:hidden;min-height:560px;box-shadow:0 24px 60px -36px rgba(36,87,214,.45)}
+.ex-head{display:flex;justify-content:space-between;gap:16px;padding:26px 28px 0}
+.ex-head h3{font:600 24px var(--disp);letter-spacing:-.02em}
+.ex-head p{color:var(--ink2);font-size:15px;margin-top:4px;max-width:560px}
+.ex-src{display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#E6F4EA;color:#137333;font:600 12.5px var(--disp);white-space:nowrap}
+.ex-src .msi{font-size:17px}
+.ex-body{padding:22px 28px;flex:1;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.grp{font:600 12.5px var(--disp);color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;transition:.15s;position:relative}
+.tile:hover{border-color:#B8CBF5;transform:translateY(-2px)}
+.tile .msi{color:var(--a);font-size:26px}
+.tile b{display:block;font:600 15px var(--disp);margin:8px 0 8px}
+.tile .tb{height:6px;border-radius:6px;background:var(--as);overflow:hidden}.tile .tb i{display:block;height:100%;background:var(--a);border-radius:6px;transition:width .6s}
+.tile .tv{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);margin-top:6px}.tile .tv span:first-child{color:var(--ink);font-weight:650}
+.tile.on{border-color:var(--a);background:#F3F7FF;box-shadow:inset 0 0 0 1px var(--a)}
+.tile.on:after{content:"check";font-family:"Material Symbols Outlined";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--a);color:#fff;font-size:16px;display:grid;place-items:center}
+.cols{display:flex;align-items:flex-end;gap:10px;height:210px;margin-bottom:22px;padding-top:24px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;cursor:pointer;border:0;background:none;font:inherit;color:inherit}
+.col .cv{font:650 13.5px var(--disp)}
+.col .cb{width:100%;max-width:64px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#C9D8FB,#A9C1F7);transition:height .6s cubic-bezier(.2,.8,.2,1),background .2s}
+.col:hover .cb{background:linear-gradient(180deg,#9DB8F8,#7FA2F5)}
+.col.on .cb{background:linear-gradient(180deg,#5B86F2,#2457D6)}
+.col .cl{font-size:13px;color:var(--ink2);white-space:nowrap}.col.on .cl{color:var(--a);font-weight:650}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ring{border:1px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;cursor:pointer;background:#fff;font:inherit;color:inherit;transition:.15s}
+.ring:hover{border-color:#B8CBF5}
+.ring svg{width:110px;height:110px;display:block;margin:0 auto 10px}
+.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--as)}.ring .fg{stroke:#9DB8F8;stroke-linecap:round;transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1),stroke .2s}
+.ring.on{border-color:var(--a);background:#F3F7FF}.ring.on .fg{stroke:var(--a)}
+.ring text{font:700 22px var(--disp);fill:var(--ink)}
+.ring b{font:600 16px var(--disp)}.ring small{display:block;color:var(--ink3);font-size:12.5px}
+.bchips{display:flex;flex-wrap:wrap;gap:10px}
+.bchip{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff;cursor:pointer;font:500 15px var(--disp);color:var(--ink);display:flex;gap:8px;align-items:center;transition:.15s}
+.bchip i{width:26px;height:26px;border-radius:50%;background:var(--as);color:var(--a2);font:700 11px var(--disp);display:grid;place-items:center;font-style:normal}
+.bchip:hover{border-color:#B8CBF5}
+.bchip.on{background:var(--a);border-color:var(--a);color:#fff}.bchip.on i{background:rgba(255,255,255,.25);color:#fff}
+.stack{display:flex;height:64px;border-radius:18px;overflow:hidden;margin:10px 0 18px;gap:4px}
+.seg{border:0;cursor:pointer;color:#fff;font:700 18px var(--disp);display:flex;align-items:center;justify-content:center;transition:flex .6s,opacity .2s,filter .2s;opacity:.55}
+.seg.on{opacity:1}.seg:hover{filter:brightness(1.08);opacity:.9}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lg{border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.lg.on{border-color:var(--a);background:#F3F7FF}
+.lg b{font:600 15.5px var(--disp);display:flex;gap:8px;align-items:center}.lg b i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lg span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.funnel{display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:1fr;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:left}
+.fl .fb{height:58px;border-radius:16px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff;font:600 16px var(--disp);transition:width .7s cubic-bezier(.2,.8,.2,1),opacity .2s;opacity:.55;min-width:300px}
+.fl.on .fb{opacity:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.fl:hover .fb{opacity:.85}
+.fl .fb b{font:700 20px var(--disp)}
+.fl p{text-align:center;font-size:13.5px;color:var(--ink2);margin-top:6px}
+.ex-foot{display:flex;gap:20px;align-items:center;padding:18px 28px;background:linear-gradient(90deg,#F3F7FF,#fff);border-top:1px solid var(--line);flex-wrap:wrap}
+.ex-l{display:block;font:600 12.5px var(--disp);color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+.ex-foot b{font:700 40px var(--disp);letter-spacing:-.03em;line-height:1.1;color:var(--a2)}
+.ex-s{display:block;font-size:13px;color:var(--ink3)}
+.ex-sel{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:180px}
+.ex-sel span{background:#fff;border:1px solid #C7D5F7;color:var(--a2);border-radius:999px;padding:4px 10px;font:500 12.5px var(--disp);display:flex;gap:4px;align-items:center;cursor:pointer}
+.ex-sel span:hover{border-color:var(--a)}
+.ex-act{display:flex;gap:10px}
+@media (max-width:960px){.ex{grid-template-columns:1fr}.ex-tabs{grid-template-columns:repeat(3,1fr)}.xt small{display:none}.rings,.legend{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.tiles{grid-template-columns:1fr 1fr}.ex-src{align-self:flex-start}.ex-head,.ex-body,.ex-foot{padding-left:18px;padding-right:18px}.ex-tabs{grid-template-columns:1fr 1fr}.xt .ic{display:none}.cols{gap:4px}.col .cl{font-size:11px}.ex-head{flex-direction:column}.fl .fb{min-width:0}}
 </style>
 </head>
 <body>
@@ -238,19 +322,24 @@ section{padding:104px 0}
 <p class="src">Source: CarDekho and BikeDekho first-party analytics, measured {{ASOF}}. People are estimated from devices. ZigWheels adds further reach.</p>
 
 <section id="audiences"><div class="wrap">
-  <div class="sh"><span class="k">Audiences</span><h2>Target by what people are shopping for</h2><p>Every audience is built from what people actually browse on our sites: the models they research, the price they look at, the city they're in and how close they are to buying.</p></div>
-  <div class="grid3">
-    <div class="card"><div class="ic"><span class="msi">directions_car</span></div><h3>Body type &amp; segment</h3><p>SUV, hatchback, sedan, MUV, luxury. Scooters, commuters, sports and premium bikes.</p><span class="eg">e.g. Compact SUV shoppers</span></div>
-    <div class="card"><div class="ic"><span class="msi">currency_rupee</span></div><h3>Price band</h3><p>Reach people by the on-road price range they research, from under ₹5 lakh to ₹50 lakh and above.</p><span class="eg">e.g. ₹10–20 lakh</span></div>
-    <div class="card"><div class="ic"><span class="msi">ev_station</span></div><h3>Fuel &amp; EV</h3><p>Petrol, diesel, CNG and electric. Find early EV considerers before they decide.</p><span class="eg">e.g. EV-curious SUV buyers</span></div>
-    <div class="card"><div class="ic"><span class="msi">compare_arrows</span></div><h3>Brand &amp; model interest</h3><p>People researching your models, or your competitors' models, in the last weeks.</p><span class="eg">e.g. Conquest: rival-model viewers</span></div>
-    <div class="card"><div class="ic"><span class="msi">location_city</span></div><h3>City &amp; tier</h3><p>Metros, tier 1 and tier 2 cities, or a state or city list that matches your dealer network.</p><span class="eg">e.g. Tier 2 cities in the South</span></div>
-    <div class="card"><div class="ic"><span class="msi">local_fire_department</span></div><h3>Intent level</h3><p>How close someone is to buying, from early research to price checks and dealer visits.</p><span class="eg">e.g. High intent, last 14 days</span></div>
+  <div class="sh"><span class="k">Audiences</span><h2>Build an audience. Watch it size up.</h2><p>Pick what your buyers are shopping for. Every number comes from what people actually browse on our sites.</p></div>
+  <div class="presets"><span>Try:</span>
+    <button class="pre" data-pre="suv">Compact SUV · ₹10–20L · high intent</button>
+    <button class="pre" data-pre="ev">EV considerers in metros</button>
+    <button class="pre" data-pre="bike">Premium bike buyers</button>
+    <button class="pre" data-pre="t2">Tier 2 launch audience</button>
   </div>
-  <div class="intent">
-    <div class="lvl h"><span class="tag"><span class="msi" style="font-size:16px">bolt</span>High intent</span><b class="num">{{PH}}</b><p>In the last 14 days checked on-road price, EMI or finance, dealers, or compared models.</p></div>
-    <div class="lvl m"><span class="tag"><span class="msi" style="font-size:16px">search</span>Medium intent</span><b class="num">{{PM}}</b><p>Researched model or variant pages on two or more days, or three or more models.</p></div>
-    <div class="lvl l"><span class="tag"><span class="msi" style="font-size:16px">visibility</span>Low intent</span><b class="num">{{PL}}</b><p>Browsing the category in the last 60 days. Ideal for launches and awareness.</p></div>
+  <div class="ex">
+    <div class="ex-tabs" role="tablist" id="xtabs"></div>
+    <div class="ex-panel">
+      <div class="ex-head"><div><h3 id="xt"></h3><p id="xd"></p></div><span class="ex-src"><span class="msi">verified</span>Measured · {{ASOF}}</span></div>
+      <div class="ex-body" id="xb"></div>
+      <div class="ex-foot">
+        <div><span class="ex-l">Your audience</span><b class="num" id="xn">–</b><span class="ex-s" id="xs">people in the last 60 days</span></div>
+        <div class="ex-sel" id="xsel"></div>
+        <div class="ex-act"><button class="btn g" id="xclr">Clear</button><button class="btn p" data-open="signup">Build this audience <span class="msi">arrow_forward</span></button></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -372,6 +461,75 @@ document.getElementById('f-login').onsubmit=e=>{e.preventDefault();const f=e.tar
   const bad=!okEmail(f.email.value)||!f.pw.value;
   document.getElementById('e-login').style.display=bad?'block':'none';if(bad)return;
   f.pw.value='';finish({email:f.email.value},'Signed in','Opening your workspace…');};
+
+// ---- audience explorer ----
+const X = {{EXPL}};
+const P = X.pool, SEL = {};
+const fmtP = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : n>=1e3 ? Math.round(n/1e3)+'K' : Math.round(n)+'';
+const pc = s => (s*100>=10?Math.round(s*100):(s*100).toFixed(1))+'%';
+const DIMS = [
+ {k:'body',ic:'directions_car',t:'Body type & segment',d:'SUVs, hatchbacks, sedans, scooters, sports bikes…',h:'What kind of vehicle people are researching. Tap to add to your audience.'},
+ {k:'price',ic:'currency_rupee',t:'Price band',d:'On-road price range they look at',h:'The on-road price ranges people check. Share of car or bike shoppers in each band.'},
+ {k:'fuel',ic:'ev_station',t:'Fuel & EV',d:'Petrol, diesel, CNG, electric',h:'Fuel type of the models people research. People can look at more than one.'},
+ {k:'brand',ic:'compare_arrows',t:'Brand & model interest',d:'Your models or your rivals\'',h:'People researching these brands. Pick your own for loyalty, or rivals for conquest.'},
+ {k:'tier',ic:'location_city',t:'City & tier',d:'Metros, tier 1, tier 2',h:'Where shoppers are. Most of our audience is outside the big metros.'},
+ {k:'intent',ic:'local_fire_department',t:'Intent level',d:'How close they are to buying',h:'From early browsing to price checks, finance and dealer visits.'},
+];
+let cur='body', auto=true, timer=null;
+const items = k => X.dims[k].items;
+function frac(k,g){ // share of vehicle group g ('cd' cars, 'bd' bikes) matching the picks in dimension k
+  const sel=SEL[k]; if(!sel||!sel.size) return 1;
+  const its=items(k).filter(i=>sel.has(i.id)); const mine=its.filter(i=>i.b===g), all=its.filter(i=>i.b==='all');
+  const use=mine.length?mine:all; if(!use.length) return 0;
+  return X.dims[k].excl ? Math.min(1,use.reduce((a,i)=>a+i.s,0)) : 1-use.reduce((a,i)=>a*(1-i.s),1);
+}
+function total(){ const any=DIMS.some(d=>SEL[d.k]&&SEL[d.k].size); let n=0;
+  for(const g of ['cd','bd']) n+=X.base[g]*DIMS.reduce((a,d)=>a*frac(d.k,g),1);
+  return {n,any}; }
+let shown=0;
+function animate(to){ const from=shown, t0=performance.now(); const step=t=>{const p=Math.min(1,(t-t0)/600), e=1-Math.pow(1-p,3); const v=from+(to-from)*e; document.getElementById('xn').textContent=fmtP(v); if(p<1)requestAnimationFrame(step); else shown=to;}; requestAnimationFrame(step); }
+function foot(){
+  const {n,any}=total(); animate(n);
+  document.getElementById('xs').textContent = any ? 'estimated people · last 60 days' : 'all auto shoppers · last 60 days';
+  const chips=[]; for(const d of DIMS){ const sel=SEL[d.k]; if(sel) items(d.k).filter(i=>sel.has(i.id)).forEach(i=>chips.push(`<span data-d="${d.k}" data-i="${i.id}">${i.n}<span class="msi" style="font-size:15px">close</span></span>`)); }
+  const box=document.getElementById('xsel'); box.innerHTML=chips.join('')||'<span style="border-style:dashed;cursor:default">Nothing picked yet: tap anything above</span>';
+  box.querySelectorAll('span[data-d]').forEach(c=>c.onclick=()=>{SEL[c.dataset.d].delete(c.dataset.i); render();});
+  document.querySelectorAll('.xt').forEach(t=>{const s=SEL[t.dataset.k]; t.querySelector('.cnt').textContent=s&&s.size?s.size:'';});
+}
+const on=(k,id)=>SEL[k]&&SEL[k].has(id);
+function toggle(k,id){ stopAuto(); document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on')); (SEL[k]=SEL[k]||new Set()); SEL[k].has(id)?SEL[k].delete(id):SEL[k].add(id); render(true); }
+function body(k){
+  const it=items(k);
+  if(k==='body'){ const g=b=>it.filter(i=>i.b===b); const tiles=a=>`<div class="tiles">${a.map(i=>`<button class="tile ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="msi">${i.ic}</span><b>${i.n}</b><div class="tb"><i style="width:${Math.min(100,i.s*100/0.6*100/100)}%"></i></div><div class="tv"><span>${pc(i.s)}</span><span>${fmtP(i.s*X.base[i.b])}</span></div></button>`).join('')}</div>`;
+    return `<div class="grp">Car shoppers</div>${tiles(g('cd'))}<div class="grp">Two-wheeler shoppers</div>${tiles(g('bd'))}`; }
+  if(k==='price'){ const cols=a=>{const mx=Math.max(...a.map(i=>i.s)); return `<div class="cols">${a.map(i=>`<button class="col ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="cv">${pc(i.s)}</span><span class="cb" style="height:${i.s/mx*150}px"></span><span class="cl">${i.n}</span></button>`).join('')}</div>`;};
+    return `<div class="grp">Cars · share of car shoppers</div>${cols(it.filter(i=>i.b==='cd'))}<div class="grp">Two-wheelers · share of bike shoppers</div>${cols(it.filter(i=>i.b==='bd'))}`; }
+  if(k==='fuel'){ const C=2*Math.PI*44; return `<div class="rings">${it.map(i=>`<button class="ring ${on(k,i.id)?'on':''}" data-i="${i.id}"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="44"/><circle class="fg" cx="55" cy="55" r="44" transform="rotate(-90 55 55)" stroke-dasharray="0 ${C}" data-to="${i.s*C} ${C}"/><text x="55" y="63" text-anchor="middle">${pc(i.s)}</text></svg><b>${i.n}</b><small>${fmtP(i.s*X.base[i.b])} people</small></button>`).join('')}</div>`; }
+  if(k==='brand') return `<div class="bchips">${it.map(i=>`<button class="bchip ${on(k,i.id)?'on':''}" data-i="${i.id}"><i>${i.n.slice(0,2).toUpperCase()}</i>${i.n}</button>`).join('')}</div><p style="margin-top:18px;font-size:13.5px;color:var(--ink3)">Model-level audiences (e.g. Creta, Nexon, Thar, Classic 350) are available once you sign in.</p>`;
+  if(k==='tier'){ const col={metro:'#1B44AA',tier1:'#2457D6',tier2:'#5B86F2'}; const none=!(SEL.tier&&SEL.tier.size);
+    return `<div class="stack">${it.map(i=>`<button class="seg ${on(k,i.id)||none?'on':''}" data-i="${i.id}" style="flex:${i.s};background:${col[i.id]}">${pc(i.s)}</button>`).join('')}</div><div class="legend">${it.map(i=>`<button class="lg ${on(k,i.id)?'on':''}" data-i="${i.id}"><b><i style="background:${col[i.id]}"></i>${i.n}</b><span>${fmtP(i.s*X.base[i.b])} people · ${i.d}</span></button>`).join('')}</div>`; }
+  if(k==='intent'){ const col={high:'#D93025',medium:'#E37400',low:'#2457D6'}; const none=!(SEL.intent&&SEL.intent.size); const order=['low','medium','high'];
+    return `<div class="funnel">${order.map(id=>it.find(i=>i.id===id)).map((i,ix)=>`<button class="fl ${on(k,i.id)||none?'on':''}" data-i="${i.id}"><span class="fb" style="width:${[100,72,50][ix]}%;background:${col[i.id]}"><span>${i.n}</span><b>${fmtP(i.s*X.base[i.b])}</b></span><p>${i.d}</p></button>`).join('')}</div>`; }
+}
+function render(keep){
+  const d=DIMS.find(x=>x.k===cur);
+  document.querySelectorAll('.xt').forEach(t=>{t.classList.toggle('on',t.dataset.k===cur); t.classList.toggle('auto',auto);});
+  document.getElementById('xt').textContent=d.t; document.getElementById('xd').textContent=d.h;
+  const xb=document.getElementById('xb'); xb.innerHTML=body(cur); if(!keep){xb.style.animation='none'; xb.offsetHeight; xb.style.animation='';}
+  xb.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>toggle(cur,b.dataset.i));
+  requestAnimationFrame(()=>xb.querySelectorAll('[data-to]').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.to)));
+  foot();
+}
+document.getElementById('xtabs').innerHTML=DIMS.map(d=>`<button class="xt" role="tab" data-k="${d.k}"><span class="ic"><span class="msi">${d.ic}</span></span><span><b>${d.t}</b><small>${d.d}</small></span><span class="cnt"></span><i class="tm"></i></button>`).join('');
+document.querySelectorAll('.xt').forEach(t=>t.onclick=()=>{stopAuto(); cur=t.dataset.k; render();});
+function stopAuto(){ auto=false; clearInterval(timer); document.querySelectorAll('.xt').forEach(t=>t.classList.remove('auto')); }
+function startAuto(){ timer=setInterval(()=>{ if(!auto) return; const i=DIMS.findIndex(d=>d.k===cur); cur=DIMS[(i+1)%DIMS.length].k; render(); },5000); }
+document.querySelector('.ex').addEventListener('mouseenter',()=>{ if(auto){ auto=false; clearInterval(timer); document.querySelectorAll('.xt').forEach(t=>t.classList.remove('auto')); } });
+const PRE={suv:{body:['SUV'],price:['c10-15','c15-20'],intent:['high'],_t:'intent'},ev:{fuel:['EV'],tier:['metro'],_t:'fuel'},bike:{body:['Premium','Sports'],price:['b2-3','b3-5','b5+'],_t:'body'},t2:{tier:['tier2'],intent:['high','medium'],_t:'tier'}};
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{stopAuto(); const p=PRE[b.dataset.pre]; for(const k in SEL) delete SEL[k]; for(const k in p){ if(k[0]!=='_') SEL[k]=new Set(p[k]); } cur=p._t; document.querySelectorAll('.pre').forEach(x=>x.classList.toggle('on',x===b)); render(); document.querySelector('.ex').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('xclr').onclick=()=>{for(const k in SEL) delete SEL[k]; document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on')); render(true);};
+shown=P; document.getElementById('xn').textContent=fmtP(P); render(); 
+new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ startAuto(); o.disconnect(); } },{threshold:.4}).observe(document.querySelector('.ex'));
 </script>
 </body>
 </html>
