@@ -68,7 +68,9 @@ def _site_where(site: str, c: dict) -> str | None:
                 return None
             conds.append(_any(_p("page_location"), models))
     intent = cohorts.INTENTS[c["intent"]]
-    if intent and "event" in intent:
+    if intent and "level" in intent:
+        conds.append("event_name = 'page_view'")          # level is applied per user in cohort_sql
+    elif intent and "event" in intent:
         conds.append(f"event_name IN ({', '.join(repr(e) for e in intent['event'])})")
     elif intent:
         param, vals = rules["intent"]
@@ -78,6 +80,22 @@ def _site_where(site: str, c: dict) -> str | None:
     else:
         conds.append("event_name = 'page_view'")
     return " AND ".join(conds)
+
+
+HIGH_RX = r"pricetab|onroad|emi|loan|finance|dealer|showroom|compare"
+
+
+def _level_clause(table: str, level: str, days: int) -> str:
+    """Users at an intent level (definition shown on the app's ⓘ icons)."""
+    d = lambda n: f"event_date >= DATE_SUB(CURRENT_DATE('Asia/Kolkata'), INTERVAL {n} DAY)"
+    high = (f"SELECT user_pseudo_id FROM {table} WHERE {d(14)} "
+            f"AND (REGEXP_CONTAINS(LOWER(IFNULL(page_template, '')), r'{HIGH_RX}') OR lead_type IS NOT NULL)")
+    if level == "high":
+        return f"user_pseudo_id IN ({high})"
+    medium = (f"SELECT user_pseudo_id FROM {table} WHERE {d(days)} AND event_name = 'page_view' "
+              f"AND REGEXP_CONTAINS(LOWER(IFNULL(page_template, '')), r'model|variant') "
+              f"GROUP BY 1 HAVING COUNT(DISTINCT event_date) >= 2 OR COUNT(*) >= 3")
+    return f"user_pseudo_id IN ({medium}) AND user_pseudo_id NOT IN ({high})"
 
 
 def cohort_sql(key: str) -> str:
@@ -92,6 +110,11 @@ def cohort_sql(key: str) -> str:
         _FLAT = False
         if not where:
             continue
+        level = (cohorts.INTENTS[c["intent"]] or {}).get("level")
+        if level and not flat:
+            continue                                      # intent levels need the flat tables
+        if level:
+            where += " AND " + _level_clause(f"`{BQ_FLAT_PROJECT}.{BQ_FLAT_DATASET}.{flat}`", level, c["days"])
         if flat:   # flat tables: event_date is a DATE partition column, so filter it directly (keeps pruning)
             # The flat tables carry no user_id column yet; logged-in matching needs the raw export or an identity view.
             parts.append(f"""  SELECT user_pseudo_id, CAST(NULL AS STRING) AS user_id, MAX(TIMESTAMP_MICROS(event_timestamp)) AS last_seen, '{site}' AS site

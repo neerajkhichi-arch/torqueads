@@ -28,6 +28,9 @@ INTENTS = {   # what the visitor did, beyond viewing pages in the category
     "compare":  {"url": ["/compare/", "-vs-"]},
     "reviews":  {"url": ["/reviews", "/user-reviews"]},
     "lead":     {"event": ["generate_lead", "lead_submit", "test_drive_request"]},
+    # Intent levels (same definition as the app's ⓘ): flat tables only
+    "high":     {"level": "high"},     # last 14 days: on-road price / EMI-loan / dealer / compare page, or a lead
+    "medium":   {"level": "medium"},   # not high; model/variant pages on 2+ days or 3+ model pages in the lookback
 }
 RECENCY_DAYS = [7, 14, 30, 60, 90]   # 60 = default lookback (ReachIQ)
 

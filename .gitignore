@@ -18,3 +18,4 @@ service-account*.json
 .vscode/
 .idea/
 .pytest_cache/
+.tmp_*

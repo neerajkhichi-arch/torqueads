@@ -30,6 +30,8 @@ So for YouTube, Torque doesn't upload anyone. When an advertiser picks a cohort:
 4. `launcher.py` targets the ready lists, one per site, in the YouTube ad group.
 
 Cohort keys are `vertical.category.price_band.intent.<days>d`, e.g. `car.suv.10_20l.price.30d`.
+Intent can also be an intent level, `high` or `medium` (same definition as the app's ⓘ; BigQuery flat tables only), e.g. `car.suv.10_20l.high.30d`.
+Refresh the forecast's audience shares monthly with `python bq_calibrate.py` (see below).
 Fixed building blocks mean identical picks reuse one GA4 audience. `prebuild` keeps popular cohorts warm,
 and `archive-stale` frees slots so a property never hits its audience cap.
 

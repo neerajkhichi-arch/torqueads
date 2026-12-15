@@ -52,3 +52,9 @@ High: in the last 14 days, any of on-road price / EMI-loan / dealer-showroom / c
 Medium: not high; model or variant pages on 2+ days or 3+ model pages in 30 days. Low: everyone else.
 CarDekho 4.77M / 5.61M / 9.66M of 20.05M; BikeDekho 1.83M / 1.45M / 5.18M of 8.46M → combined .232 / .248 / .521.
 "Hot" temperature now = high intent, cohort share .232 (was .22). Definitions shown on ⓘ icons in the app.
+
+## Monthly refresh (from 15 Dec)
+All numbers above now live in src/live_data.json (read by the app via build.py and copied to the backend taxonomy).
+`python connector/bq_calibrate.py --estimate` (free dry run) → `python connector/bq_calibrate.py` (~190 GB, ≈ ₹100; needs
+`gcloud auth application-default login` or the ReachIQ service account) → `python3 build.py` → `node server/tests/regen_fixtures.js`
+→ `cd server && pytest -q` → push. Once the service account and Cloud Scheduler exist, this runs on the 2nd of each month.
