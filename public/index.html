@@ -1080,24 +1080,24 @@ VIEWS.campaigns = () => {
   return kpis([
     ['Active campaigns', act.length, `${list.length} total`],
     ['Cost (flight to date)', fmtINR(tot('spend')), `of ${fmtINR(sum(list.map(c=>c.budget)))} booked`],
-    ['Impressions', fmtN(imps), `${fmtN(tot('reach'))} unique users`],
-    ['Clicks', fmtN(clicks), pct(clicks/imps,2)+' CTR'],
-    ['Conversions', fmtN(tot('conv')), pct(tot('conv')/clicks,1)+' conv. rate'],
+    ['People reached', fmtN(tot('reach')), `${fmtN(imps)} impressions`],
+    ['Avg. frequency', tot('reach') ? (imps/tot('reach')).toFixed(1) : '—', 'impressions per person'],
+    ['Cost per person reached', tot('reach') ? '₹'+(tot('spend')/tot('reach')).toFixed(2) : '—', imps ? `₹${Math.round(tot('spend')/imps*1000)} avg. CPM` : ''],
   ]) + `<section class="panel">
    <div class="tbar"><div class="filter"><span class="msi">filter_alt</span><input id="camp-q" type="text" placeholder="Add filter" aria-label="Filter campaigns" value="${esc(S.campQ)}" data-bind="campQ" data-live="1"></div>
      <button class="btn pri" data-act="new-camp"><span class="msi s20">add</span>New campaign</button><span class="vdiv"></span>
      <button class="tool" data-act="go" data-v="reports"><span class="msi">bar_chart</span><span>Reports</span></button>
      <button class="tool" data-act="go" data-v="reach"><span class="msi">query_stats</span><span>Reach planner</span></button></div>
    ${S.sel.length?`<div class="selbar"><b>${S.sel.length} selected</b><span style="flex:1"></span><button class="btn sm" data-act="bulk-state" data-v="pause"><span class="msi s18">pause</span>Pause</button><button class="btn sm" data-act="bulk-state" data-v="enable"><span class="msi s18">play_arrow</span>Enable</button><button class="btn sm ghost" data-act="sel-none">Clear</button></div>`:''}
-   <div class="tbl-wrap"><table><thead><tr><th class="cb"><input type="checkbox" id="sel-all" aria-label="Select all" ${allSel?'checked':''} data-act-change="sel-all"></th><th style="min-width:230px">Campaign</th><th>Status</th><th class="n">Budget</th><th>Channels</th><th>Audience</th><th style="min-width:170px">Pacing</th><th class="n m" title="Number of times your ad was shown">Impr.</th><th class="n m" title="Clicks">Clicks</th><th class="n m" title="Clicks ÷ impressions">CTR</th><th class="n m" title="Average cost per click">Avg. CPC</th><th class="n m" title="Total spend">Cost</th><th class="n m" title="Leads and defined conversions">Conversions</th></tr></thead><tbody>
-    <tr class="total"><td class="cb"></td><td colspan="3">Total: ${S.campFilter==='all'&&!q?'All campaigns':'Filtered campaigns'}</td><td></td><td></td><td></td><td class="n">${fmtN(ft('imps'))}</td><td class="n">${fmtN(ft('clicks'))}</td><td class="n">${pct(ft('clicks')/ft('imps')||0,2)}</td><td class="n">${ft('clicks')?'₹'+(ft('spend')/ft('clicks')).toFixed(2):'—'}</td><td class="n">${fmtINR(ft('spend'))}</td><td class="n">${fmtN(ft('conv'))}</td></tr>
+   <div class="tbl-wrap"><table><thead><tr><th class="cb"><input type="checkbox" id="sel-all" aria-label="Select all" ${allSel?'checked':''} data-act-change="sel-all"></th><th style="min-width:230px">Campaign</th><th>Status</th><th class="n">Budget</th><th>Channels</th><th>Audience</th><th style="min-width:170px">Pacing</th><th class="n m" title="Number of times your ad was shown">Impr.</th><th class="n m" title="Unique people who saw the ad">Reach</th><th class="n m" title="Impressions ÷ people reached">Freq.</th><th class="n m" title="Total spend">Cost</th><th class="n m" title="Cost ÷ people reached">Cost / person</th><th class="n m" title="Cost per 1,000 impressions">CPM</th></tr></thead><tbody>
+    <tr class="total"><td class="cb"></td><td colspan="3">Total: ${S.campFilter==='all'&&!q?'All campaigns':'Filtered campaigns'}</td><td></td><td></td><td></td><td class="n">${fmtN(ft('imps'))}</td><td class="n">${fmtN(ft('reach'))}</td><td class="n">${ft('reach')?(ft('imps')/ft('reach')).toFixed(1):'—'}</td><td class="n">${fmtINR(ft('spend'))}</td><td class="n">${ft('reach')?'₹'+(ft('spend')/ft('reach')).toFixed(2):'—'}</td><td class="n">${ft('imps')?'₹'+Math.round(ft('spend')/ft('imps')*1000):'—'}</td></tr>
     ${filt.map(c=>{ const st=status(c), p=pacing(c); const fr=p.f.total? p.f.elapsed/p.f.total:0;
       return `<tr><td class="cb"><input type="checkbox" id="sel-${c.id}" aria-label="Select ${esc(c.name)}" ${S.sel.includes(c.id)?'checked':''} data-act-change="sel-one" data-id="${c.id}"></td>
       <td><button class="cname" data-act="open-rep" data-id="${c.id}">${esc(c.name)}</button><div class="muted" style="font-size:12.5px">${c.id} · ${esc(c.objective)}${typeof chIcons==='function'?chIcons(c):''}</div></td>
       <td>${pill(st)}</td><td class="n">${fmtINRx(c.daily)}/day</td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${typeof chTag==='function'?(c.channels||[]).map(chTag).join(''):c.sites.map(siteTag).join('')}</div></td>
       <td style="max-width:190px">${esc(c.audienceName)}</td>
       <td><div class="row" style="justify-content:space-between;font-size:12.5px;gap:6px"><span>${fmtINR(c.stats.spend)} / ${fmtINR(c.budget)}</span><span class="muted">${st==='sched'?'starts '+dstr(c.start):p.state.split(' —')[0]}</span></div>${bar(c.stats.spend/c.budget,{mark:fr,cls:p.pace<.9&&st!=='sched'?'warn':''})}</td>
-      <td class="n">${fmtN(c.stats.imps)}</td><td class="n">${fmtN(c.stats.clicks)}</td><td class="n">${pct(c.stats.ctr,2)}</td><td class="n">${c.stats.clicks?'₹'+(c.stats.spend/c.stats.clicks).toFixed(2):'—'}</td><td class="n">${fmtINR(c.stats.spend)}</td><td class="n">${fmtN(c.stats.conv)}</td></tr>`; }).join('') || `<tr><td></td><td colspan="12" class="muted">No campaigns match this view.</td></tr>`}
+      <td class="n">${fmtN(c.stats.imps)}</td><td class="n">${fmtN(c.stats.reach)}</td><td class="n">${c.stats.reach?(c.stats.imps/c.stats.reach).toFixed(1):'—'}</td><td class="n">${fmtINR(c.stats.spend)}</td><td class="n">${c.stats.reach?'₹'+(c.stats.spend/c.stats.reach).toFixed(2):'—'}</td><td class="n">${c.stats.imps?'₹'+Math.round(c.stats.spend/c.stats.imps*1000):'—'}</td></tr>`; }).join('') || `<tr><td></td><td colspan="12" class="muted">No campaigns match this view.</td></tr>`}
     </tbody></table></div></section>
     <p class="muted" style="margin:0;font-size:12.5px">The black tick on each pacing bar marks where spend should be today.</p>`;
 };
@@ -1305,11 +1305,11 @@ VIEWS.reports = () => {
   const cpm=st.imps? st.spend/st.imps*1000:0, cpc=st.clicks? st.spend/st.clicks:0; const leads = c.objective.match(/Lead|Test/)? st.conv : Math.round(st.conv*.4);
   const vv = st.videoViews;
   const ins = insights(c);
-  return `  ${kpis([['Impressions',fmtN(st.imps),`${fmtN(st.reach)} reach`],['Clicks',fmtN(st.clicks),pct(st.ctr,2)+' CTR'],['Spend',fmtINR(st.spend),pct(st.spend/c.budget,0)+' of budget'],['eCPM · CPC',`₹${Math.round(cpm)}`,`₹${cpc.toFixed(1)} per click`],['Video views',vv?fmtN(vv):'—',vv?pct(.62,0)+' view-through':'no video'],['Conversions',fmtN(st.conv),pct(st.conv/(st.clicks||1),1)+' CVR'],['Leads',fmtN(leads),leads?fmtINRx(st.spend/leads)+' CPL':'']])}
+  return `  ${kpis([['Impressions',fmtN(st.imps),`${fmtN(st.reach)} reach`],['Spend',fmtINR(st.spend),pct(st.spend/c.budget,0)+' of budget'],['CPM',`₹${Math.round(cpm)}`,'per 1,000 impressions'],['Video views',vv?fmtN(vv):'—',vv?pct(.62,0)+' view-through':'no video'],['Cost per person reached',st.reach?'₹'+(st.spend/st.reach).toFixed(2):'—','']])}
   <div class="grid g2">${panel('Daily impressions', lineChart('ch-imp',labels,[{name:'Impressions',color:'var(--c1)',vals:imps,area:true}]), {sub:'hover for values'})}
   ${panel('Daily clicks', lineChart('ch-clk',labels,[{name:'Clicks',color:'var(--c2)',vals:clicks,area:true}]), {sub:'hover for values'})}</div>
-  <div class="grid g-side">${panel('Performance by '+BREAKDOWNS[S.rep.dim][0].toLowerCase(), `<div class="tbl-wrap"><table><thead><tr><th>${BREAKDOWNS[S.rep.dim][0]}</th><th class="n">Impressions</th><th class="n">Clicks</th><th class="n">CTR</th><th>CTR vs avg.</th><th class="n">Spend</th><th class="n">Conv.</th></tr></thead><tbody>
-    ${shown.map(x=>{ const ctr=x.clicks/x.imps; const idx=ctr/avgCtr; return `<tr><td>${esc(x.l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${pct(ctr,2)}</td><td style="width:150px"><div class="row" style="gap:6px;flex-wrap:nowrap">${bar(idx/2,{mark:.5,cls:idx<.9?'warn':''})}<span class="mono ${idx>=1.1?'up':idx<.9?'dn':''}">${idx.toFixed(2)}×</span></div></td><td class="n">${fmtINR(x.spend)}</td><td class="n">${fmtN(x.conv)}</td></tr>`; }).join('')}
+  <div class="grid g-side">${panel('Performance by '+BREAKDOWNS[S.rep.dim][0].toLowerCase(), `<div class="tbl-wrap"><table><thead><tr><th>${BREAKDOWNS[S.rep.dim][0]}</th><th class="n">Impressions</th><th class="n">Est. reach</th><th>Share of impressions</th><th class="n">Spend</th><th class="n">CPM</th></tr></thead><tbody>
+    ${shown.map(x=>{ const fq = st.reach ? st.imps/st.reach : 1, sh = x.imps/Math.max(1,st.imps); return `<tr><td>${esc(x.l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.imps/fq)}</td><td style="width:170px"><div class="row" style="gap:6px;flex-wrap:nowrap">${bar(sh)}<span class="mono">${pct(sh,0)}</span></div></td><td class="n">${fmtINR(x.spend)}</td><td class="n">₹${Math.round(x.spend/Math.max(1,x.imps)*1000)}</td></tr>`; }).join('')}
     </tbody></table></div>${hidden?`<div class="body" style="padding-top:0"><div class="note">${hidden} row(s) under ${REPORT_K} impressions are hidden to keep reporting aggregated.</div></div>`:''}`, {pad:false, actions:`<select aria-label="Breakdown" data-bind="rep.dim" data-rr="1" style="width:auto">${Object.entries(BREAKDOWNS).map(([k,[l]])=>`<option value="${k}" ${k===S.rep.dim?'selected':''}>${l}</option>`).join('')}</select>`})}
   ${panel('Optimisation suggestions', `<div class="stack">${ins.map(i=>`<div class="insight"><b>${i.t}</b><p>${i.p}</p><span class="why">${i.why}</span>${i.act?`<div><button class="btn sm" data-act="${i.act}" data-id="${c.id}">${i.actL}</button></div>`:''}</div>`).join('')||'<div class="muted">Not enough data yet.</div>'}</div>`, {sub:'rule-based today, model-based in Phase 3'})}</div>`;
 };
@@ -3214,7 +3214,21 @@ ACT['prop-save'] = () => { if (!S.api) return _saveA(); const p = S.prop, d = pr
 const _shellA = typeof bannerHTML === 'function' ? bannerHTML : null;
 document.head.insertAdjacentHTML('beforeend', `<style>.datasrc{position:fixed;right:14px;bottom:12px;z-index:50;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);box-shadow:var(--e1)}</style>`);
 const _renderA = render; render = function(){ _renderA(); let el = document.querySelector('.datasrc'); if (!el){ el = document.createElement('div'); el.className='datasrc'; document.body.appendChild(el); }
-  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : (typeof LIVE!=='undefined' ? `Audience sizes · BigQuery, 30 days to ${LIVE.asOf}` : 'Demo · sample data'); };
+  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : (typeof LIVE!=='undefined' ? `Sample campaigns · audience sizes from BigQuery (30 days to ${LIVE.asOf})` : 'Demo · sample data'); };
+
+/* Demo honesty: campaigns, spend and delivery are sample data until the first real campaign runs.
+   Audience sizes and forecasts are live (BigQuery). Reach-led reporting: no click / conversion tips. */
+const SAMPLE_NOTE = () => `<div class="samplebar" role="note"><span class="msi" aria-hidden="true">science</span>
+  <span><b>Sample campaigns · demo account.</b> Campaigns, spend and delivery numbers here are illustrative; nothing has run yet.
+  Audience sizes and forecasts use real BigQuery data (30 days to ${LIVE.asOf}).</span></div>`;
+['campaigns', 'reports'].forEach(v => { const f = VIEWS[v]; VIEWS[v] = (...a) => {
+  let h = f(...a);
+  if (v === 'reports') h = h.replace(/<section class="panel"><header><h2>Optimisation suggestions<\/h2>[^]*?<\/section>/, '');
+  return S.api ? h : SAMPLE_NOTE() + h; }; });
+document.head.insertAdjacentHTML('beforeend', `<style>
+.samplebar{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px dashed var(--line-2,#c9c9c9);border-radius:10px;background:var(--hover);color:var(--ink-2);font-size:13px;line-height:1.45;margin-bottom:14px}
+.samplebar .msi{font-size:20px;color:var(--ink-3)}.samplebar b{color:var(--ink)}
+</style>`);
 
 /* ---------- Visual polish: modern look, motion, count-up numbers ----------
    Loaded last so it sits on top of every other stylesheet. Respects reduced motion. */
