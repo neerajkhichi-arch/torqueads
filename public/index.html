@@ -766,7 +766,10 @@ const LIVE = {
   Object.assign(DIMS.model.vals, { Hycross:['Toyota Innova Hycross',.0257], Punch:['Tata Punch',.0249], Thar:['Mahindra Thar',.0237],
                  Sierra:['Tata Sierra',.0229], Fronx:['Maruti Fronx',.0221], Venue:['Hyundai Venue',.0166], Sonet:['Kia Sonet',.0135],
                  Kylaq:['Skoda Kylaq',.0138], Splendor:['Hero Splendor Plus',.0139], Hunter350:['RE Hunter 350',.0083] });
-  // intent level, city tier: not measured yet (sample shares)
+  // city tier + geo split: each user's most frequent GA4 city, CarDekho + BikeDekho (27.0M devices with a known city)
+  set('tier', { metro:.370, tier1:.383, tier2:.247 });   // metro = 8 largest metros; tier 1 = 46 named cities
+  [.0861,.0382,.0597,.0429,.0444,.0448,.0215,.0326,.0368,.0360,.0084,.5486].forEach((v, i) => GEO_SHARE[i] = v);   // order = GEOS
+  // intent level: not measured yet (needs a definition from page behaviour)
 })();
 
 /* Combining rules with live shares.

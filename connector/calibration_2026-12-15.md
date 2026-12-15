@@ -40,3 +40,9 @@ Honda (car+2W) .070, Kia .053, Skoda+VW .053. Two-wheelers: TVS .045, Hero .041,
 Top models: Brezza, Innova Hycross, Punch, Thar, Sierra, Fronx, Scorpio N, Swift, Creta, Nexon (each ~2–2.8%).
 Added to the taxonomy: Yamaha, Renault, JSW MG, Nissan, Land Rover, Suzuki 2W; Hycross, Punch, Thar, Sierra, Fronx, Venue,
 Sonet, Kylaq, Splendor Plus, Hunter 350. Not in the top 45 (sample kept): Honda City, Ather Rizta.
+
+## Location (added 15 Dec, 18 GB scanned)
+Each user's most frequent GA4 city, CarDekho + BikeDekho, 27.0M devices with a known city.
+Geo split: Delhi NCR 8.6%, Bengaluru 6.0%, Pune 4.5%, Hyderabad 4.4%, Chennai 4.3%, Mumbai 3.8%, Jaipur 3.7%, Lucknow 3.6%,
+Ahmedabad 3.3%, Kolkata 2.2%, Chandigarh tricity 0.8%, rest of India 54.9% (sample had Delhi 14%, Mumbai 11%).
+City tier: metro 37.0%, tier 1 38.3%, tier 2+ 24.7%. Mumbai looks low — GA4 may label some suburbs separately; worth a check.
