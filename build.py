@@ -17,4 +17,39 @@ out.write_text(html)
 site = Path(__file__).parent / "public"          # what Vercel serves (index.html at the site root)
 site.mkdir(exist_ok=True)
 (site / "index.html").write_text(html)
-print(f"Wrote {out} and public/index.html ({len(html):,} bytes)")
+print(f"Wrote {out} ({len(html):,} bytes)")
+
+# ---- Public landing page (site root) + app under /app/ ----
+d = json.loads((src / "live_data.json").read_text())
+ppd, dev, sh = d["people_per_device_by_window"], d["devices_by_window"], d["shares"]
+ppl = lambda w, s: (dev[w][s]["web"] + dev[w][s]["app"]) * ppd[w]
+cd, bd = ppl("60", "cd"), ppl("60", "bd")
+pool = cd + bd
+lv = {"high": 0.1195, "medium": 0.1277, "low": 0.7528}
+def M(n): return (f"{n/1e6:.0f}M" if n >= 1e7 else f"{n/1e6:.1f}M") + "+"
+pc = sh["price_car"]
+aud = {
+  "_lv": lv,
+  "suv":   {"n": cd * sh["body_car"]["SUV"], "label": "SUV shoppers"},
+  "hatch": {"n": cd * sh["body_car"]["Hatchback"], "label": "Hatchback shoppers"},
+  "ev":    {"n": pool * sh["fuel"]["EV"], "label": "EV shoppers, cars and bikes"},
+  "bike":  {"n": bd, "label": "Two-wheeler shoppers"},
+  "lux":   {"n": cd * (1 - (1 - pc["30-50"]) * (1 - pc["50+"])), "label": "Cars priced ₹30 lakh and above"},
+}
+tier = sh["tier"]
+vals = {
+  "BRAND": "Torque Ads", "ASOF": d["asOf"],
+  "MONTHLY": M(ppl("30", "cd") + ppl("30", "bd")),
+  "HIGH": M(pool * lv["high"]),
+  "NONMETRO": f"{round((1 - tier['metro']) * 100)}%",
+  "SUV": f"{round(sh['body_car']['SUV'] * 100)}%",
+  "PH": M(pool * lv["high"]).rstrip("+"), "PM": M(pool * lv["medium"]).rstrip("+"), "PL": M(pool * lv["low"]).rstrip("+"),
+  "AUD": json.dumps(aud, ensure_ascii=False),
+}
+landing = (Path(__file__).parent / "site" / "landing.html").read_text()
+for k, v in vals.items():
+    landing = landing.replace("{{" + k + "}}", v)
+(site / "app").mkdir(exist_ok=True)
+(site / "app" / "index.html").write_text(html)
+(site / "index.html").write_text(landing)
+print("Wrote public/index.html (landing) and public/app/index.html (app)")

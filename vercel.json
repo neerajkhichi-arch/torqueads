@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo no install",
-  "buildCommand": "rm -rf .vercel/output && mkdir -p .vercel/output/static && cp public/index.html .vercel/output/static/index.html && cp deploy/config.json .vercel/output/config.json && echo 'static site ready'"
+  "buildCommand": "rm -rf .vercel/output && mkdir -p .vercel/output/static && cp -R public/. .vercel/output/static/ && cp deploy/config.json .vercel/output/config.json && echo 'static site ready'"
 }
