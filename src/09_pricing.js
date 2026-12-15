@@ -75,10 +75,10 @@ let priceCard = function(d, {compact=false}={}){
   const q = quoteFor(d); const chs = (d.channels||LIVE_CH).filter(c=>q.cpm[c]);
   const drivers = q.factors.length ? q.factors.map(x=>`<span class="pdrv" title="${esc(x.why)}">${esc(x.l)} <b>+${Math.round((x.m-1)*100)}%</b></span>`).join('') : '<span class="pdrv">Broad in-market audience · base rate</span>';
   if (compact) return `<div class="pcard sm"><div class="pc-h">${LOCK}<span>Your CPM</span><span class="pc-fix">Audience rate</span></div>
-    <div class="pc-rows">${chs.map(c=>`<div><span class="msi s20" style="color:${CH[c].color}">${CH[c].icon}</span>${CH[c].name}<b>₹${q.cpm[c]}</b></div>`).join('')}</div>
+    <div class="pc-rows">${chs.map(c=>`<div>${chBadge(c)}${CH[c].name}<b>₹${q.cpm[c]}</b></div>`).join('')}</div>
     <div class="pc-drv">${drivers}</div></div>`;
   return `<div class="pcard"><div class="pc-h">${LOCK}<span>Your CPM for this audience</span><span class="pc-fix">Rate guaranteed for your flight</span></div>
-    <div class="pc-big">${chs.map(c=>`<div class="pc-ch"><span class="muted"><span class="msi s20" style="color:${CH[c].color}">${CH[c].icon}</span>${CH[c].name}</span><b>₹${q.cpm[c]}</b><small>per 1,000 impressions</small></div>`).join('')}
+    <div class="pc-big">${chs.map(c=>`<div class="pc-ch"><span class="muted">${chBadge(c)}${CH[c].name}</span><b>₹${q.cpm[c]}</b><small>per 1,000 impressions</small></div>`).join('')}
       ${chs.length>1?`<div class="pc-ch blend"><span class="muted">Blended at your split</span><b>₹${Math.round(blendedCpm(d))}</b><small>${fmtN(d.budget/blendedCpm(d)*1000)} impressions</small></div>`:''}</div>
     <div class="pc-why"><span class="eyebrow">Why this price</span><div class="pc-drv">${drivers}</div>
       <p class="muted">${q.factors.length?`Audience premium ×${q.mult.toFixed(2)}${q.capped?' (capped)':''} on the base rate. The narrower and higher-intent the audience, the higher the CPM — broaden it to lower the price.`:'You are on the base rate. Narrowing by price segment, intent or recency adds a premium.'} Once you launch, this rate is guaranteed for the whole flight — it won't rise with auction prices.</p></div></div>`;

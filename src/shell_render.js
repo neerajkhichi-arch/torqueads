@@ -1,5 +1,5 @@
 const ADV_RAIL = [
-  {key:'campaigns', icon:'campaign', label:'Campaigns', items:[['campaigns','Overview'],['create','New campaign'],['creatives','Ads & creatives'],{group:'Insights and reports', items:[['reports','Campaign reports'],['inventory','Inventory & forecast']]}]},
+  {key:'campaigns', icon:'video_library', label:'Campaigns', items:[['campaigns','Overview'],['create','New campaign'],['creatives','Ads & creatives'],{group:'Insights and reports', items:[['reports','Campaign reports'],['inventory','Inventory & forecast']]}]},
   {key:'audiences', icon:'groups', label:'Audiences', items:[['audiences','Audience builder'],['packages','Audience packages']]},
   {key:'goals', icon:'emoji_events', label:'Goals', items:[['tracking','Conversions & tracking']]},
   {key:'billing', icon:'credit_card', label:'Billing', items:[['billing','Summary']]},
