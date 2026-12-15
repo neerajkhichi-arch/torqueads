@@ -46,3 +46,9 @@ Each user's most frequent GA4 city, CarDekho + BikeDekho, 27.0M devices with a k
 Geo split: Delhi NCR 8.6%, Bengaluru 6.0%, Pune 4.5%, Hyderabad 4.4%, Chennai 4.3%, Mumbai 3.8%, Jaipur 3.7%, Lucknow 3.6%,
 Ahmedabad 3.3%, Kolkata 2.2%, Chandigarh tricity 0.8%, rest of India 54.9% (sample had Delhi 14%, Mumbai 11%).
 City tier: metro 37.0%, tier 1 38.3%, tier 2+ 24.7%. Mumbai looks low — GA4 may label some suburbs separately; worth a check.
+
+## Intent level (added 15 Dec, 92 GB scanned — all events, for lead signals)
+High: in the last 14 days, any of on-road price / EMI-loan / dealer-showroom / compare pages, or a lead (lead_type set).
+Medium: not high; model or variant pages on 2+ days or 3+ model pages in 30 days. Low: everyone else.
+CarDekho 4.77M / 5.61M / 9.66M of 20.05M; BikeDekho 1.83M / 1.45M / 5.18M of 8.46M → combined .232 / .248 / .521.
+"Hot" temperature now = high intent, cohort share .232 (was .22). Definitions shown on ⓘ icons in the app.

@@ -41,7 +41,8 @@ const LIVE = {
   // city tier + geo split: each user's most frequent GA4 city, CarDekho + BikeDekho (27.0M devices with a known city)
   set('tier', { metro:.370, tier1:.383, tier2:.247 });   // metro = 8 largest metros; tier 1 = 46 named cities
   [.0861,.0382,.0597,.0429,.0444,.0448,.0215,.0326,.0368,.0360,.0084,.5486].forEach((v, i) => GEO_SHARE[i] = v);   // order = GEOS
-  // intent level: not measured yet (needs a definition from page behaviour)
+  // intent level (definition in INTENT_DEF below), CarDekho + BikeDekho, 28.5M devices, 30 days
+  set('intent_lvl', { high:.232, medium:.248, low:.521 });
 })();
 
 /* Combining rules with live shares.
@@ -70,4 +71,11 @@ estimateAudience = function(aud, sites){
   }
   const users = all * (1 - notReached);
   return { users, share: users / all, all };
+};
+
+/* Intent level definitions, shown on the ⓘ icons (builder chips, Auto Intent package, temperature cards). */
+const INTENT_DEF = {
+  high: 'High intent: in the last 14 days did at least one of these: checked on-road price, used EMI / loan pages, looked up a dealer or showroom, compared vehicles, or started a lead or test drive. ~23% of monthly users.',
+  medium: 'Medium intent: no high-intent action, but researched specific models in the last 30 days — model or variant pages on 2+ days, or 3+ model pages. ~25% of monthly users.',
+  low: 'Low intent: everyone else in the last 30 days — news, homepages, listings, or a single model page. ~52% of monthly users.',
 };
