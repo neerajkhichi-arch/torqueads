@@ -46,7 +46,14 @@ vals = {
   "PH": M(pool * lv["high"]).rstrip("+"), "PM": M(pool * lv["medium"]).rstrip("+"), "PL": M(pool * lv["low"]).rstrip("+"),
   "AUD": json.dumps(aud, ensure_ascii=False),
 }
-landing = (Path(__file__).parent / "site" / "landing.html").read_text()
+sd = Path(__file__).parent / "site"
+photo = next((f for f in [sd / "hero.jpg", sd / "hero.jpeg", sd / "hero.webp", sd / "hero.png"] if f.exists()), None)
+if photo:
+    mt = mimetypes.guess_type(photo.name)[0]
+    vals["HERO_MEDIA"] = f'<img alt="" src="data:{mt};base64,' + base64.b64encode(photo.read_bytes()).decode() + '">'
+else:
+    vals["HERO_MEDIA"] = (sd / "hero_scene.svg").read_text()
+landing = (sd / "landing.html").read_text()
 for k, v in vals.items():
     landing = landing.replace("{{" + k + "}}", v)
 (site / "app").mkdir(exist_ok=True)

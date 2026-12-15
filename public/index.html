@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block">
 <style>
 :root{--a:#2457D6;--a2:#1B44AA;--as:#EAF0FD;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--good:#188038;--r:14px}
@@ -144,6 +144,50 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
 .done h3{font-size:21px;margin:10px 0 6px}.done p{color:var(--ink2);font-size:14.5px}
 @media (max-width:960px){.hero .wrap,.priv{grid-template-columns:1fr}.grid3,.intent{grid-template-columns:1fr 1fr}.grid4,.steps{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr;gap:20px}.stat:nth-child(3){border:0;padding-left:0}.links{display:none}h1{font-size:40px}.float{display:none}}
 @media (max-width:620px){.grid3,.grid4,.steps,.intent,.chg{grid-template-columns:1fr}.band{padding:32px}h2{font-size:30px}.row2{grid-template-columns:1fr}.navr .btn.g{display:none}}
+
+/* ---- Google-style refresh ---- */
+:root{--disp:"Google Sans Flex","Google Sans",Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,.btn,.stat b,.big,.lvl b,.eyebrow,.annc{font-family:var(--disp)}
+.btn{border-radius:999px;padding:11px 24px;font-weight:550;font-size:15.5px}
+.btn.g{color:var(--a);border-color:#DADCE0}.btn.g:hover{background:#F6F9FE;border-color:#C6D3F2}
+.btn.lg{padding:16px 32px;font-size:18px;border-radius:999px}
+nav{background:#fff;border-bottom:0}
+nav .wrap{height:76px;max-width:1360px}
+.logo{font-size:22px;font-weight:600}
+.links{font-size:16px;gap:30px;color:#444746}
+.navr{align-items:center;gap:14px}
+.tel{display:flex;align-items:center;gap:6px;color:var(--a);font:500 16px var(--disp);margin-right:8px}
+.annc{max-width:1360px;margin:6px auto 0;padding:0 24px}
+.annc div{background:#E8F0FE;border-radius:999px;display:flex;align-items:center;gap:16px;padding:12px 28px 12px 12px;color:#0B57D0;font-size:17px;font-weight:500}
+.annc i{width:46px;height:46px;border-radius:50%;background:#D3E3FD;display:grid;place-items:center;font-style:normal;flex:none}
+.annc a{margin-left:auto;font-weight:600;white-space:nowrap}
+.hero{background:#fff;padding:56px 0 72px}
+.hero .wrap{max-width:1360px;grid-template-columns:1fr 1fr;gap:40px}
+h1{font-size:84px;line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:0 0 26px;color:#1F1F1F}
+h1 em{color:inherit}
+.lead{font-size:22px;line-height:1.5;color:#444746;max-width:600px}
+.cta{margin-top:40px;gap:16px}
+.trust{margin-top:34px;font-size:14.5px}
+.scene{position:relative;height:620px}
+.frame{position:absolute;left:0;top:20px;width:84%;height:580px;border-radius:40px;overflow:hidden;background:#0E1B3D}
+.frame svg{width:100%;height:100%;display:block}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.adpill{position:absolute;left:22px;top:22px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:7px 12px;font:600 13px var(--disp);display:flex;gap:8px;align-items:center}
+.adpill b{background:#FFCC00;color:#000;border-radius:4px;padding:1px 6px;font-size:11px}
+.skip{position:absolute;right:26%;bottom:30px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);padding:9px 14px;font:600 13px var(--disp);display:flex;align-items:center;gap:4px}
+.prog{position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(255,255,255,.25)}
+.prog i{display:block;height:100%;width:34%;background:#FFCC00}
+.scene .hc{position:absolute;right:0;top:0;width:350px;padding:20px;margin:0;border-radius:28px;box-shadow:0 30px 70px -24px rgba(11,30,80,.45)}
+.scene .float{right:auto;left:38%;bottom:-6px;border-radius:22px;padding:16px 20px;font-size:15px;max-width:360px;box-shadow:0 18px 40px -16px rgba(11,30,80,.4)}
+.chip{font-family:var(--disp)}
+h2{font-size:48px;font-weight:600;letter-spacing:-.035em}
+.sh p{font-size:19px}
+section{padding:104px 0}
+.card,.step,.lvl,.chc{border-radius:24px}
+.stat b{font-size:44px;font-weight:600}
+@media (max-width:1100px){h1{font-size:60px}.scene{height:560px}.scene .hc{width:360px}}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.tel{display:none}.scene{height:auto;display:grid;gap:16px}.frame{position:relative;width:100%;height:380px;top:0}.prog{width:100%}.skip{right:20px}.scene .hc{position:relative;top:0;width:100%}.annc div{font-size:15px;border-radius:20px}.annc a{display:none}}
+@media (max-width:620px){h1{font-size:44px}.lead{font-size:18px}h2{font-size:34px}}
 </style>
 </head>
 <body>
@@ -151,18 +195,53 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
 <nav><div class="wrap">
   <a class="logo" href="#top"><i><span class="msi" style="font-size:19px">bolt</span></i><span>Torque Ads<small>by CarDekho Group</small></span></a>
   <div class="links"><a href="#audiences">Audiences</a><a href="#how">How it works</a><a href="#channels">Channels</a><a href="#measure">Measurement</a><a href="#faq">FAQ</a></div>
-  <div class="navr"><button class="btn g" data-open="login">Log in</button><button class="btn p" data-open="signup">Get started</button></div>
+  <div class="navr"><a class="tel" href="#" data-open="signup"><span class="msi">support_agent</span>Talk to sales</a><button class="btn g" data-open="login">Sign in</button><button class="btn p" data-open="signup">Start now</button></div>
 </div></nav>
 
+<div class="annc"><div><i><span class="msi" style="color:#0B57D0">campaign</span></i>New to Torque Ads? See your audience size before you spend a rupee, then launch on YouTube and Meta.<a href="#" data-open="signup">Get started</a></div></div>
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="eyebrow"><span class="msi" style="font-size:17px">verified</span>First-party auto audiences · YouTube &amp; Meta</span>
-    <h1>Reach India's <em>car and bike buyers</em> where they watch.</h1>
-    <p class="lead">Torque Ads turns real shopping signals from CarDekho, BikeDekho and ZigWheels into ready-made audiences for your brand campaigns. You bring the creative. We bring people who are actively choosing their next vehicle.</p>
-    <div class="cta"><button class="btn p lg" data-open="signup">Sign up as an advertiser <span class="msi">arrow_forward</span></button><button class="btn g lg" data-open="login">Log in</button></div>
+    <h1>Reach car and bike buyers before they decide</h1>
+    <p class="lead">Use real shopping signals from CarDekho, BikeDekho and ZigWheels to put your brand in front of India's most in-market auto audience on YouTube and Meta.</p>
+    <div class="cta"><button class="btn p lg" data-open="signup">Start now</button><button class="btn g lg" data-open="signup" data-chat="1">Talk to our team</button></div>
     <div class="trust"><span><span class="msi">check_circle</span>Consented, privacy-safe</span><span><span class="msi">check_circle</span>Your creatives, your landing page</span><span><span class="msi">check_circle</span>Reach &amp; brand lift reporting</span></div>
   </div>
-  <div class="hc" aria-label="Audience preview">
+  <div class="scene">
+    <div class="frame"><svg viewBox="0 0 520 580" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An SUV on an open road at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14245A"/><stop offset=".5" stop-color="#3C4FA0"/><stop offset=".72" stop-color="#E9866B"/><stop offset=".82" stop-color="#F7C07A"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F45"/><stop offset="1" stop-color="#0D1020"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6FB"/><stop offset=".55" stop-color="#C9D1E3"/><stop offset="1" stop-color="#8E9AB6"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4A78"/><stop offset=".5" stop-color="#1B2347"/><stop offset="1" stop-color="#E9A07F" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".5" stop-color="#FFC27A" stop-opacity=".7"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="520" height="580" fill="url(#sky)"/>
+  <circle cx="110" cy="420" r="130" fill="url(#sun)"/>
+  <circle cx="110" cy="420" r="30" fill="#FFE9B8"/>
+  <g fill="#fff" opacity=".7"><circle cx="60" cy="60" r="1.4"/><circle cx="150" cy="120" r="1"/><circle cx="40" cy="220" r="1.2"/><circle cx="200" cy="40" r="1"/><circle cx="110" cy="300" r="1"/></g>
+  <path d="M0 440 L60 410 L130 432 L210 395 L290 430 L360 405 L430 432 L520 400 L520 480 L0 480Z" fill="#33407A" opacity=".85"/>
+  <path d="M0 458 L90 436 L190 452 L300 430 L420 455 L520 440 L520 482 L0 482Z" fill="#232C5A"/>
+  <path d="M0 478 L520 478 L520 580 L0 580Z" fill="url(#road)"/>
+  <g transform="translate(40 382) scale(.72)">
+    <ellipse cx="315" cy="236" rx="300" ry="22" fill="url(#shadow)"/>
+    <path d="M28 200 L26 160 Q30 136 70 128 L168 118 L232 70 Q250 58 280 56 L440 56 Q468 56 484 74 L528 118 L572 128 Q600 136 604 166 L606 200 Q606 212 594 212 L28 212 Q20 212 28 200Z" fill="url(#body)"/>
+    <path d="M30 174 L604 174" stroke="#7D89A6" stroke-width="2" opacity=".6"/>
+    <path d="M250 76 Q262 68 284 68 L352 68 L352 116 L200 118Z" fill="url(#glass)"/>
+    <path d="M364 68 L438 68 Q460 68 472 82 L504 116 L364 116Z" fill="url(#glass)"/>
+    <path d="M356 64 L360 64 L360 120 L356 120Z" fill="#6B7699"/>
+    <path d="M572 132 Q596 138 600 156 L572 156 Q560 144 572 132Z" fill="#FFE3A8"/>
+    <path d="M30 140 L56 136 L54 158 L28 160Z" fill="#D9472A"/>
+    <path d="M220 56 L460 50" stroke="#59658A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="142" cy="206" r="46" fill="#0E1222"/><circle cx="142" cy="206" r="27" fill="#9AA5C0"/><circle cx="142" cy="206" r="9" fill="#3A425E"/>
+    <circle cx="488" cy="206" r="46" fill="#0E1222"/><circle cx="488" cy="206" r="27" fill="#9AA5C0"/><circle cx="488" cy="206" r="9" fill="#3A425E"/>
+  </g>
+</svg>
+
+      <div class="adpill"><b>Ad</b>Your brand · New SUV</div>
+      <div class="prog"><i></i></div>
+    </div>
+<div class="hc" aria-label="Audience preview">
     <h4>Build an audience</h4>
     <div class="chips" id="pick">
       <span class="chip on" data-k="suv">SUV</span><span class="chip" data-k="hatch">Hatchback</span><span class="chip" data-k="ev">EV</span><span class="chip" data-k="bike">Two-wheeler</span><span class="chip" data-k="lux">₹30L+</span>
@@ -175,7 +254,8 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
       <div class="bar"><span>Low intent</span><b><i id="b3"></i></b><span id="v3" class="num"></span></div>
     </div>
     <div class="chs"><span class="mono yt">YT</span><span class="mono mt">M</span>Delivered on YouTube and Meta</div>
-    <div class="float"><span class="msi">trending_up</span><span><b>Measured data</b><br><span style="color:var(--ink3)">as of 13 Dec 2026</span></span></div>
+    
+      </div>
   </div>
 </div></header>
 

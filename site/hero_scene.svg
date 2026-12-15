@@ -1,0 +1,30 @@
+<svg viewBox="0 0 520 580" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An SUV on an open road at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14245A"/><stop offset=".5" stop-color="#3C4FA0"/><stop offset=".72" stop-color="#E9866B"/><stop offset=".82" stop-color="#F7C07A"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F45"/><stop offset="1" stop-color="#0D1020"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6FB"/><stop offset=".55" stop-color="#C9D1E3"/><stop offset="1" stop-color="#8E9AB6"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4A78"/><stop offset=".5" stop-color="#1B2347"/><stop offset="1" stop-color="#E9A07F" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".5" stop-color="#FFC27A" stop-opacity=".7"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="520" height="580" fill="url(#sky)"/>
+  <circle cx="110" cy="420" r="130" fill="url(#sun)"/>
+  <circle cx="110" cy="420" r="30" fill="#FFE9B8"/>
+  <g fill="#fff" opacity=".7"><circle cx="60" cy="60" r="1.4"/><circle cx="150" cy="120" r="1"/><circle cx="40" cy="220" r="1.2"/><circle cx="200" cy="40" r="1"/><circle cx="110" cy="300" r="1"/></g>
+  <path d="M0 440 L60 410 L130 432 L210 395 L290 430 L360 405 L430 432 L520 400 L520 480 L0 480Z" fill="#33407A" opacity=".85"/>
+  <path d="M0 458 L90 436 L190 452 L300 430 L420 455 L520 440 L520 482 L0 482Z" fill="#232C5A"/>
+  <path d="M0 478 L520 478 L520 580 L0 580Z" fill="url(#road)"/>
+  <g transform="translate(40 382) scale(.72)">
+    <ellipse cx="315" cy="236" rx="300" ry="22" fill="url(#shadow)"/>
+    <path d="M28 200 L26 160 Q30 136 70 128 L168 118 L232 70 Q250 58 280 56 L440 56 Q468 56 484 74 L528 118 L572 128 Q600 136 604 166 L606 200 Q606 212 594 212 L28 212 Q20 212 28 200Z" fill="url(#body)"/>
+    <path d="M30 174 L604 174" stroke="#7D89A6" stroke-width="2" opacity=".6"/>
+    <path d="M250 76 Q262 68 284 68 L352 68 L352 116 L200 118Z" fill="url(#glass)"/>
+    <path d="M364 68 L438 68 Q460 68 472 82 L504 116 L364 116Z" fill="url(#glass)"/>
+    <path d="M356 64 L360 64 L360 120 L356 120Z" fill="#6B7699"/>
+    <path d="M572 132 Q596 138 600 156 L572 156 Q560 144 572 132Z" fill="#FFE3A8"/>
+    <path d="M30 140 L56 136 L54 158 L28 160Z" fill="#D9472A"/>
+    <path d="M220 56 L460 50" stroke="#59658A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="142" cy="206" r="46" fill="#0E1222"/><circle cx="142" cy="206" r="27" fill="#9AA5C0"/><circle cx="142" cy="206" r="9" fill="#3A425E"/>
+    <circle cx="488" cy="206" r="46" fill="#0E1222"/><circle cx="488" cy="206" r="27" fill="#9AA5C0"/><circle cx="488" cy="206" r="9" fill="#3A425E"/>
+  </g>
+</svg>

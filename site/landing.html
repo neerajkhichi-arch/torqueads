@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block">
 <style>
 :root{--a:#2457D6;--a2:#1B44AA;--as:#EAF0FD;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--good:#188038;--r:14px}
@@ -144,6 +144,50 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
 .done h3{font-size:21px;margin:10px 0 6px}.done p{color:var(--ink2);font-size:14.5px}
 @media (max-width:960px){.hero .wrap,.priv{grid-template-columns:1fr}.grid3,.intent{grid-template-columns:1fr 1fr}.grid4,.steps{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr;gap:20px}.stat:nth-child(3){border:0;padding-left:0}.links{display:none}h1{font-size:40px}.float{display:none}}
 @media (max-width:620px){.grid3,.grid4,.steps,.intent,.chg{grid-template-columns:1fr}.band{padding:32px}h2{font-size:30px}.row2{grid-template-columns:1fr}.navr .btn.g{display:none}}
+
+/* ---- Google-style refresh ---- */
+:root{--disp:"Google Sans Flex","Google Sans",Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,.btn,.stat b,.big,.lvl b,.eyebrow,.annc{font-family:var(--disp)}
+.btn{border-radius:999px;padding:11px 24px;font-weight:550;font-size:15.5px}
+.btn.g{color:var(--a);border-color:#DADCE0}.btn.g:hover{background:#F6F9FE;border-color:#C6D3F2}
+.btn.lg{padding:16px 32px;font-size:18px;border-radius:999px}
+nav{background:#fff;border-bottom:0}
+nav .wrap{height:76px;max-width:1360px}
+.logo{font-size:22px;font-weight:600}
+.links{font-size:16px;gap:30px;color:#444746}
+.navr{align-items:center;gap:14px}
+.tel{display:flex;align-items:center;gap:6px;color:var(--a);font:500 16px var(--disp);margin-right:8px}
+.annc{max-width:1360px;margin:6px auto 0;padding:0 24px}
+.annc div{background:#E8F0FE;border-radius:999px;display:flex;align-items:center;gap:16px;padding:12px 28px 12px 12px;color:#0B57D0;font-size:17px;font-weight:500}
+.annc i{width:46px;height:46px;border-radius:50%;background:#D3E3FD;display:grid;place-items:center;font-style:normal;flex:none}
+.annc a{margin-left:auto;font-weight:600;white-space:nowrap}
+.hero{background:#fff;padding:56px 0 72px}
+.hero .wrap{max-width:1360px;grid-template-columns:1fr 1fr;gap:40px}
+h1{font-size:84px;line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:0 0 26px;color:#1F1F1F}
+h1 em{color:inherit}
+.lead{font-size:22px;line-height:1.5;color:#444746;max-width:600px}
+.cta{margin-top:40px;gap:16px}
+.trust{margin-top:34px;font-size:14.5px}
+.scene{position:relative;height:620px}
+.frame{position:absolute;left:0;top:20px;width:84%;height:580px;border-radius:40px;overflow:hidden;background:#0E1B3D}
+.frame svg{width:100%;height:100%;display:block}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.adpill{position:absolute;left:22px;top:22px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:7px 12px;font:600 13px var(--disp);display:flex;gap:8px;align-items:center}
+.adpill b{background:#FFCC00;color:#000;border-radius:4px;padding:1px 6px;font-size:11px}
+.skip{position:absolute;right:26%;bottom:30px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);padding:9px 14px;font:600 13px var(--disp);display:flex;align-items:center;gap:4px}
+.prog{position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(255,255,255,.25)}
+.prog i{display:block;height:100%;width:34%;background:#FFCC00}
+.scene .hc{position:absolute;right:0;top:0;width:350px;padding:20px;margin:0;border-radius:28px;box-shadow:0 30px 70px -24px rgba(11,30,80,.45)}
+.scene .float{right:auto;left:38%;bottom:-6px;border-radius:22px;padding:16px 20px;font-size:15px;max-width:360px;box-shadow:0 18px 40px -16px rgba(11,30,80,.4)}
+.chip{font-family:var(--disp)}
+h2{font-size:48px;font-weight:600;letter-spacing:-.035em}
+.sh p{font-size:19px}
+section{padding:104px 0}
+.card,.step,.lvl,.chc{border-radius:24px}
+.stat b{font-size:44px;font-weight:600}
+@media (max-width:1100px){h1{font-size:60px}.scene{height:560px}.scene .hc{width:360px}}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.tel{display:none}.scene{height:auto;display:grid;gap:16px}.frame{position:relative;width:100%;height:380px;top:0}.prog{width:100%}.skip{right:20px}.scene .hc{position:relative;top:0;width:100%}.annc div{font-size:15px;border-radius:20px}.annc a{display:none}}
+@media (max-width:620px){h1{font-size:44px}.lead{font-size:18px}h2{font-size:34px}}
 </style>
 </head>
 <body>
@@ -151,18 +195,23 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
 <nav><div class="wrap">
   <a class="logo" href="#top"><i><span class="msi" style="font-size:19px">bolt</span></i><span>{{BRAND}}<small>by CarDekho Group</small></span></a>
   <div class="links"><a href="#audiences">Audiences</a><a href="#how">How it works</a><a href="#channels">Channels</a><a href="#measure">Measurement</a><a href="#faq">FAQ</a></div>
-  <div class="navr"><button class="btn g" data-open="login">Log in</button><button class="btn p" data-open="signup">Get started</button></div>
+  <div class="navr"><a class="tel" href="#" data-open="signup"><span class="msi">support_agent</span>Talk to sales</a><button class="btn g" data-open="login">Sign in</button><button class="btn p" data-open="signup">Start now</button></div>
 </div></nav>
 
+<div class="annc"><div><i><span class="msi" style="color:#0B57D0">campaign</span></i>New to {{BRAND}}? See your audience size before you spend a rupee, then launch on YouTube and Meta.<a href="#" data-open="signup">Get started</a></div></div>
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="eyebrow"><span class="msi" style="font-size:17px">verified</span>First-party auto audiences · YouTube &amp; Meta</span>
-    <h1>Reach India's <em>car and bike buyers</em> where they watch.</h1>
-    <p class="lead">{{BRAND}} turns real shopping signals from CarDekho, BikeDekho and ZigWheels into ready-made audiences for your brand campaigns. You bring the creative. We bring people who are actively choosing their next vehicle.</p>
-    <div class="cta"><button class="btn p lg" data-open="signup">Sign up as an advertiser <span class="msi">arrow_forward</span></button><button class="btn g lg" data-open="login">Log in</button></div>
+    <h1>Reach car and bike buyers before they decide</h1>
+    <p class="lead">Use real shopping signals from CarDekho, BikeDekho and ZigWheels to put your brand in front of India's most in-market auto audience on YouTube and Meta.</p>
+    <div class="cta"><button class="btn p lg" data-open="signup">Start now</button><button class="btn g lg" data-open="signup" data-chat="1">Talk to our team</button></div>
     <div class="trust"><span><span class="msi">check_circle</span>Consented, privacy-safe</span><span><span class="msi">check_circle</span>Your creatives, your landing page</span><span><span class="msi">check_circle</span>Reach &amp; brand lift reporting</span></div>
   </div>
-  <div class="hc" aria-label="Audience preview">
+  <div class="scene">
+    <div class="frame">{{HERO_MEDIA}}
+      <div class="adpill"><b>Ad</b>Your brand · New SUV</div>
+      <div class="prog"><i></i></div>
+    </div>
+<div class="hc" aria-label="Audience preview">
     <h4>Build an audience</h4>
     <div class="chips" id="pick">
       <span class="chip on" data-k="suv">SUV</span><span class="chip" data-k="hatch">Hatchback</span><span class="chip" data-k="ev">EV</span><span class="chip" data-k="bike">Two-wheeler</span><span class="chip" data-k="lux">₹30L+</span>
@@ -175,7 +224,8 @@ input:focus,select:focus{outline:2px solid #BFD0F8;border-color:var(--a)}
       <div class="bar"><span>Low intent</span><b><i id="b3"></i></b><span id="v3" class="num"></span></div>
     </div>
     <div class="chs"><span class="mono yt">YT</span><span class="mono mt">M</span>Delivered on YouTube and Meta</div>
-    <div class="float"><span class="msi">trending_up</span><span><b>Measured data</b><br><span style="color:var(--ink3)">as of {{ASOF}}</span></span></div>
+    
+      </div>
   </div>
 </div></header>
 
