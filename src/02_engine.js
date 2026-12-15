@@ -2,7 +2,18 @@
    TORQUE — first-party automotive ad platform (prototype)
    Everything below runs in the browser on generated sample data.
    ========================================================= */
-const TODAY = new Date('2026-09-23T12:00:00+05:30');
+/* "Today" is the real date. Sample data was written around 23 Sep 2026; sd() moves each sample date by the
+   same number of days so the demo always looks current (live campaigns mid-flight, scheduled ones ahead). */
+const DEMO_ANCHOR = Date.parse('2026-09-23T12:00:00+05:30');
+const TODAY = (() => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; })();
+const DSHIFT = Math.round((TODAY - DEMO_ANCHOR) / 864e5);
+const sdShift = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const sd = s => sdShift(s, DSHIFT);
+const _mo = o => { const d = new Date(TODAY); d.setDate(1); d.setMonth(d.getMonth() + o); return d; };
+const MON = (o = 0, style = 'long') => _mo(o).toLocaleDateString('en-IN', {month: style});          // 'December' / 'Dec'
+const MY = (o = 0) => _mo(o).toLocaleDateString('en-IN', {month: 'short', year: 'numeric'});           // 'Dec 2026'
+const MEND = (o = 0) => { const d = _mo(o + 1); d.setDate(0); return d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'}); };   // '31 Dec'
+const sdRecent = s => sdShift(s, Math.round((TODAY - Date.parse('2026-12-15T12:00:00+05:30')) / 864e5));   // data written on 15 Dec
 const DAY = 86400000;
 const K_ANON = 1000;          // minimum users for any targetable audience
 const REPORT_K = 100;         // minimum impressions before a report row is shown
@@ -171,12 +182,12 @@ const AUDIENCES = [
 /* ---------- advertisers & campaigns ---------- */
 const ADVERTISERS = [
   {id:'v1', name:'Apex Motors',            type:'OEM',           wallet:1850000, credit:5000000, status:'Active', kyc:'Verified', since:'2025-11-04', owner:'Ritika S.'},
-  {id:'v2', name:'Voltra EV',               type:'OEM (EV)',      wallet:620000,  credit:2000000, status:'Active', kyc:'Verified', since:'2026-02-18', owner:'Aman K.'},
-  {id:'v3', name:'Northstar Bank — Auto Loans', type:'BFSI',       wallet:940000,  credit:3000000, status:'Active', kyc:'Verified', since:'2026-01-09', owner:'Ritika S.'},
-  {id:'v4', name:'Ridgeway Two-Wheelers',   type:'OEM (2W)',      wallet:310000,  credit:1000000, status:'Active', kyc:'Verified', since:'2026-03-22', owner:'Farhan M.'},
-  {id:'v5', name:'SureCover Insurance',     type:'Insurance',     wallet:150000,  credit:500000,  status:'Active', kyc:'Verified', since:'2026-05-02', owner:'Aman K.'},
-  {id:'v6', name:'Meridian Luxury Cars',    type:'Dealer group',  wallet:480000,  credit:1500000, status:'Active', kyc:'Verified', since:'2026-06-14', owner:'Farhan M.'},
-  {id:'v7', name:'Crestline Tyres',         type:'Aftermarket',   wallet:0,       credit:0,       status:'Onboarding', kyc:'Pending', since:'2026-09-19', owner:'Ritika S.'},
+  {id:'v2', name:'Voltra EV',               type:'OEM (EV)',      wallet:620000,  credit:2000000, status:'Active', kyc:'Verified', since:sd('2026-02-18'), owner:'Aman K.'},
+  {id:'v3', name:'Northstar Bank — Auto Loans', type:'BFSI',       wallet:940000,  credit:3000000, status:'Active', kyc:'Verified', since:sd('2026-01-09'), owner:'Ritika S.'},
+  {id:'v4', name:'Ridgeway Two-Wheelers',   type:'OEM (2W)',      wallet:310000,  credit:1000000, status:'Active', kyc:'Verified', since:sd('2026-03-22'), owner:'Farhan M.'},
+  {id:'v5', name:'SureCover Insurance',     type:'Insurance',     wallet:150000,  credit:500000,  status:'Active', kyc:'Verified', since:sd('2026-05-02'), owner:'Aman K.'},
+  {id:'v6', name:'Meridian Luxury Cars',    type:'Dealer group',  wallet:480000,  credit:1500000, status:'Active', kyc:'Verified', since:sd('2026-06-14'), owner:'Farhan M.'},
+  {id:'v7', name:'Crestline Tyres',         type:'Aftermarket',   wallet:0,       credit:0,       status:'Onboarding', kyc:'Pending', since:sd('2026-09-19'), owner:'Ritika S.'},
 ];
 const advName = id => ADVERTISERS.find(a=>a.id===id)?.name || id;
 
@@ -184,35 +195,35 @@ const mkCreative = (hl, sub, cta, c1, c2, url) => ({type:'banner', headline:hl, 
 const CAMPAIGNS = [
   {id:'C-1041', name:'Apex Terrain SUV — Launch', adv:'v1', objective:'Product/Model Launch', sites:['cd','zw'], audienceName:'Mid-SUV or EV switchers', audience:AUDIENCES[1].aud,
    pageTypes:['model','compare','carpages','home'], devices:['desktop','mobile'], formats:['970x250','300x250','300x600','native','video','320x100'], geos:[],
-   start:'2026-09-01', end:'2026-09-30', budget:1000000, daily:40000, model:'CPM', bid:320, freq:{n:3,per:'day'}, priority:7, paused:false,
+   start:sd('2026-09-01'), end:sd('2026-09-30'), budget:1000000, daily:40000, model:'CPM', bid:320, freq:{n:3,per:'day'}, priority:7, paused:false,
    creative:mkCreative('The Terrain. Built for every road.','Ex-showroom from ₹21.9L*','Learn more','#1B2B3A','#0A6F6A','https://example.com/terrain')},
   {id:'C-1042', name:'Voltra E3 — EV Conquest', adv:'v2', objective:'Awareness', sites:['cd','bd','zw'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile','desktop'], formats:['300x250','native','320x50','320x100','carousel'], geos:['Delhi NCR','Mumbai','Bengaluru','Pune','Hyderabad'],
-   start:'2026-09-05', end:'2026-10-20', budget:750000, daily:18000, model:'CPL', bid:450, freq:{n:5,per:'day'}, priority:6, paused:false,
-   creative:mkCreative('Go electric for ₹1.9/km.','Voltra E3 · 410 km range','Get on-road price','#10302E','#35B7AE','https://example.com/e3')},
+   start:sd('2026-09-05'), end:sd('2026-10-20'), budget:750000, daily:18000, model:'CPL', bid:450, freq:{n:5,per:'day'}, priority:6, paused:false,
+   creative:mkCreative('Go electric for ₹1.9/km.','Voltra E3 · 410 km range','Explore the model','#10302E','#35B7AE','https://example.com/e3')},
   {id:'C-1043', name:'Northstar Auto Loan — Festive', adv:'v3', objective:'Awareness', sites:['cd'], audienceName:'Finance-ready hatchback buyers', audience:AUDIENCES[2].aud,
    pageTypes:['emi','offers','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100','728x90'], geos:[],
-   start:'2026-09-10', end:'2026-10-31', budget:600000, daily:12000, model:'CPC', bid:14, freq:{n:3,per:'day'}, priority:5, paused:false,
-   creative:mkCreative('Car loans from 8.6% p.a.','Approval in 30 minutes','Check eligibility','#2A2150','#3D5BA9','https://example.com/loan')},
+   start:sd('2026-09-10'), end:sd('2026-10-31'), budget:600000, daily:12000, model:'CPC', bid:14, freq:{n:3,per:'day'}, priority:5, paused:false,
+   creative:mkCreative('Car loans from 8.6% p.a.','Approval in 30 minutes','Learn more','#2A2150','#3D5BA9','https://example.com/loan')},
   {id:'C-1044', name:'Ridgeway Storm 450 — Awareness', adv:'v4', objective:'Awareness', sites:['bd','zw'], audienceName:'Premium Bike Audience', audience:PACKAGES[6].aud,
    pageTypes:[], devices:['mobile','desktop'], formats:['300x250','320x50','320x100','video','728x90'], geos:[],
-   start:'2026-09-15', end:'2026-10-15', budget:300000, daily:10000, model:'CPM', bid:260, freq:{n:3,per:'day'}, priority:5, paused:false,
+   start:sd('2026-09-15'), end:sd('2026-10-15'), budget:300000, daily:10000, model:'CPM', bid:260, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Storm 450. Ride further.','Adventure-ready from ₹2.99L*','Explore','#3A1E12','#B5543A','https://example.com/storm')},
   {id:'C-1045', name:'SureCover — Renewal Reminder', adv:'v5', objective:'Awareness', sites:['cd','zw'], audienceName:'Mass Auto Audience', audience:{groups:[]},
    pageTypes:['used','offers','home','carpages'], devices:['mobile'], formats:['320x50','300x250','native'], geos:[],
-   start:'2026-09-01', end:'2026-09-30', budget:150000, daily:5000, model:'CPC', bid:9, freq:{n:2,per:'day'}, priority:3, paused:false,
+   start:sd('2026-09-01'), end:sd('2026-09-30'), budget:150000, daily:5000, model:'CPC', bid:9, freq:{n:2,per:'day'}, priority:3, paused:false,
    creative:mkCreative('Renew car insurance in 2 min','Save up to 70% on premium','Learn more','#1E2F1A','#5B7B2E','https://example.com/renew')},
   {id:'C-1046', name:'Meridian — Luxury Homepage Takeover', adv:'v6', objective:'Awareness', sites:['cd'], audienceName:'Luxury Audience', audience:PACKAGES[3].aud,
    pageTypes:['home'], devices:['desktop','mobile'], formats:['970x250','expandable','320x100'], geos:['Delhi NCR','Mumbai','Bengaluru'],
-   start:'2026-09-20', end:'2026-09-26', budget:420000, daily:60000, model:'Sponsorship', bid:420000, freq:{n:1,per:'day'}, priority:10, paused:false,
+   start:sd('2026-09-20'), end:sd('2026-09-26'), budget:420000, daily:60000, model:'Sponsorship', bid:420000, freq:{n:1,per:'day'}, priority:10, paused:false,
    creative:mkCreative('Luxury, delivered.','Private previews at Meridian','Book a preview','#1A1A1A','#6B5A3A','https://example.com/meridian')},
   {id:'C-1047', name:'Apex Hatch — Festive Offers', adv:'v1', objective:'Awareness', sites:['cd'], audienceName:'Entry Car Buyers', audience:PACKAGES[1].aud,
    pageTypes:['offers','listing','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100'], geos:[],
-   start:'2026-10-01', end:'2026-10-31', budget:800000, daily:26000, model:'CPM', bid:190, freq:{n:3,per:'day'}, priority:6, paused:false,
+   start:sd('2026-10-01'), end:sd('2026-10-31'), budget:800000, daily:26000, model:'CPM', bid:190, freq:{n:3,per:'day'}, priority:6, paused:false,
    creative:mkCreative('Festive offers on the Apex Hatch','Benefits up to ₹65,000','View offers','#3A2A12','#C9820C','https://example.com/hatch')},
   {id:'C-1039', name:'Voltra Scooter — Summer Launch Film', adv:'v2', objective:'Video completion', sites:['bd'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile'], formats:['320x50','300x250'], geos:[],
-   start:'2026-06-01', end:'2026-07-15', budget:250000, daily:6000, model:'CPM', bid:220, freq:{n:3,per:'day'}, priority:5, paused:false,
+   start:sd('2026-06-01'), end:sd('2026-07-15'), budget:250000, daily:6000, model:'CPM', bid:220, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Book a free test ride','Voltra S1 · 0 emissions','Book now','#10302E','#35B7AE','https://example.com/s1')},
 ];
 

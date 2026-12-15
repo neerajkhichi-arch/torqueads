@@ -1,7 +1,7 @@
 const ADV_RAIL = [
   {key:'campaigns', icon:'video_library', label:'Campaigns', items:[['campaigns','Overview'],['create','New campaign'],['creatives','Ads & creatives'],{group:'Insights and reports', items:[['reports','Campaign reports'],['inventory','Inventory & forecast']]}]},
   {key:'audiences', icon:'groups', label:'Audiences', items:[['audiences','Audience builder'],['packages','Audience packages']]},
-  {key:'goals', icon:'emoji_events', label:'Goals', items:[['tracking','Conversions & tracking']]},
+  {key:'goals', icon:'speed', label:'Measurement', items:[['tracking','Measurement & brand lift']]},
   {key:'billing', icon:'credit_card', label:'Billing', items:[['billing','Summary']]},
 ];
 const ADM_RAIL = [
@@ -10,7 +10,7 @@ const ADM_RAIL = [
   {key:'engine', icon:'bolt', label:'Engine', items:[['adserver','Ad server simulator'],['audience-engine','Audience engine'],['arch','Architecture']]},
   {key:'gov', icon:'shield', label:'Governance', items:[['privacy','Privacy & audit log']]},
 ];
-const VIEW_TITLE = {campaigns:'Campaigns',create:'New campaign',audiences:'Audience builder',packages:'Audience packages',inventory:'Inventory & forecast',creatives:'Ads & creatives',reports:'Campaign reports',tracking:'Conversions & tracking',billing:'Billing summary',
+const VIEW_TITLE = {campaigns:'Campaigns',create:'New campaign',audiences:'Audience builder',packages:'Audience packages',inventory:'Inventory & forecast',creatives:'Ads & creatives',reports:'Campaign reports',tracking:'Measurement & brand lift',billing:'Billing summary',
   overview:'Network overview',delivery:'Delivery & pacing',advertisers:'Advertisers','inv-admin':'Inventory management',pricing:'Rate card & pricing',adserver:'Ad server simulator','audience-engine':'Audience engine',arch:'Architecture',privacy:'Privacy & audit log'};
 const VIEWS = {};
 const ADV_IDS = {v1:'431-220-1041',v2:'431-220-2087',v3:'431-220-3310',v4:'431-220-4126',v5:'431-220-5598',v6:'431-220-6702',v7:'431-220-7815'};

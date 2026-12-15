@@ -1,5 +1,6 @@
 /* ⓘ definitions for intent: builder chips, "Auto Intent — High" package, temperature cards */
-TEMP.hot.size = DIMS.intent_lvl.vals.high[1];      // Hot = high-intent users, measured share (was .22)
+TEMP.hot.size = LIVE_DATA.temp?.hot ?? DIMS.intent_lvl.vals.high[1];   // Hot = high-intent users (14 days) as a share of the 60-day pool
+TEMP.mix.size = LIVE_DATA.temp?.mix ?? TEMP.mix.size;                    // Warm + Cool = 180-day pool ÷ 60-day pool (measured)
 TEMP.hot.desc = 'High-intent users: price, EMI, dealer, compare or lead activity in the last 14 days';
 const TEMP_DEF = { hot: INTENT_DEF.high, warm: 'Warm: everyone who viewed pages in this segment in the last 60 days, all intent levels.',
   mix: 'Warm + Cool: the warm cohort plus lighter or older engagement (61–180 days). Lower price; sold only as this mix.' };

@@ -23,7 +23,7 @@ const _pdT = propDraft; propDraft = () => { const d = _pdT(); d.temp = S.prop.te
 const _pvT = VIEWS.proposals;
 VIEWS.proposals = () => _pvT().replace('<div><div class="eyebrow" style="margin-bottom:6px">Channels</div>', `<div><div class="eyebrow" style="margin-bottom:6px">Audience temperature</div>${tempSeg('prop.temp', S.prop.temp)}</div><div><div class="eyebrow" style="margin-bottom:6px">Channels</div>`);
 const _funT = funnelHTML;
-funnelHTML = (d, m) => _funT(d, m).replace(/(<span class="rf-k">1 · CarDekho cohort<\/span><b>[^<]*<\/b><small>)/, `$1${(TEMP[d.temp]||TEMP.warm).label} · `);
+funnelHTML = (d, m) => _funT(d, m).replace(/(<span class="rf-k">1 · Cohort<\/span>[^]*?<b>[^<]*<\/b><small>)/, `$1${(TEMP[d.temp]||TEMP.warm).label} · `);
 
 /* ---------- ad sequencing ---------- */
 const SEQ_MAIN = [[120,'2 min film'],[150,'2.5 min film'],[180,'3 min film']];

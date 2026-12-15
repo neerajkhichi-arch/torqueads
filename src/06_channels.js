@@ -95,19 +95,19 @@ const OFFSITE = {
 };
 const NET_CATS = ['Auto','Finance','Tech','Travel','Lifestyle','News','Sports','Parenting'];
 const NET_PUBS = [
-  {id:'p01', name:'MotorHead Journal',  domain:'motorheadjournal.example', cat:'Auto',      uv:1.9e6, pv:7.4e6,  safety:96, status:'Live',    share:.70, since:'2026-04-02', ctx:.62},
-  {id:'p02', name:'Two Wheel Tales',    domain:'twowheeltales.example',    cat:'Auto',      uv:1.1e6, pv:4.2e6,  safety:94, status:'Live',    share:.70, since:'2026-05-11', ctx:.58},
-  {id:'p03', name:'EV Pulse India',     domain:'evpulse.example',          cat:'Auto',      uv:0.6e6, pv:2.1e6,  safety:98, status:'Live',    share:.72, since:'2026-06-20', ctx:.66},
-  {id:'p04', name:'MoneyMint',          domain:'moneymint.example',        cat:'Finance',   uv:3.2e6, pv:11.8e6, safety:95, status:'Live',    share:.68, since:'2026-03-15', ctx:.18},
-  {id:'p05', name:'Gadget Gully',       domain:'gadgetgully.example',      cat:'Tech',      uv:4.4e6, pv:15.5e6, safety:92, status:'Live',    share:.65, since:'2026-02-08', ctx:.09},
-  {id:'p06', name:'Trip With Tia',      domain:'tripwithtia.example',      cat:'Travel',    uv:1.4e6, pv:4.9e6,  safety:97, status:'Live',    share:.70, since:'2026-05-30', ctx:.14},
-  {id:'p07', name:'Desi Road Trips',    domain:'desiroadtrips.example',    cat:'Travel',    uv:0.8e6, pv:2.6e6,  safety:95, status:'Live',    share:.70, since:'2026-07-04', ctx:.31},
-  {id:'p08', name:'Urban Home & Style', domain:'urbanhomestyle.example',   cat:'Lifestyle', uv:2.6e6, pv:8.3e6,  safety:93, status:'Live',    share:.65, since:'2026-04-19', ctx:.05},
-  {id:'p09', name:'Metro Morning News', domain:'metromorning.example',     cat:'News',      uv:6.8e6, pv:31.0e6, safety:84, status:'Live',    share:.60, since:'2026-01-27', ctx:.04},
-  {id:'p10', name:'Cricket Corner',     domain:'cricketcorner.example',    cat:'Sports',    uv:5.1e6, pv:22.4e6, safety:90, status:'Live',    share:.62, since:'2026-03-03', ctx:.03},
-  {id:'p11', name:'Parent Pages',       domain:'parentpages.example',      cat:'Parenting', uv:1.2e6, pv:3.8e6,  safety:98, status:'Live',    share:.70, since:'2026-06-02', ctx:.06},
-  {id:'p12', name:'Torque & Tyres',     domain:'torquetyres.example',      cat:'Auto',      uv:0.4e6, pv:1.3e6,  safety:91, status:'In review', share:.70, since:'2026-09-18', ctx:.70},
-  {id:'p13', name:'Byte Street',        domain:'bytestreet.example',       cat:'Tech',      uv:0.9e6, pv:3.1e6,  safety:0,  status:'In review', share:.65, since:'2026-09-21', ctx:.08},
+  {id:'p01', name:'MotorHead Journal',  domain:'motorheadjournal.example', cat:'Auto',      uv:1.9e6, pv:7.4e6,  safety:96, status:'Live',    share:.70, since:sd('2026-04-02'), ctx:.62},
+  {id:'p02', name:'Two Wheel Tales',    domain:'twowheeltales.example',    cat:'Auto',      uv:1.1e6, pv:4.2e6,  safety:94, status:'Live',    share:.70, since:sd('2026-05-11'), ctx:.58},
+  {id:'p03', name:'EV Pulse India',     domain:'evpulse.example',          cat:'Auto',      uv:0.6e6, pv:2.1e6,  safety:98, status:'Live',    share:.72, since:sd('2026-06-20'), ctx:.66},
+  {id:'p04', name:'MoneyMint',          domain:'moneymint.example',        cat:'Finance',   uv:3.2e6, pv:11.8e6, safety:95, status:'Live',    share:.68, since:sd('2026-03-15'), ctx:.18},
+  {id:'p05', name:'Gadget Gully',       domain:'gadgetgully.example',      cat:'Tech',      uv:4.4e6, pv:15.5e6, safety:92, status:'Live',    share:.65, since:sd('2026-02-08'), ctx:.09},
+  {id:'p06', name:'Trip With Tia',      domain:'tripwithtia.example',      cat:'Travel',    uv:1.4e6, pv:4.9e6,  safety:97, status:'Live',    share:.70, since:sd('2026-05-30'), ctx:.14},
+  {id:'p07', name:'Desi Road Trips',    domain:'desiroadtrips.example',    cat:'Travel',    uv:0.8e6, pv:2.6e6,  safety:95, status:'Live',    share:.70, since:sd('2026-07-04'), ctx:.31},
+  {id:'p08', name:'Urban Home & Style', domain:'urbanhomestyle.example',   cat:'Lifestyle', uv:2.6e6, pv:8.3e6,  safety:93, status:'Live',    share:.65, since:sd('2026-04-19'), ctx:.05},
+  {id:'p09', name:'Metro Morning News', domain:'metromorning.example',     cat:'News',      uv:6.8e6, pv:31.0e6, safety:84, status:'Live',    share:.60, since:sd('2026-01-27'), ctx:.04},
+  {id:'p10', name:'Cricket Corner',     domain:'cricketcorner.example',    cat:'Sports',    uv:5.1e6, pv:22.4e6, safety:90, status:'Live',    share:.62, since:sd('2026-03-03'), ctx:.03},
+  {id:'p11', name:'Parent Pages',       domain:'parentpages.example',      cat:'Parenting', uv:1.2e6, pv:3.8e6,  safety:98, status:'Live',    share:.70, since:sd('2026-06-02'), ctx:.06},
+  {id:'p12', name:'Torque & Tyres',     domain:'torquetyres.example',      cat:'Auto',      uv:0.4e6, pv:1.3e6,  safety:91, status:'In review', share:.70, since:sd('2026-09-18'), ctx:.70},
+  {id:'p13', name:'Byte Street',        domain:'bytestreet.example',       cat:'Tech',      uv:0.9e6, pv:3.1e6,  safety:0,  status:'In review', share:.65, since:sd('2026-09-21'), ctx:.08},
 ];
 const EXCHANGE = {name:'Open exchange (OpenRTB)', sites:'40,000+ sites and apps in India (sample)', imps:1.4e9, cpm:48};
 const SSPS = [
@@ -359,16 +359,16 @@ VIEWS.reach = () => {
     return {ch, users, cpm, imps, rate, ok: users>=min}; });
   const opts=[...PACKAGES.map(p=>['pkg:'+p.id,p.name]),...AUDIENCES.map(a=>['aud:'+a.id,a.name])];
   return `<div class="row"><label class="f" for="rp-aud" style="min-width:300px">Audience<select id="rp-aud" data-bind="rp.aud" data-rr="1">${opts.map(([v,l])=>`<option value="${v}" ${v===S.rp.aud?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
-  ${kpis([['Cohort on Torque sites',fmtN(pool),'30-day users, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
+  ${kpis([['Cohort',fmtN(pool),'60-day audience, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
   ${panel('Where this audience can run', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n m">Reachable users</th><th class="n m">Match / coverage</th><th class="n m">Monthly impressions</th><th class="n m">Buying CPM</th><th>Formats</th><th>Status</th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
+    ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${!LIVE_CH.includes(r.ch)?'<span class="pill">Coming later</span>':r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
   ${panel('How your audience travels — without leaving Torque', `<div class="flow">${[
     ['person_search','Cohort built','Page views on our 3 sites → price, body type, intent'],
     ['verified_user','Consent check','Only users who opted in to off-site personalisation'],
     ['tag','Hashed IDs','SHA-256 email / phone, or Torque ID for partner sites'],
     ['join','Platform match','Google / Meta match inside their systems'],
     ['campaign','Torque-managed buy','Runs in Torque\'s ad accounts on your behalf'],
-    ['bar_chart','Aggregated reporting','Reach, views, clicks, leads — never the list']].map(([i,t,s])=>`<div class="st"><span class="msi">${i}</span><b>${t}</b><span>${s}</span></div>`).join('')}</div>`)}`;
+    ['bar_chart','Aggregated reporting','Reach, frequency, views and video completion — never the list']].map(([i,t,s])=>`<div class="st"><span class="msi">${i}</span><b>${t}</b><span>${s}</span></div>`).join('')}</div>`)}`;
 };
 ACT['rp-plan'] = () => { const src=audFromKey(S.rp.aud); S.draft=newDraft({audience:clone(src.aud), audienceName:src.name, audSrc:'custom', channels:CH_ORDER.slice(), split:{owned:45,youtube:20,meta:20,network:15}}); S.wiz=1; go('create'); };
 
@@ -379,10 +379,10 @@ VIEWS.offsite = () => {
     const imps=Math.round(c.stats.imps*sp*(ch==='youtube'?.55:.8)); const matched=chAudience(ch,c);
     return {c, ch, st, matched, imps, spend:c.stats.spend*sp, views: ch==='youtube'? Math.round(imps*(.28+r()*.08)) : 0, clicks: Math.round(imps*(ch==='meta'?.011:.004)*(0.9+r()*.2)), sync: st==='sched'?'Scheduled':'Synced · today 06:00'}; }));
   return `<div class="note">Off-site campaigns run in Torque-managed Google Ads and Meta accounts, using your Torque cohort. You approve creative and budget here; Torque handles audience sync, platform setup and optimisation.</div>
-  ${lines.length ? panel('Off-site line items', `<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience sync</th><th class="n m">Matched users</th><th class="n m">Impr.</th><th class="n m">Views</th><th class="n m">Clicks</th><th class="n m">Cost</th></tr></thead><tbody>
-    ${lines.map(l=>`<tr><td><button class="cname" data-act="open-rep" data-id="${l.c.id}">${esc(l.c.name)}</button><div class="muted" style="font-size:12.5px">${esc(l.c.audienceName)}</div></td><td>${chTag(l.ch)}</td><td>${pill(l.st)}</td><td>${l.sync}</td><td class="n">${fmtN(l.matched)}</td><td class="n">${fmtN(l.imps)}</td><td class="n">${l.views?fmtN(l.views):'—'}</td><td class="n">${fmtN(l.clicks)}</td><td class="n">${fmtINR(l.spend)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
+  ${lines.length ? panel('Off-site line items', `<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience sync</th><th class="n m">Matched users</th><th class="n m">Impr.</th><th class="n m">Views</th><th class="n m">View rate</th><th class="n m">Cost</th></tr></thead><tbody>
+    ${lines.map(l=>`<tr><td><button class="cname" data-act="open-rep" data-id="${l.c.id}">${esc(l.c.name)}</button><div class="muted" style="font-size:12.5px">${esc(l.c.audienceName)}</div></td><td>${chTag(l.ch)}</td><td>${pill(l.st)}</td><td>${l.sync}</td><td class="n">${fmtN(l.matched)}</td><td class="n">${fmtN(l.imps)}</td><td class="n">${l.views?fmtN(l.views):'—'}</td><td class="n">${l.views?pct(l.views/Math.max(1,l.imps),1):'—'}</td><td class="n">${fmtINR(l.spend)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
     : `<div class="panel"><div class="body stack"><b>No YouTube or Meta campaigns yet</b><span class="muted">Add YouTube or Meta in the Channels step of a new campaign to reach your cohort off-site.</span><div><button class="btn pri" data-act="rp-plan">Plan an off-site campaign</button></div></div></div>`}
-  <div class="grid g2">${panel('YouTube', `<div class="stack"><div class="row" style="gap:6px">${['Skippable in-stream','Bumper (6 s)','Shorts','In-feed video'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM or CPV. Reported as impressions, views, view rate and clicks.</p></div>`)}
+  <div class="grid g2">${panel('YouTube', `<div class="stack"><div class="row" style="gap:6px">${['Skippable in-stream','Bumper (6 s)','Shorts','In-feed video'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM or CPV. Reported as impressions, views, view rate and video completion.</p></div>`)}
     ${panel('Meta', `<div class="stack"><div class="row" style="gap:6px">${['Facebook Feed','Instagram Feed','Stories','Reels'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM. Loans, insurance and similar ads may fall under Meta's special ad category rules, which limit audience targeting — Torque checks this before launch.</p></div>`)}</div>`;
 };
 

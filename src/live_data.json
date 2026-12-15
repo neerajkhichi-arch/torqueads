@@ -1,34 +1,223 @@
 {
-  "asOf": "13 Dec 2026",
-  "window": 30,
-  "people_per_device": 0.75,
-  "boost": 1.13,
-  "devices": {"cd": {"web": 20028376, "app": 759975}, "bd": {"web": 8396099, "app": 257773}},
-  "shares": {
-    "body_car": {"SUV": 0.591, "Hatchback": 0.182, "Sedan": 0.14, "MUV": 0.127, "Luxury": 0.019, "Pickup": 0.015},
-    "price_car": {"u5": 0.101, "5-10": 0.415, "10-15": 0.468, "15-20": 0.388, "20-30": 0.278, "30-50": 0.078, "50+": 0.092},
-    "body_bike": {"Commuter": 0.133, "Scooter": 0.193, "Sports": 0.28, "Cruiser": 0.061, "Adventure": 0.044, "Premium": 0.194},
-    "price_bike": {"u1": 0.254, "1-2": 0.317, "2-3": 0.199, "3-5": 0.134, "5+": 0.06},
-    "vehicle": {"car": 0.7, "bike": 0.3},
-    "fuel": {"EV": 0.125, "Petrol": 0.626, "Diesel": 0.257, "CNG": 0.214},
-    "market": {"new": 0.915, "used": 0.085},
-    "intent": {"onroad": 0.293, "compare": 0.065, "emi": 0.025, "offers": 0.0065, "dealer": 0.0106, "reviews": 0.015},
-    "visitor": {"repeat": 0.407, "new": 0.593},
-    "recency": {"7d": 0.288, "14d": 0.525, "30d": 1},
-    "brand": {"Maruti": 0.156, "Hyundai": 0.088, "Tata": 0.14, "Mahindra": 0.136, "Kia": 0.053, "Toyota": 0.09, "Honda": 0.07, "MG": 0.029,
-              "Skoda": 0.053, "BMW": 0.021, "Mercedes": 0.0147, "Hero": 0.041, "TVS": 0.045, "Bajaj": 0.04, "RE": 0.034, "Ather": 0.0068, "OlaE": 0.0046, "KTM": 0.0145,
-              "Yamaha": 0.026, "Renault": 0.022, "JSW": 0.022, "Nissan": 0.017, "LandRover": 0.015, "Suzuki2W": 0.014},
-    "model": {"Creta": 0.0198, "Nexon": 0.0198, "XUV700": 0.0132, "ScorpioN": 0.021, "Seltos": 0.0185, "Brezza": 0.0277, "Swift": 0.0209,
-              "GrandVitara": 0.0115, "Fortuner": 0.0114, "Classic350": 0.0068, "Apache": 0.0063, "Activa": 0.0064,
-              "Hycross": 0.0257, "Punch": 0.0249, "Thar": 0.0237, "Sierra": 0.0229, "Fronx": 0.0221, "Venue": 0.0166, "Sonet": 0.0135,
-              "Kylaq": 0.0138, "Splendor": 0.0139, "Hunter350": 0.0083},
-    "tier": {"metro": 0.37, "tier1": 0.383, "tier2": 0.247},
-    "intent_lvl": {"high": 0.232, "medium": 0.248, "low": 0.521}
+ "asOf": "13 Dec 2026",
+ "window": 60,
+ "people_per_device": 0.7,
+ "boost": 1.13,
+ "devices": {
+  "cd": {
+   "web": 36612612,
+   "app": 1050557
   },
-  "labels": {
-    "brand": {"Yamaha": "Yamaha", "Renault": "Renault", "JSW": "JSW MG", "Nissan": "Nissan", "LandRover": "Land Rover", "Suzuki2W": "Suzuki (two-wheeler)"},
-    "model": {"XUV700": "Mahindra XUV 7XO", "Hycross": "Toyota Innova Hycross", "Punch": "Tata Punch", "Thar": "Mahindra Thar", "Sierra": "Tata Sierra",
-              "Fronx": "Maruti Fronx", "Venue": "Hyundai Venue", "Sonet": "Kia Sonet", "Kylaq": "Skoda Kylaq", "Splendor": "Hero Splendor Plus", "Hunter350": "RE Hunter 350"}
+  "bd": {
+   "web": 18568143,
+   "app": 400944
+  }
+ },
+ "shares": {
+  "body_car": {
+   "SUV": 0.591,
+   "Hatchback": 0.182,
+   "Sedan": 0.14,
+   "MUV": 0.127,
+   "Luxury": 0.019,
+   "Pickup": 0.015
   },
-  "geo_share": [0.0861, 0.0382, 0.0597, 0.0429, 0.0444, 0.0448, 0.0215, 0.0326, 0.0368, 0.036, 0.0084, 0.5486]
+  "price_car": {
+   "u5": 0.101,
+   "5-10": 0.415,
+   "10-15": 0.468,
+   "15-20": 0.388,
+   "20-30": 0.278,
+   "30-50": 0.078,
+   "50+": 0.092
+  },
+  "body_bike": {
+   "Commuter": 0.133,
+   "Scooter": 0.193,
+   "Sports": 0.28,
+   "Cruiser": 0.061,
+   "Adventure": 0.044,
+   "Premium": 0.194
+  },
+  "price_bike": {
+   "u1": 0.254,
+   "1-2": 0.317,
+   "2-3": 0.199,
+   "3-5": 0.134,
+   "5+": 0.06
+  },
+  "vehicle": {
+   "car": 0.7,
+   "bike": 0.3
+  },
+  "fuel": {
+   "EV": 0.125,
+   "Petrol": 0.626,
+   "Diesel": 0.257,
+   "CNG": 0.214
+  },
+  "market": {
+   "new": 0.915,
+   "used": 0.085
+  },
+  "intent": {
+   "onroad": 0.293,
+   "compare": 0.065,
+   "emi": 0.025,
+   "offers": 0.0065,
+   "dealer": 0.0106,
+   "reviews": 0.015
+  },
+  "visitor": {
+   "repeat": 0.407,
+   "new": 0.593
+  },
+  "recency": {
+   "7d": 0.1484,
+   "14d": 0.2704,
+   "30d": 0.5151,
+   "60d": 1
+  },
+  "brand": {
+   "Maruti": 0.156,
+   "Hyundai": 0.088,
+   "Tata": 0.14,
+   "Mahindra": 0.136,
+   "Kia": 0.053,
+   "Toyota": 0.09,
+   "Honda": 0.07,
+   "MG": 0.029,
+   "Skoda": 0.053,
+   "BMW": 0.021,
+   "Mercedes": 0.0147,
+   "Hero": 0.041,
+   "TVS": 0.045,
+   "Bajaj": 0.04,
+   "RE": 0.034,
+   "Ather": 0.0068,
+   "OlaE": 0.0046,
+   "KTM": 0.0145,
+   "Yamaha": 0.026,
+   "Renault": 0.022,
+   "JSW": 0.022,
+   "Nissan": 0.017,
+   "LandRover": 0.015,
+   "Suzuki2W": 0.014
+  },
+  "model": {
+   "Creta": 0.0198,
+   "Nexon": 0.0198,
+   "XUV700": 0.0132,
+   "ScorpioN": 0.021,
+   "Seltos": 0.0185,
+   "Brezza": 0.0277,
+   "Swift": 0.0209,
+   "GrandVitara": 0.0115,
+   "Fortuner": 0.0114,
+   "Classic350": 0.0068,
+   "Apache": 0.0063,
+   "Activa": 0.0064,
+   "Hycross": 0.0257,
+   "Punch": 0.0249,
+   "Thar": 0.0237,
+   "Sierra": 0.0229,
+   "Fronx": 0.0221,
+   "Venue": 0.0166,
+   "Sonet": 0.0135,
+   "Kylaq": 0.0138,
+   "Splendor": 0.0139,
+   "Hunter350": 0.0083
+  },
+  "tier": {
+   "metro": 0.37,
+   "tier1": 0.383,
+   "tier2": 0.247
+  },
+  "intent_lvl": {
+   "high": 0.1195,
+   "medium": 0.1277,
+   "low": 0.7528
+  }
+ },
+ "labels": {
+  "brand": {
+   "Yamaha": "Yamaha",
+   "Renault": "Renault",
+   "JSW": "JSW MG",
+   "Nissan": "Nissan",
+   "LandRover": "Land Rover",
+   "Suzuki2W": "Suzuki (two-wheeler)"
+  },
+  "model": {
+   "XUV700": "Mahindra XUV 7XO",
+   "Hycross": "Toyota Innova Hycross",
+   "Punch": "Tata Punch",
+   "Thar": "Mahindra Thar",
+   "Sierra": "Tata Sierra",
+   "Fronx": "Maruti Fronx",
+   "Venue": "Hyundai Venue",
+   "Sonet": "Kia Sonet",
+   "Kylaq": "Skoda Kylaq",
+   "Splendor": "Hero Splendor Plus",
+   "Hunter350": "RE Hunter 350"
+  },
+  "recency": {
+   "60d": "Within 60 days"
+  }
+ },
+ "geo_share": [
+  0.0861,
+  0.0382,
+  0.0597,
+  0.0429,
+  0.0444,
+  0.0448,
+  0.0215,
+  0.0326,
+  0.0368,
+  0.036,
+  0.0084,
+  0.5486
+ ],
+ "people_per_device_by_window": {
+  "30": 0.75,
+  "60": 0.7,
+  "180": 0.6
+ },
+ "devices_by_window": {
+  "30": {
+   "cd": {
+    "web": 20028376,
+    "app": 772073
+   },
+   "bd": {
+    "web": 8396099,
+    "app": 262661
+   }
+  },
+  "60": {
+   "cd": {
+    "web": 36612612,
+    "app": 1050557
+   },
+   "bd": {
+    "web": 18568143,
+    "app": 400944
+   }
+  },
+  "180": {
+   "cd": {
+    "web": 110655473,
+    "app": 1818384
+   },
+   "bd": {
+    "web": 51935830,
+    "app": 755829
+   }
+  }
+ },
+ "temp": {
+  "hot": 0.1195,
+  "mix": 2.5
+ }
 }

@@ -14,6 +14,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .pcard .pc-h .msi{color:var(--accent)!important}
 .btn.pri{box-shadow:none!important}
 /* Numbers: Inter with tabular figures; units (%, ₹, ×) set a step smaller so the digits lead */
+.srctag{display:inline-flex;align-items:center;gap:1px;margin-left:8px;padding:1px 2px 1px 8px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:none;vertical-align:1px}
+.rf-step .srctag,.srctag{justify-self:start;align-self:start;width:max-content;max-width:max-content}
+.srctag .gl-i{width:16px;height:16px;margin-left:1px}.srctag .gl-i .msi{font-size:13px}
+.s-meas{background:#E3F3E9;color:#17683F}.s-est{background:#FDF1DC;color:#8A5300}.s-model{background:#EAF0FD;color:#1B44AA}
 :root{--num:"Inter","Roboto",Arial,sans-serif}
 .kpi .v,.em b,.big,.rf-step b,.num{font-family:var(--num)!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.4px}
 .kpi .v{font-weight:600!important;font-size:28px!important}

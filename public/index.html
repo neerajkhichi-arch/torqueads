@@ -391,13 +391,24 @@ pre.code{background:var(--sunk);border-radius:8px;padding:12px 14px;font-family:
 </div>
 <div class="toast" id="toast" hidden></div>
 <script>
-const LIVE_DATA = {"asOf": "13 Dec 2026", "window": 30, "people_per_device": 0.75, "boost": 1.13, "devices": {"cd": {"web": 20028376, "app": 759975}, "bd": {"web": 8396099, "app": 257773}}, "shares": {"body_car": {"SUV": 0.591, "Hatchback": 0.182, "Sedan": 0.14, "MUV": 0.127, "Luxury": 0.019, "Pickup": 0.015}, "price_car": {"u5": 0.101, "5-10": 0.415, "10-15": 0.468, "15-20": 0.388, "20-30": 0.278, "30-50": 0.078, "50+": 0.092}, "body_bike": {"Commuter": 0.133, "Scooter": 0.193, "Sports": 0.28, "Cruiser": 0.061, "Adventure": 0.044, "Premium": 0.194}, "price_bike": {"u1": 0.254, "1-2": 0.317, "2-3": 0.199, "3-5": 0.134, "5+": 0.06}, "vehicle": {"car": 0.7, "bike": 0.3}, "fuel": {"EV": 0.125, "Petrol": 0.626, "Diesel": 0.257, "CNG": 0.214}, "market": {"new": 0.915, "used": 0.085}, "intent": {"onroad": 0.293, "compare": 0.065, "emi": 0.025, "offers": 0.0065, "dealer": 0.0106, "reviews": 0.015}, "visitor": {"repeat": 0.407, "new": 0.593}, "recency": {"7d": 0.288, "14d": 0.525, "30d": 1}, "brand": {"Maruti": 0.156, "Hyundai": 0.088, "Tata": 0.14, "Mahindra": 0.136, "Kia": 0.053, "Toyota": 0.09, "Honda": 0.07, "MG": 0.029, "Skoda": 0.053, "BMW": 0.021, "Mercedes": 0.0147, "Hero": 0.041, "TVS": 0.045, "Bajaj": 0.04, "RE": 0.034, "Ather": 0.0068, "OlaE": 0.0046, "KTM": 0.0145, "Yamaha": 0.026, "Renault": 0.022, "JSW": 0.022, "Nissan": 0.017, "LandRover": 0.015, "Suzuki2W": 0.014}, "model": {"Creta": 0.0198, "Nexon": 0.0198, "XUV700": 0.0132, "ScorpioN": 0.021, "Seltos": 0.0185, "Brezza": 0.0277, "Swift": 0.0209, "GrandVitara": 0.0115, "Fortuner": 0.0114, "Classic350": 0.0068, "Apache": 0.0063, "Activa": 0.0064, "Hycross": 0.0257, "Punch": 0.0249, "Thar": 0.0237, "Sierra": 0.0229, "Fronx": 0.0221, "Venue": 0.0166, "Sonet": 0.0135, "Kylaq": 0.0138, "Splendor": 0.0139, "Hunter350": 0.0083}, "tier": {"metro": 0.37, "tier1": 0.383, "tier2": 0.247}, "intent_lvl": {"high": 0.232, "medium": 0.248, "low": 0.521}}, "labels": {"brand": {"Yamaha": "Yamaha", "Renault": "Renault", "JSW": "JSW MG", "Nissan": "Nissan", "LandRover": "Land Rover", "Suzuki2W": "Suzuki (two-wheeler)"}, "model": {"XUV700": "Mahindra XUV 7XO", "Hycross": "Toyota Innova Hycross", "Punch": "Tata Punch", "Thar": "Mahindra Thar", "Sierra": "Tata Sierra", "Fronx": "Maruti Fronx", "Venue": "Hyundai Venue", "Sonet": "Kia Sonet", "Kylaq": "Skoda Kylaq", "Splendor": "Hero Splendor Plus", "Hunter350": "RE Hunter 350"}}, "geo_share": [0.0861, 0.0382, 0.0597, 0.0429, 0.0444, 0.0448, 0.0215, 0.0326, 0.0368, 0.036, 0.0084, 0.5486]};
+const LIVE_DATA = {"asOf": "13 Dec 2026", "window": 60, "people_per_device": 0.7, "boost": 1.13, "devices": {"cd": {"web": 36612612, "app": 1050557}, "bd": {"web": 18568143, "app": 400944}}, "shares": {"body_car": {"SUV": 0.591, "Hatchback": 0.182, "Sedan": 0.14, "MUV": 0.127, "Luxury": 0.019, "Pickup": 0.015}, "price_car": {"u5": 0.101, "5-10": 0.415, "10-15": 0.468, "15-20": 0.388, "20-30": 0.278, "30-50": 0.078, "50+": 0.092}, "body_bike": {"Commuter": 0.133, "Scooter": 0.193, "Sports": 0.28, "Cruiser": 0.061, "Adventure": 0.044, "Premium": 0.194}, "price_bike": {"u1": 0.254, "1-2": 0.317, "2-3": 0.199, "3-5": 0.134, "5+": 0.06}, "vehicle": {"car": 0.7, "bike": 0.3}, "fuel": {"EV": 0.125, "Petrol": 0.626, "Diesel": 0.257, "CNG": 0.214}, "market": {"new": 0.915, "used": 0.085}, "intent": {"onroad": 0.293, "compare": 0.065, "emi": 0.025, "offers": 0.0065, "dealer": 0.0106, "reviews": 0.015}, "visitor": {"repeat": 0.407, "new": 0.593}, "recency": {"7d": 0.1484, "14d": 0.2704, "30d": 0.5151, "60d": 1}, "brand": {"Maruti": 0.156, "Hyundai": 0.088, "Tata": 0.14, "Mahindra": 0.136, "Kia": 0.053, "Toyota": 0.09, "Honda": 0.07, "MG": 0.029, "Skoda": 0.053, "BMW": 0.021, "Mercedes": 0.0147, "Hero": 0.041, "TVS": 0.045, "Bajaj": 0.04, "RE": 0.034, "Ather": 0.0068, "OlaE": 0.0046, "KTM": 0.0145, "Yamaha": 0.026, "Renault": 0.022, "JSW": 0.022, "Nissan": 0.017, "LandRover": 0.015, "Suzuki2W": 0.014}, "model": {"Creta": 0.0198, "Nexon": 0.0198, "XUV700": 0.0132, "ScorpioN": 0.021, "Seltos": 0.0185, "Brezza": 0.0277, "Swift": 0.0209, "GrandVitara": 0.0115, "Fortuner": 0.0114, "Classic350": 0.0068, "Apache": 0.0063, "Activa": 0.0064, "Hycross": 0.0257, "Punch": 0.0249, "Thar": 0.0237, "Sierra": 0.0229, "Fronx": 0.0221, "Venue": 0.0166, "Sonet": 0.0135, "Kylaq": 0.0138, "Splendor": 0.0139, "Hunter350": 0.0083}, "tier": {"metro": 0.37, "tier1": 0.383, "tier2": 0.247}, "intent_lvl": {"high": 0.1195, "medium": 0.1277, "low": 0.7528}}, "labels": {"brand": {"Yamaha": "Yamaha", "Renault": "Renault", "JSW": "JSW MG", "Nissan": "Nissan", "LandRover": "Land Rover", "Suzuki2W": "Suzuki (two-wheeler)"}, "model": {"XUV700": "Mahindra XUV 7XO", "Hycross": "Toyota Innova Hycross", "Punch": "Tata Punch", "Thar": "Mahindra Thar", "Sierra": "Tata Sierra", "Fronx": "Maruti Fronx", "Venue": "Hyundai Venue", "Sonet": "Kia Sonet", "Kylaq": "Skoda Kylaq", "Splendor": "Hero Splendor Plus", "Hunter350": "RE Hunter 350"}, "recency": {"60d": "Within 60 days"}}, "geo_share": [0.0861, 0.0382, 0.0597, 0.0429, 0.0444, 0.0448, 0.0215, 0.0326, 0.0368, 0.036, 0.0084, 0.5486], "people_per_device_by_window": {"30": 0.75, "60": 0.7, "180": 0.6}, "devices_by_window": {"30": {"cd": {"web": 20028376, "app": 772073}, "bd": {"web": 8396099, "app": 262661}}, "60": {"cd": {"web": 36612612, "app": 1050557}, "bd": {"web": 18568143, "app": 400944}}, "180": {"cd": {"web": 110655473, "app": 1818384}, "bd": {"web": 51935830, "app": 755829}}}, "temp": {"hot": 0.1195, "mix": 2.5}};
 const BRAND_LOGOS = {};
 /* =========================================================
    TORQUE — first-party automotive ad platform (prototype)
    Everything below runs in the browser on generated sample data.
    ========================================================= */
-const TODAY = new Date('2026-09-23T12:00:00+05:30');
+/* "Today" is the real date. Sample data was written around 23 Sep 2026; sd() moves each sample date by the
+   same number of days so the demo always looks current (live campaigns mid-flight, scheduled ones ahead). */
+const DEMO_ANCHOR = Date.parse('2026-09-23T12:00:00+05:30');
+const TODAY = (() => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; })();
+const DSHIFT = Math.round((TODAY - DEMO_ANCHOR) / 864e5);
+const sdShift = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const sd = s => sdShift(s, DSHIFT);
+const _mo = o => { const d = new Date(TODAY); d.setDate(1); d.setMonth(d.getMonth() + o); return d; };
+const MON = (o = 0, style = 'long') => _mo(o).toLocaleDateString('en-IN', {month: style});          // 'December' / 'Dec'
+const MY = (o = 0) => _mo(o).toLocaleDateString('en-IN', {month: 'short', year: 'numeric'});           // 'Dec 2026'
+const MEND = (o = 0) => { const d = _mo(o + 1); d.setDate(0); return d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'}); };   // '31 Dec'
+const sdRecent = s => sdShift(s, Math.round((TODAY - Date.parse('2026-12-15T12:00:00+05:30')) / 864e5));   // data written on 15 Dec
 const DAY = 86400000;
 const K_ANON = 1000;          // minimum users for any targetable audience
 const REPORT_K = 100;         // minimum impressions before a report row is shown
@@ -566,12 +577,12 @@ const AUDIENCES = [
 /* ---------- advertisers & campaigns ---------- */
 const ADVERTISERS = [
   {id:'v1', name:'Apex Motors',            type:'OEM',           wallet:1850000, credit:5000000, status:'Active', kyc:'Verified', since:'2025-11-04', owner:'Ritika S.'},
-  {id:'v2', name:'Voltra EV',               type:'OEM (EV)',      wallet:620000,  credit:2000000, status:'Active', kyc:'Verified', since:'2026-02-18', owner:'Aman K.'},
-  {id:'v3', name:'Northstar Bank — Auto Loans', type:'BFSI',       wallet:940000,  credit:3000000, status:'Active', kyc:'Verified', since:'2026-01-09', owner:'Ritika S.'},
-  {id:'v4', name:'Ridgeway Two-Wheelers',   type:'OEM (2W)',      wallet:310000,  credit:1000000, status:'Active', kyc:'Verified', since:'2026-03-22', owner:'Farhan M.'},
-  {id:'v5', name:'SureCover Insurance',     type:'Insurance',     wallet:150000,  credit:500000,  status:'Active', kyc:'Verified', since:'2026-05-02', owner:'Aman K.'},
-  {id:'v6', name:'Meridian Luxury Cars',    type:'Dealer group',  wallet:480000,  credit:1500000, status:'Active', kyc:'Verified', since:'2026-06-14', owner:'Farhan M.'},
-  {id:'v7', name:'Crestline Tyres',         type:'Aftermarket',   wallet:0,       credit:0,       status:'Onboarding', kyc:'Pending', since:'2026-09-19', owner:'Ritika S.'},
+  {id:'v2', name:'Voltra EV',               type:'OEM (EV)',      wallet:620000,  credit:2000000, status:'Active', kyc:'Verified', since:sd('2026-02-18'), owner:'Aman K.'},
+  {id:'v3', name:'Northstar Bank — Auto Loans', type:'BFSI',       wallet:940000,  credit:3000000, status:'Active', kyc:'Verified', since:sd('2026-01-09'), owner:'Ritika S.'},
+  {id:'v4', name:'Ridgeway Two-Wheelers',   type:'OEM (2W)',      wallet:310000,  credit:1000000, status:'Active', kyc:'Verified', since:sd('2026-03-22'), owner:'Farhan M.'},
+  {id:'v5', name:'SureCover Insurance',     type:'Insurance',     wallet:150000,  credit:500000,  status:'Active', kyc:'Verified', since:sd('2026-05-02'), owner:'Aman K.'},
+  {id:'v6', name:'Meridian Luxury Cars',    type:'Dealer group',  wallet:480000,  credit:1500000, status:'Active', kyc:'Verified', since:sd('2026-06-14'), owner:'Farhan M.'},
+  {id:'v7', name:'Crestline Tyres',         type:'Aftermarket',   wallet:0,       credit:0,       status:'Onboarding', kyc:'Pending', since:sd('2026-09-19'), owner:'Ritika S.'},
 ];
 const advName = id => ADVERTISERS.find(a=>a.id===id)?.name || id;
 
@@ -579,35 +590,35 @@ const mkCreative = (hl, sub, cta, c1, c2, url) => ({type:'banner', headline:hl, 
 const CAMPAIGNS = [
   {id:'C-1041', name:'Apex Terrain SUV — Launch', adv:'v1', objective:'Product/Model Launch', sites:['cd','zw'], audienceName:'Mid-SUV or EV switchers', audience:AUDIENCES[1].aud,
    pageTypes:['model','compare','carpages','home'], devices:['desktop','mobile'], formats:['970x250','300x250','300x600','native','video','320x100'], geos:[],
-   start:'2026-09-01', end:'2026-09-30', budget:1000000, daily:40000, model:'CPM', bid:320, freq:{n:3,per:'day'}, priority:7, paused:false,
+   start:sd('2026-09-01'), end:sd('2026-09-30'), budget:1000000, daily:40000, model:'CPM', bid:320, freq:{n:3,per:'day'}, priority:7, paused:false,
    creative:mkCreative('The Terrain. Built for every road.','Ex-showroom from ₹21.9L*','Learn more','#1B2B3A','#0A6F6A','https://example.com/terrain')},
   {id:'C-1042', name:'Voltra E3 — EV Conquest', adv:'v2', objective:'Awareness', sites:['cd','bd','zw'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile','desktop'], formats:['300x250','native','320x50','320x100','carousel'], geos:['Delhi NCR','Mumbai','Bengaluru','Pune','Hyderabad'],
-   start:'2026-09-05', end:'2026-10-20', budget:750000, daily:18000, model:'CPL', bid:450, freq:{n:5,per:'day'}, priority:6, paused:false,
-   creative:mkCreative('Go electric for ₹1.9/km.','Voltra E3 · 410 km range','Get on-road price','#10302E','#35B7AE','https://example.com/e3')},
+   start:sd('2026-09-05'), end:sd('2026-10-20'), budget:750000, daily:18000, model:'CPL', bid:450, freq:{n:5,per:'day'}, priority:6, paused:false,
+   creative:mkCreative('Go electric for ₹1.9/km.','Voltra E3 · 410 km range','Explore the model','#10302E','#35B7AE','https://example.com/e3')},
   {id:'C-1043', name:'Northstar Auto Loan — Festive', adv:'v3', objective:'Awareness', sites:['cd'], audienceName:'Finance-ready hatchback buyers', audience:AUDIENCES[2].aud,
    pageTypes:['emi','offers','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100','728x90'], geos:[],
-   start:'2026-09-10', end:'2026-10-31', budget:600000, daily:12000, model:'CPC', bid:14, freq:{n:3,per:'day'}, priority:5, paused:false,
-   creative:mkCreative('Car loans from 8.6% p.a.','Approval in 30 minutes','Check eligibility','#2A2150','#3D5BA9','https://example.com/loan')},
+   start:sd('2026-09-10'), end:sd('2026-10-31'), budget:600000, daily:12000, model:'CPC', bid:14, freq:{n:3,per:'day'}, priority:5, paused:false,
+   creative:mkCreative('Car loans from 8.6% p.a.','Approval in 30 minutes','Learn more','#2A2150','#3D5BA9','https://example.com/loan')},
   {id:'C-1044', name:'Ridgeway Storm 450 — Awareness', adv:'v4', objective:'Awareness', sites:['bd','zw'], audienceName:'Premium Bike Audience', audience:PACKAGES[6].aud,
    pageTypes:[], devices:['mobile','desktop'], formats:['300x250','320x50','320x100','video','728x90'], geos:[],
-   start:'2026-09-15', end:'2026-10-15', budget:300000, daily:10000, model:'CPM', bid:260, freq:{n:3,per:'day'}, priority:5, paused:false,
+   start:sd('2026-09-15'), end:sd('2026-10-15'), budget:300000, daily:10000, model:'CPM', bid:260, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Storm 450. Ride further.','Adventure-ready from ₹2.99L*','Explore','#3A1E12','#B5543A','https://example.com/storm')},
   {id:'C-1045', name:'SureCover — Renewal Reminder', adv:'v5', objective:'Awareness', sites:['cd','zw'], audienceName:'Mass Auto Audience', audience:{groups:[]},
    pageTypes:['used','offers','home','carpages'], devices:['mobile'], formats:['320x50','300x250','native'], geos:[],
-   start:'2026-09-01', end:'2026-09-30', budget:150000, daily:5000, model:'CPC', bid:9, freq:{n:2,per:'day'}, priority:3, paused:false,
+   start:sd('2026-09-01'), end:sd('2026-09-30'), budget:150000, daily:5000, model:'CPC', bid:9, freq:{n:2,per:'day'}, priority:3, paused:false,
    creative:mkCreative('Renew car insurance in 2 min','Save up to 70% on premium','Learn more','#1E2F1A','#5B7B2E','https://example.com/renew')},
   {id:'C-1046', name:'Meridian — Luxury Homepage Takeover', adv:'v6', objective:'Awareness', sites:['cd'], audienceName:'Luxury Audience', audience:PACKAGES[3].aud,
    pageTypes:['home'], devices:['desktop','mobile'], formats:['970x250','expandable','320x100'], geos:['Delhi NCR','Mumbai','Bengaluru'],
-   start:'2026-09-20', end:'2026-09-26', budget:420000, daily:60000, model:'Sponsorship', bid:420000, freq:{n:1,per:'day'}, priority:10, paused:false,
+   start:sd('2026-09-20'), end:sd('2026-09-26'), budget:420000, daily:60000, model:'Sponsorship', bid:420000, freq:{n:1,per:'day'}, priority:10, paused:false,
    creative:mkCreative('Luxury, delivered.','Private previews at Meridian','Book a preview','#1A1A1A','#6B5A3A','https://example.com/meridian')},
   {id:'C-1047', name:'Apex Hatch — Festive Offers', adv:'v1', objective:'Awareness', sites:['cd'], audienceName:'Entry Car Buyers', audience:PACKAGES[1].aud,
    pageTypes:['offers','listing','model'], devices:['mobile','desktop'], formats:['300x250','native','320x100'], geos:[],
-   start:'2026-10-01', end:'2026-10-31', budget:800000, daily:26000, model:'CPM', bid:190, freq:{n:3,per:'day'}, priority:6, paused:false,
+   start:sd('2026-10-01'), end:sd('2026-10-31'), budget:800000, daily:26000, model:'CPM', bid:190, freq:{n:3,per:'day'}, priority:6, paused:false,
    creative:mkCreative('Festive offers on the Apex Hatch','Benefits up to ₹65,000','View offers','#3A2A12','#C9820C','https://example.com/hatch')},
   {id:'C-1039', name:'Voltra Scooter — Summer Launch Film', adv:'v2', objective:'Video completion', sites:['bd'], audienceName:'EV Audience', audience:PACKAGES[4].aud,
    pageTypes:[], devices:['mobile'], formats:['320x50','300x250'], geos:[],
-   start:'2026-06-01', end:'2026-07-15', budget:250000, daily:6000, model:'CPM', bid:220, freq:{n:3,per:'day'}, priority:5, paused:false,
+   start:sd('2026-06-01'), end:sd('2026-07-15'), budget:250000, daily:6000, model:'CPM', bid:220, freq:{n:3,per:'day'}, priority:5, paused:false,
    creative:mkCreative('Book a free test ride','Voltra S1 · 0 emissions','Book now','#10302E','#35B7AE','https://example.com/s1')},
 ];
 
@@ -741,7 +752,12 @@ function audit(actor, role, action, detail){ const d=new Date(); AUDIT.unshift([
 const LIVE = { asOf: LIVE_DATA.asOf, window: LIVE_DATA.window, PEOPLE_PER_DEVICE: LIVE_DATA.people_per_device, devices: LIVE_DATA.devices };
 (function applyLive(){
   const ppl = s => Math.round((LIVE.devices[s].web + LIVE.devices[s].app) * LIVE.PEOPLE_PER_DEVICE);
-  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd');            // ZigWheels: no flat table yet, sample kept
+  // base pool = the Warm window (60 days); ZigWheels has no flat table yet: its sample monthly size is scaled by
+  // the window ratio measured on CarDekho + BikeDekho, and stays marked as an estimate
+  const W = LIVE_DATA.devices_by_window, P = LIVE_DATA.people_per_device_by_window || {};
+  const pw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + (W[w][s].web + W[w][s].app) * (P[w] || LIVE.PEOPLE_PER_DEVICE), 0) : 0;
+  const zwScale = pw('30') ? pw(String(LIVE.window)) / pw('30') : 1;   // ZigWheels sample is a 30-day figure
+  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd'); SITES.zw.uv = Math.round(SITES.zw.uv * zwScale); SITES.zw.estimate = true;
   for (const [dim, vals] of Object.entries(LIVE_DATA.shares)) { const d = DIMS[dim]; if (!d) continue;
     for (const [k, v] of Object.entries(vals)) { if (d.vals[k]) d.vals[k][1] = v; else d.vals[k] = [LIVE_DATA.labels?.[dim]?.[k] || k, v]; }
     d.live = true; }
@@ -779,9 +795,9 @@ estimateAudience = function(aud, sites){
 
 /* Intent level definitions, shown on the ⓘ icons (builder chips, Auto Intent package, temperature cards). */
 const INTENT_DEF = {
-  high: `High intent: in the last 14 days did at least one of these: checked on-road price, used EMI / loan pages, looked up a dealer or showroom, compared vehicles, or started a lead or test drive. ~${Math.round(LIVE_DATA.shares.intent_lvl.high*100)}% of monthly users.`,
-  medium: `Medium intent: no high-intent action, but researched specific models in the last 30 days — model or variant pages on 2+ days, or 3+ model pages. ~${Math.round(LIVE_DATA.shares.intent_lvl.medium*100)}% of monthly users.`,
-  low: `Low intent: everyone else in the last 30 days — news, homepages, listings, or a single model page. ~${Math.round(LIVE_DATA.shares.intent_lvl.low*100)}% of monthly users.`,
+  high: `High intent: in the last 14 days did at least one of these: checked on-road price, used EMI / loan pages, looked up a dealer or showroom, compared vehicles, or started a lead or test drive. ~${Math.round(LIVE_DATA.shares.intent_lvl.high*100)}% of the 60-day audience.`,
+  medium: `Medium intent: no high-intent action, but researched specific models in the last 30 days — model or variant pages on 2+ days, or 3+ model pages. ~${Math.round(LIVE_DATA.shares.intent_lvl.medium*100)}% of the 60-day audience.`,
+  low: `Low intent: everyone else in the last 60 days — news, homepages, listings, or a single model page. ~${Math.round(LIVE_DATA.shares.intent_lvl.low*100)}% of the 60-day audience.`,
 };
 
 /* =================== UI framework =================== */
@@ -937,7 +953,7 @@ document.addEventListener('input', e=>{
 const ADV_RAIL = [
   {key:'campaigns', icon:'video_library', label:'Campaigns', items:[['campaigns','Overview'],['create','New campaign'],['creatives','Ads & creatives'],{group:'Insights and reports', items:[['reports','Campaign reports'],['inventory','Inventory & forecast']]}]},
   {key:'audiences', icon:'groups', label:'Audiences', items:[['audiences','Audience builder'],['packages','Audience packages']]},
-  {key:'goals', icon:'emoji_events', label:'Goals', items:[['tracking','Conversions & tracking']]},
+  {key:'goals', icon:'speed', label:'Measurement', items:[['tracking','Measurement & brand lift']]},
   {key:'billing', icon:'credit_card', label:'Billing', items:[['billing','Summary']]},
 ];
 const ADM_RAIL = [
@@ -946,7 +962,7 @@ const ADM_RAIL = [
   {key:'engine', icon:'bolt', label:'Engine', items:[['adserver','Ad server simulator'],['audience-engine','Audience engine'],['arch','Architecture']]},
   {key:'gov', icon:'shield', label:'Governance', items:[['privacy','Privacy & audit log']]},
 ];
-const VIEW_TITLE = {campaigns:'Campaigns',create:'New campaign',audiences:'Audience builder',packages:'Audience packages',inventory:'Inventory & forecast',creatives:'Ads & creatives',reports:'Campaign reports',tracking:'Conversions & tracking',billing:'Billing summary',
+const VIEW_TITLE = {campaigns:'Campaigns',create:'New campaign',audiences:'Audience builder',packages:'Audience packages',inventory:'Inventory & forecast',creatives:'Ads & creatives',reports:'Campaign reports',tracking:'Measurement & brand lift',billing:'Billing summary',
   overview:'Network overview',delivery:'Delivery & pacing',advertisers:'Advertisers','inv-admin':'Inventory management',pricing:'Rate card & pricing',adserver:'Ad server simulator','audience-engine':'Audience engine',arch:'Architecture',privacy:'Privacy & audit log'};
 const VIEWS = {};
 const ADV_IDS = {v1:'431-220-1041',v2:'431-220-2087',v3:'431-220-3310',v4:'431-220-4126',v5:'431-220-5598',v6:'431-220-6702',v7:'431-220-7815'};
@@ -1228,8 +1244,8 @@ ACT['edit-aud'] = el => { const x=AUDIENCES.find(a=>a.id===el.dataset.id); S.aud
 /* ---- Packages ---- */
 VIEWS.packages = () => `<p class="muted" style="margin:0;max-width:70ch">Ready-made cohorts you can buy directly. Prices are rate-card CPMs; audience size is 30-day de-duplicated users across the package's websites.</p>
   <div class="grid g3">${PACKAGES.map(p=>{ const e=estimateAudience(p.aud,p.sites); const imps = e.users*sum(p.sites.map(s=>SITES[s].pv*2.6))/sum(p.sites.map(s=>SITES[s].uv));
-    return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">₹${p.cpm} CPM</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
-     <div class="meta"><span>${fmtN(e.users)} users</span><span>${fmtN(imps)} impr./month</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
+    return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">${(q=>`₹${q.cpm.meta}–${q.cpm.youtube} CPM`)(priceQuote(p.aud,[]))}</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
+     <div class="meta"><span>${fmtN(e.users)} in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
 ACT['use-pkg'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); S.draft=newDraft({sites:p.sites.slice(), audienceName:p.name, audience:clone(p.aud), bid:p.cpm, pageTypes:[]}); S.wiz=2; go('create'); };
 
 /* ---- Inventory & forecasting (advertiser) ---- */
@@ -1282,11 +1298,11 @@ VIEWS.creatives = () => {
 const BREAKDOWNS = {
   price:['Price segment', c=>{ const bike=c.sites.every(s=>!SITES[s].car); const d=bike?'price_bike':'price_car'; const r=(c.audience.groups.flatMap(g=>g.rules).find(r=>r.dim===d)?.vals)||Object.keys(DIMS[d].vals); return r.map(v=>[dimLabel(d,v), DIMS[d].vals[v][1]]); }],
   category:['Vehicle category', c=>{ const bike=c.sites.every(s=>!SITES[s].car); const d=bike?'body_bike':'body_car'; return Object.entries(DIMS[d].vals).map(([k,[l,s]])=>[l,s]); }],
-  site:['Website', c=>c.sites.map(s=>[SITES[s].name, SITES[s].pv])],
-  device:['Device', c=>c.devices.map(d=>[d==='mobile'?'Mobile':'Desktop', d==='mobile'?.78:.22])],
+  site:['Channel', c=>{ const sp = typeof effSplit==='function' ? effSplit(c) : {}; return (c.channels||['youtube']).filter(ch=>CH[ch]).map(ch=>[CH[ch].name, sp[ch] || 1]); }],
+  device:['Device (platform-reported)', c=>c.devices.map(d=>[d==='mobile'?'Mobile':'Desktop', d==='mobile'?.78:.22])],
   geo:['Geography', c=>(c.geos.length?c.geos:GEOS).map(g=>[g, GEO_SHARE[GEOS.indexOf(g)]])],
-  visitor:['New vs returning', c=>[['New visitors',.59],['Returning visitors',.41]]],
-  cohort:['Audience cohort', c=>[['High intent',.18],['Medium intent',.35],['Low intent',.47]]],
+  visitor:['New vs returning', c=>[['New visitors',DIMS.visitor.vals.new[1]],['Returning visitors',DIMS.visitor.vals.repeat[1]]]],
+  cohort:['Intent level', c=>['high','medium','low'].map(k=>[DIMS.intent_lvl.vals[k][0], DIMS.intent_lvl.vals[k][1]])],
 };
 function breakdown(c, key){
   const r=rng(c.id+key); const parts=BREAKDOWNS[key][1](c); const tw=sum(parts.map(p=>p[1]));
@@ -1345,11 +1361,11 @@ ACT['add-conv'] = () => { const n=$('#ce-name').value.trim(); if(!n){ toast('Nam
 /* ---- Billing ---- */
 VIEWS.billing = () => { const a=ADVERTISERS.find(x=>x.id===S.advId); const list=myCampaigns(); const spend=sum(list.map(c=>c.stats.spend));
   const byModel = ['CPM','CPC','CPL','Sponsorship'].map(m=>[m==='CPL'?'CPA / lead':m, sum(list.filter(c=>c.model===m).map(c=>c.stats.spend))]).filter(r=>r[1]>0);
-  const r=rng(a.id+'inv'); const inv=['Aug 2026','Jul 2026','Jun 2026','May 2026'].map((m,i)=>[`INV-${a.id.toUpperCase()}-${2608-i}`, m, Math.round(spend*(.6+r()*.5)), i===0?'Due 30 Sep':'Paid']);
-  return kpis([['Prepaid balance',fmtINR(a.wallet),'auto-debits daily'],['Credit line',fmtINR(a.credit),'net-30 terms'],['September spend',fmtINR(spend),`${list.length} campaigns`],['GST (18%)',fmtINR(spend*.18),'added to invoice']])
+  const r=rng(a.id+'inv'); const inv=[MY(-1),MY(-2),MY(-3),MY(-4)].map((m,i)=>[`INV-${a.id.toUpperCase()}-${2608-i}`, m, Math.round(spend*(.6+r()*.5)), i===0?`Due ${MEND(0)}`:'Paid']);
+  return kpis([['Prepaid balance',fmtINR(a.wallet),'auto-debits daily'],['Credit line',fmtINR(a.credit),'net-30 terms'],[`${MON(0)} spend`,fmtINR(spend),`${list.length} campaigns`],['GST (18%)',fmtINR(spend*.18),'added to invoice']])
    + `<div class="grid g2">${panel('Spend by commercial model', byModel.length?hbars(byModel,{fmt:fmtINR}):'<span class="muted">No spend yet</span>')}
      ${panel('Invoices', `<div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th>Period</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>${inv.map(([n,m,v,s])=>`<tr><td class="mono">${n}</td><td>${m}</td><td class="n">${fmtINR(v)}</td><td><span class="pill ${s==='Paid'?'live':'limited'}">${s}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false})}</div>
-   <div class="note">Billing is on delivered, verified units: impressions (CPM) counted when 50% of the ad is in view for 1 second, clicks after invalid-traffic filtering, leads after de-duplication.</div>`; };
+   <div class="note">Billing is on delivered units as reported by Google Ads and Meta: impressions on CPM, or views on CPV (YouTube skippable in-stream), after the platforms' invalid-traffic filtering. Rates are locked when the proposal is approved.</div>`; };
 
 /* =================== ADMIN CONSOLE =================== */
 function networkStats(){
@@ -1368,8 +1384,8 @@ VIEWS.overview = () => {
   const r=rng('rev'); const labels=[], rev=[], fill=[]; for (let i=1;i<=23;i++){ const dt=new Date(2026,8,i); labels.push(dstr(dt)); const w=(1+ (i/23)*.25 + (r()-.5)*.18)*(dt.getDay()%6===0?.88:1); rev.push(n.rev/23*w*.9); fill.push(clamp(n.fill*(0.93+i/23*.1+(r()-.5)*.04),0,1)); }
   const byPt = {}; INVENTORY.filter(i=>i.active).forEach(i=>{ const k=SITES[i.site].name+' · '+pageName(i.site,i.pt); byPt[k]=(byPt[k]||0)+i.imps*(1-i.sold); });
   const unsold = Object.entries(byPt).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  return kpis([['Monthly inventory',fmtN(n.monthly),'ad impressions, 3 sites'],['Sold · fill rate',fmtN(n.sold),pct(n.fill,1)+' fill'],['Revenue MTD',fmtINR(n.rev),'<span class="up">▲ 14.2%</span> vs Aug MTD'],['Avg. eCPM','₹'+Math.round(n.ecpm),'across all models'],['CTR',pct(n.ctr,2),'network average'],['Campaigns running',live.length,`${ADVERTISERS.filter(a=>a.status==='Active').length} active advertisers`],['Audience pool',fmtN(pool),'30-day de-duplicated users']])
-  + `<div class="grid g2">${panel('Daily revenue — September', lineChart('ch-rev',labels,[{name:'Revenue',color:'var(--c1)',vals:rev,area:true}],{fmt:fmtINR}), {sub:'hover for values'})}
+  return kpis([['Monthly inventory',fmtN(n.monthly),'ad impressions, 3 sites'],['Sold · fill rate',fmtN(n.sold),pct(n.fill,1)+' fill'],['Revenue MTD',fmtINR(n.rev),`<span class="up">▲ 14.2%</span> vs ${MON(-1,'short')} MTD`],['Avg. eCPM','₹'+Math.round(n.ecpm),'across all models'],['CTR',pct(n.ctr,2),'network average'],['Campaigns running',live.length,`${ADVERTISERS.filter(a=>a.status==='Active').length} active advertisers`],['Audience pool',fmtN(pool),'30-day de-duplicated users']])
+  + `<div class="grid g2">${panel(`Daily revenue — ${MON(0)}`, lineChart('ch-rev',labels,[{name:'Revenue',color:'var(--c1)',vals:rev,area:true}],{fmt:fmtINR}), {sub:'hover for values'})}
     ${panel('Daily fill rate', lineChart('ch-fill',labels,[{name:'Fill rate',color:'var(--c3)',vals:fill,area:true}],{fmt:v=>pct(v,0)}), {sub:'sold ÷ available impressions'})}</div>
   ${panel('Website performance', `<div class="tbl-wrap"><table><thead><tr><th>Website</th><th class="n">Monthly users</th><th class="n">Inventory</th><th class="n">Sold</th><th>Fill</th><th class="n">Unsold</th><th class="n">eCPM</th><th class="n">CTR</th><th class="n">Revenue MTD</th><th class="n">Live campaigns</th></tr></thead><tbody>
     ${siteRows.map(x=>`<tr><td>${siteTag(x.s.id)}</td><td class="n">${fmtN(x.s.uv)}</td><td class="n">${fmtN(x.m)}</td><td class="n">${fmtN(x.so)}</td><td style="width:130px">${bar(x.so/x.m)}</td><td class="n">${fmtN(x.m-x.so)}</td><td class="n">₹${Math.round(x.ecpm)}</td><td class="n">${pct(x.ctr||0,2)}</td><td class="n">${fmtINR(x.rev)}</td><td class="n">${x.camps}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})}
@@ -1384,7 +1400,7 @@ VIEWS.delivery = () => `<div class="note"><b>How pacing works.</b> Every 5 minut
     <td style="width:140px"><div class="row" style="gap:6px;flex-wrap:nowrap">${bar(p.pace/2,{mark:.5,cls:p.pace<.9?'warn':p.pace>1.1?'bad':''})}<span class="mono">${st==='sched'?'—':pct(p.pace,0)}</span></div></td>
     <td class="n">${st==='ended'||st==='sched'?'—':fmtINR(p.targetDaily)}</td><td class="n">${c.model==='Sponsorship'?'guaranteed':st==='live'||st==='limited'?pct(p.throttle,0):'—'}</td><td>${st==='sched'?'Not started':st==='ended'?'Complete':p.state}</td>
     <td><button class="btn sm ghost" data-act="pause" data-id="${c.id}">${c.paused?'Resume':'Pause'}</button></td></tr>`; }).join('')}</tbody></table></div>`, {pad:false, sub:'Tick marks 100% of ideal spend'})}
-  <div class="grid g3">${[['Remaining budget','Spend already committed is subtracted; nothing is allowed past 100% of the budget or daily cap.'],['Available inventory','Forecast unsold impressions matching the campaign\'s audience, pages, devices and geography.'],['Performance feedback','Phase 2: throttle is weighted toward hours and placements with higher CTR while still hitting the daily target.']].map(([t,p])=>`<div class="insight" style="border-left-color:var(--c1)"><b>${t}</b><p>${p}</p></div>`).join('')}</div>`;
+  <div class="grid g3">${[['Remaining budget','Spend already committed is subtracted; nothing is allowed past 100% of the budget or daily cap.'],['Available inventory','Forecast unsold impressions matching the campaign\'s audience, pages, devices and geography.'],['Performance feedback','Phase 2: throttle is weighted toward hours and placements with higher view completion while still hitting the daily target.']].map(([t,p])=>`<div class="insight" style="border-left-color:var(--c1)"><b>${t}</b><p>${p}</p></div>`).join('')}</div>`;
 
 /* ---- Advertisers ---- */
 VIEWS.advertisers = () => panel('Advertisers', `<div class="tbl-wrap"><table><thead><tr><th>Advertiser</th><th>Type</th><th>KYC</th><th>Status</th><th class="n">Campaigns</th><th class="n">Spend (flight)</th><th class="n">Prepaid balance</th><th class="n">Credit line</th><th>Account owner</th><th>Since</th></tr></thead><tbody>
@@ -1651,19 +1667,19 @@ const OFFSITE = {
 };
 const NET_CATS = ['Auto','Finance','Tech','Travel','Lifestyle','News','Sports','Parenting'];
 const NET_PUBS = [
-  {id:'p01', name:'MotorHead Journal',  domain:'motorheadjournal.example', cat:'Auto',      uv:1.9e6, pv:7.4e6,  safety:96, status:'Live',    share:.70, since:'2026-04-02', ctx:.62},
-  {id:'p02', name:'Two Wheel Tales',    domain:'twowheeltales.example',    cat:'Auto',      uv:1.1e6, pv:4.2e6,  safety:94, status:'Live',    share:.70, since:'2026-05-11', ctx:.58},
-  {id:'p03', name:'EV Pulse India',     domain:'evpulse.example',          cat:'Auto',      uv:0.6e6, pv:2.1e6,  safety:98, status:'Live',    share:.72, since:'2026-06-20', ctx:.66},
-  {id:'p04', name:'MoneyMint',          domain:'moneymint.example',        cat:'Finance',   uv:3.2e6, pv:11.8e6, safety:95, status:'Live',    share:.68, since:'2026-03-15', ctx:.18},
-  {id:'p05', name:'Gadget Gully',       domain:'gadgetgully.example',      cat:'Tech',      uv:4.4e6, pv:15.5e6, safety:92, status:'Live',    share:.65, since:'2026-02-08', ctx:.09},
-  {id:'p06', name:'Trip With Tia',      domain:'tripwithtia.example',      cat:'Travel',    uv:1.4e6, pv:4.9e6,  safety:97, status:'Live',    share:.70, since:'2026-05-30', ctx:.14},
-  {id:'p07', name:'Desi Road Trips',    domain:'desiroadtrips.example',    cat:'Travel',    uv:0.8e6, pv:2.6e6,  safety:95, status:'Live',    share:.70, since:'2026-07-04', ctx:.31},
-  {id:'p08', name:'Urban Home & Style', domain:'urbanhomestyle.example',   cat:'Lifestyle', uv:2.6e6, pv:8.3e6,  safety:93, status:'Live',    share:.65, since:'2026-04-19', ctx:.05},
-  {id:'p09', name:'Metro Morning News', domain:'metromorning.example',     cat:'News',      uv:6.8e6, pv:31.0e6, safety:84, status:'Live',    share:.60, since:'2026-01-27', ctx:.04},
-  {id:'p10', name:'Cricket Corner',     domain:'cricketcorner.example',    cat:'Sports',    uv:5.1e6, pv:22.4e6, safety:90, status:'Live',    share:.62, since:'2026-03-03', ctx:.03},
-  {id:'p11', name:'Parent Pages',       domain:'parentpages.example',      cat:'Parenting', uv:1.2e6, pv:3.8e6,  safety:98, status:'Live',    share:.70, since:'2026-06-02', ctx:.06},
-  {id:'p12', name:'Torque & Tyres',     domain:'torquetyres.example',      cat:'Auto',      uv:0.4e6, pv:1.3e6,  safety:91, status:'In review', share:.70, since:'2026-09-18', ctx:.70},
-  {id:'p13', name:'Byte Street',        domain:'bytestreet.example',       cat:'Tech',      uv:0.9e6, pv:3.1e6,  safety:0,  status:'In review', share:.65, since:'2026-09-21', ctx:.08},
+  {id:'p01', name:'MotorHead Journal',  domain:'motorheadjournal.example', cat:'Auto',      uv:1.9e6, pv:7.4e6,  safety:96, status:'Live',    share:.70, since:sd('2026-04-02'), ctx:.62},
+  {id:'p02', name:'Two Wheel Tales',    domain:'twowheeltales.example',    cat:'Auto',      uv:1.1e6, pv:4.2e6,  safety:94, status:'Live',    share:.70, since:sd('2026-05-11'), ctx:.58},
+  {id:'p03', name:'EV Pulse India',     domain:'evpulse.example',          cat:'Auto',      uv:0.6e6, pv:2.1e6,  safety:98, status:'Live',    share:.72, since:sd('2026-06-20'), ctx:.66},
+  {id:'p04', name:'MoneyMint',          domain:'moneymint.example',        cat:'Finance',   uv:3.2e6, pv:11.8e6, safety:95, status:'Live',    share:.68, since:sd('2026-03-15'), ctx:.18},
+  {id:'p05', name:'Gadget Gully',       domain:'gadgetgully.example',      cat:'Tech',      uv:4.4e6, pv:15.5e6, safety:92, status:'Live',    share:.65, since:sd('2026-02-08'), ctx:.09},
+  {id:'p06', name:'Trip With Tia',      domain:'tripwithtia.example',      cat:'Travel',    uv:1.4e6, pv:4.9e6,  safety:97, status:'Live',    share:.70, since:sd('2026-05-30'), ctx:.14},
+  {id:'p07', name:'Desi Road Trips',    domain:'desiroadtrips.example',    cat:'Travel',    uv:0.8e6, pv:2.6e6,  safety:95, status:'Live',    share:.70, since:sd('2026-07-04'), ctx:.31},
+  {id:'p08', name:'Urban Home & Style', domain:'urbanhomestyle.example',   cat:'Lifestyle', uv:2.6e6, pv:8.3e6,  safety:93, status:'Live',    share:.65, since:sd('2026-04-19'), ctx:.05},
+  {id:'p09', name:'Metro Morning News', domain:'metromorning.example',     cat:'News',      uv:6.8e6, pv:31.0e6, safety:84, status:'Live',    share:.60, since:sd('2026-01-27'), ctx:.04},
+  {id:'p10', name:'Cricket Corner',     domain:'cricketcorner.example',    cat:'Sports',    uv:5.1e6, pv:22.4e6, safety:90, status:'Live',    share:.62, since:sd('2026-03-03'), ctx:.03},
+  {id:'p11', name:'Parent Pages',       domain:'parentpages.example',      cat:'Parenting', uv:1.2e6, pv:3.8e6,  safety:98, status:'Live',    share:.70, since:sd('2026-06-02'), ctx:.06},
+  {id:'p12', name:'Torque & Tyres',     domain:'torquetyres.example',      cat:'Auto',      uv:0.4e6, pv:1.3e6,  safety:91, status:'In review', share:.70, since:sd('2026-09-18'), ctx:.70},
+  {id:'p13', name:'Byte Street',        domain:'bytestreet.example',       cat:'Tech',      uv:0.9e6, pv:3.1e6,  safety:0,  status:'In review', share:.65, since:sd('2026-09-21'), ctx:.08},
 ];
 const EXCHANGE = {name:'Open exchange (OpenRTB)', sites:'40,000+ sites and apps in India (sample)', imps:1.4e9, cpm:48};
 const SSPS = [
@@ -1915,16 +1931,16 @@ VIEWS.reach = () => {
     return {ch, users, cpm, imps, rate, ok: users>=min}; });
   const opts=[...PACKAGES.map(p=>['pkg:'+p.id,p.name]),...AUDIENCES.map(a=>['aud:'+a.id,a.name])];
   return `<div class="row"><label class="f" for="rp-aud" style="min-width:300px">Audience<select id="rp-aud" data-bind="rp.aud" data-rr="1">${opts.map(([v,l])=>`<option value="${v}" ${v===S.rp.aud?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
-  ${kpis([['Cohort on Torque sites',fmtN(pool),'30-day users, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
+  ${kpis([['Cohort',fmtN(pool),'60-day audience, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
   ${panel('Where this audience can run', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n m">Reachable users</th><th class="n m">Match / coverage</th><th class="n m">Monthly impressions</th><th class="n m">Buying CPM</th><th>Formats</th><th>Status</th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
+    ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${!LIVE_CH.includes(r.ch)?'<span class="pill">Coming later</span>':r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
   ${panel('How your audience travels — without leaving Torque', `<div class="flow">${[
     ['person_search','Cohort built','Page views on our 3 sites → price, body type, intent'],
     ['verified_user','Consent check','Only users who opted in to off-site personalisation'],
     ['tag','Hashed IDs','SHA-256 email / phone, or Torque ID for partner sites'],
     ['join','Platform match','Google / Meta match inside their systems'],
     ['campaign','Torque-managed buy','Runs in Torque\'s ad accounts on your behalf'],
-    ['bar_chart','Aggregated reporting','Reach, views, clicks, leads — never the list']].map(([i,t,s])=>`<div class="st"><span class="msi">${i}</span><b>${t}</b><span>${s}</span></div>`).join('')}</div>`)}`;
+    ['bar_chart','Aggregated reporting','Reach, frequency, views and video completion — never the list']].map(([i,t,s])=>`<div class="st"><span class="msi">${i}</span><b>${t}</b><span>${s}</span></div>`).join('')}</div>`)}`;
 };
 ACT['rp-plan'] = () => { const src=audFromKey(S.rp.aud); S.draft=newDraft({audience:clone(src.aud), audienceName:src.name, audSrc:'custom', channels:CH_ORDER.slice(), split:{owned:45,youtube:20,meta:20,network:15}}); S.wiz=1; go('create'); };
 
@@ -1935,10 +1951,10 @@ VIEWS.offsite = () => {
     const imps=Math.round(c.stats.imps*sp*(ch==='youtube'?.55:.8)); const matched=chAudience(ch,c);
     return {c, ch, st, matched, imps, spend:c.stats.spend*sp, views: ch==='youtube'? Math.round(imps*(.28+r()*.08)) : 0, clicks: Math.round(imps*(ch==='meta'?.011:.004)*(0.9+r()*.2)), sync: st==='sched'?'Scheduled':'Synced · today 06:00'}; }));
   return `<div class="note">Off-site campaigns run in Torque-managed Google Ads and Meta accounts, using your Torque cohort. You approve creative and budget here; Torque handles audience sync, platform setup and optimisation.</div>
-  ${lines.length ? panel('Off-site line items', `<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience sync</th><th class="n m">Matched users</th><th class="n m">Impr.</th><th class="n m">Views</th><th class="n m">Clicks</th><th class="n m">Cost</th></tr></thead><tbody>
-    ${lines.map(l=>`<tr><td><button class="cname" data-act="open-rep" data-id="${l.c.id}">${esc(l.c.name)}</button><div class="muted" style="font-size:12.5px">${esc(l.c.audienceName)}</div></td><td>${chTag(l.ch)}</td><td>${pill(l.st)}</td><td>${l.sync}</td><td class="n">${fmtN(l.matched)}</td><td class="n">${fmtN(l.imps)}</td><td class="n">${l.views?fmtN(l.views):'—'}</td><td class="n">${fmtN(l.clicks)}</td><td class="n">${fmtINR(l.spend)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
+  ${lines.length ? panel('Off-site line items', `<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience sync</th><th class="n m">Matched users</th><th class="n m">Impr.</th><th class="n m">Views</th><th class="n m">View rate</th><th class="n m">Cost</th></tr></thead><tbody>
+    ${lines.map(l=>`<tr><td><button class="cname" data-act="open-rep" data-id="${l.c.id}">${esc(l.c.name)}</button><div class="muted" style="font-size:12.5px">${esc(l.c.audienceName)}</div></td><td>${chTag(l.ch)}</td><td>${pill(l.st)}</td><td>${l.sync}</td><td class="n">${fmtN(l.matched)}</td><td class="n">${fmtN(l.imps)}</td><td class="n">${l.views?fmtN(l.views):'—'}</td><td class="n">${l.views?pct(l.views/Math.max(1,l.imps),1):'—'}</td><td class="n">${fmtINR(l.spend)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
     : `<div class="panel"><div class="body stack"><b>No YouTube or Meta campaigns yet</b><span class="muted">Add YouTube or Meta in the Channels step of a new campaign to reach your cohort off-site.</span><div><button class="btn pri" data-act="rp-plan">Plan an off-site campaign</button></div></div></div>`}
-  <div class="grid g2">${panel('YouTube', `<div class="stack"><div class="row" style="gap:6px">${['Skippable in-stream','Bumper (6 s)','Shorts','In-feed video'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM or CPV. Reported as impressions, views, view rate and clicks.</p></div>`)}
+  <div class="grid g2">${panel('YouTube', `<div class="stack"><div class="row" style="gap:6px">${['Skippable in-stream','Bumper (6 s)','Shorts','In-feed video'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM or CPV. Reported as impressions, views, view rate and video completion.</p></div>`)}
     ${panel('Meta', `<div class="stack"><div class="row" style="gap:6px">${['Facebook Feed','Instagram Feed','Stories','Reels'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM. Loans, insurance and similar ads may fall under Meta's special ad category rules, which limit audience targeting — Torque checks this before launch.</p></div>`)}</div>`;
 };
 
@@ -2069,21 +2085,21 @@ const PUB = {
   id:'pub-4812063917', name:'Desi Road Trips Media', share:.70, threshold:1000, currency:'INR',
   profile:{ legal:'Desi Road Trips Media LLP', pan:'•••••4812F', gstin:'27•••••••••1Z5', bank:'HDFC Bank ••••4821', ifsc:'HDFC0000•••', tds:.01, address:'Pune, Maharashtra', complete:true },
   sites:[
-    {id:'s1', domain:'desiroadtrips.example', cat:'Travel', status:'ready',  verified:true,  adsTxt:true,  pvDay:86000, since:'2026-07-04', scan:{traffic:94,content:91,policy:100,ivt:1.8,safety:95}},
-    {id:'s2', domain:'roadtripreels.example', cat:'Auto',   status:'review', verified:true,  adsTxt:true,  pvDay:21000, since:'2026-09-19', scan:{traffic:81,content:74,policy:96,ivt:3.9,safety:92}},
-    {id:'s3', domain:'highwaydhabas.example', cat:'Lifestyle', status:'verify', verified:false, adsTxt:false, pvDay:0, since:'2026-09-23', scan:null},
+    {id:'s1', domain:'desiroadtrips.example', cat:'Travel', status:'ready',  verified:true,  adsTxt:true,  pvDay:86000, since:sd('2026-07-04'), scan:{traffic:94,content:91,policy:100,ivt:1.8,safety:95}},
+    {id:'s2', domain:'roadtripreels.example', cat:'Auto',   status:'review', verified:true,  adsTxt:true,  pvDay:21000, since:sd('2026-09-19'), scan:{traffic:81,content:74,policy:96,ivt:3.9,safety:92}},
+    {id:'s3', domain:'highwaydhabas.example', cat:'Lifestyle', status:'verify', verified:false, adsTxt:false, pvDay:0, since:sd('2026-09-23'), scan:null},
   ],
   units:[
-    {id:'tq-u-1001', name:'Auto ads (whole site)', site:'s1', fmt:'auto', size:'Automatic', created:'2026-07-06'},
-    {id:'tq-u-1002', name:'In-article 1', site:'s1', fmt:'in-article', size:'Responsive', created:'2026-07-06'},
-    {id:'tq-u-1003', name:'Sidebar MPU', site:'s1', fmt:'display', size:'300x250', created:'2026-07-10'},
-    {id:'tq-u-1004', name:'Mobile sticky', site:'s1', fmt:'sticky', size:'320x50', created:'2026-08-02'},
+    {id:'tq-u-1001', name:'Auto ads (whole site)', site:'s1', fmt:'auto', size:'Automatic', created:sd('2026-07-06')},
+    {id:'tq-u-1002', name:'In-article 1', site:'s1', fmt:'in-article', size:'Responsive', created:sd('2026-07-06')},
+    {id:'tq-u-1003', name:'Sidebar MPU', site:'s1', fmt:'display', size:'300x250', created:sd('2026-07-10')},
+    {id:'tq-u-1004', name:'Mobile sticky', site:'s1', fmt:'sticky', size:'320x50', created:sd('2026-08-02')},
   ],
   blocks:{ cats:['Alcohol','Gambling','Dating'], advertisers:['competitor-travel.example'] },
-  payouts:[['Aug 2026','₹38,412','₹384','₹0','₹38,028','Paid · 21 Sep'],['Jul 2026','₹22,960','₹230','₹412','₹22,318','Paid · 21 Aug']],
+  payouts:[[MY(-1),'₹38,412','₹384','₹0','₹38,028',`Paid · 21 ${MON(0,'short')}`],[MY(-2),'₹22,960','₹230','₹412','₹22,318',`Paid · 21 ${MON(-1,'short')}`]],
   issues:[
-    {site:'s2', sev:'action', title:'Pages with little content', detail:'3 pages on roadtripreels.example are mostly video embeds with under 100 words. Ads are limited on those pages until content is added.', status:'Ad serving limited', since:'2026-09-21'},
-    {site:'s1', sev:'ok', title:'Invalid clicks from one referrer', detail:'A traffic spike from a paid-traffic source was filtered; ₹412 withheld from July earnings.', status:'Resolved', since:'2026-08-03'},
+    {site:'s2', sev:'action', title:'Pages with little content', detail:'3 pages on roadtripreels.example are mostly video embeds with under 100 words. Ads are limited on those pages until content is added.', status:'Ad serving limited', since:sd('2026-09-21')},
+    {site:'s1', sev:'ok', title:'Invalid clicks from one referrer', detail:'A traffic spike from a paid-traffic source was filtered; ₹412 withheld from July earnings.', status:'Resolved', since:sd('2026-08-03')},
   ],
 };
 const siteById = id => PUB.sites.find(s=>s.id===id);
@@ -2123,7 +2139,7 @@ function pubBannerHTML(){ const key='pub'; if (S.bannerOff[key]) return '';
 ACT['pub-dismiss'] = () => { S.bannerOff.pub=true; render(); };
 const _rp = renderPops;
 renderPops = function(){ _rp(); if (S.pop==='notif' && S.console==='pub'){ $('#pop-notif').innerHTML = `<div class="pop"><div class="ph">Notifications</div>${[
-  ['task_alt','Payment sent','₹38,028 for August reached HDFC ••••4821.','pub-pay'],
+  ['task_alt','Payment sent',`₹38,028 for ${MON(-1)} reached HDFC ••••4821.`,'pub-pay'],
   ['hourglass_top','roadtripreels.example is in review','Usually 2–3 days. We\'ll email you when it\'s done.','pub-sites'],
   ['warning','Ad serving limited on 3 pages','Add more original content to restore full ad serving.','pub-policy']].map(([ic,t,d,v])=>`<button class="pi" data-act="go" data-v="${v}">${msi(ic)}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`; } };
 if (S.pop==null) S.pop=null;
@@ -2135,7 +2151,7 @@ VIEWS['pub-home'] = () => {
   const r = rng('pubdays'); const labels=[], rev=[]; for (let i=1;i<=23;i++){ const dt=new Date(2026,8,i); labels.push(dstr(dt)); rev.push(t.rev/23*(0.85+i/23*.25+(r()-.5)*.2)*(dt.getDay()%6===0?1.15:1)); }
   const bal = 12480 + t.rev;
   return kpis([['Estimated earnings today',fmtINRx(today.rev*.52),'so far, updates hourly'],['This month',fmtINRx(t.rev),`${pct(PUB.share,0)} revenue share`],['Page views',fmtN(t.pv),'this month, ready sites'],['Page RPM','₹'+t.rpm.toFixed(1),'earnings per 1,000 page views'],['Fill rate',pct(t.fill,0),'ad requests filled'],['Balance',fmtINRx(bal),`paid on the 21st · min ₹${PUB.threshold.toLocaleString('en-IN')}`]])
-  + `<div class="grid g-side">${panel('Earnings — September', lineChart('ch-pub',labels,[{name:'Earnings',color:'var(--c1)',vals:rev,area:true}],{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}), {sub:'hover for values'})}
+  + `<div class="grid g-side">${panel(`Earnings — ${MON(0)}`, lineChart('ch-pub',labels,[{name:'Earnings',color:'var(--c1)',vals:rev,area:true}],{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}), {sub:'hover for values'})}
      ${panel('Your sites', `<div class="stack" style="gap:12px">${PUB.sites.map(s=>`<div class="row" style="justify-content:space-between"><span><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">${s.cat}${s.pvDay?` · ${fmtN(s.pvDay*30)} page views/month`:''}</div></span>${statusChip(s.status)}</div>`).join('')}<div><button class="btn" data-act="pub-new-site">${msi('add','s20')}Add a site</button></div></div>`)}</div>
   ${panel('Top ad units this month', pubUnitTable(), {pad:false, actions:'<button class="btn sm" data-act="go" data-v="pub-units">Manage ad units</button>'})}
   <div class="note">Ads come from Torque advertisers (auto brands, EV makers, banks, insurers) who target readers by interest and context. You earn ${pct(PUB.share,0)} of what advertisers pay for ads on your pages.</div>`;
@@ -2147,7 +2163,7 @@ ACT['pub-new-site'] = () => { S.pub.add={step:0, domain:'', cat:'Auto', pv:'', m
 VIEWS['pub-reports'] = () => { const dim=S.pub.repDim;
   const rows = dim==='unit' ? PUB.units.map(u=>[u.name, unitStats(u)]) : dim==='site' ? PUB.sites.map(s=>[s.domain, PUB.units.filter(u=>u.site===s.id).map(unitStats).reduce((a,b)=>({imps:a.imps+b.imps,clicks:a.clicks+b.clicks,rev:a.rev+b.rev,req:(a.req||0)+(b.req||0)}),{imps:0,clicks:0,rev:0,req:0})])
     : [['Mobile',.79],['Desktop',.21]].map(([l,w])=>{ const t=pubTotals(); return [l,{imps:t.imps*w, clicks:t.clicks*w*(l==='Mobile'?.9:1.35), rev:t.rev*w*(l==='Mobile'?.92:1.3)}]; });
-  return `<div class="row">${seg('pub.repDim',[['unit','By ad unit'],['site','By site'],['device','By device']],dim)}</div>` + panel('September to date', `<div class="tbl-wrap"><table><thead><tr><th>${{unit:'Ad unit',site:'Site',device:'Device'}[dim]}</th><th class="n m">Impressions</th><th class="n m">Clicks</th><th class="n m">CTR</th><th class="n m">Impression RPM</th><th class="n m">Earnings</th></tr></thead><tbody>${rows.map(([l,x])=>`<tr><td>${esc(l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${x.imps?pct(x.clicks/x.imps,2):'—'}</td><td class="n">${x.imps?'₹'+(x.rev/x.imps*1000).toFixed(1):'—'}</td><td class="n">${fmtINRx(x.rev)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'earnings are estimated until month end, after invalid-traffic checks'}); };
+  return `<div class="row">${seg('pub.repDim',[['unit','By ad unit'],['site','By site'],['device','By device']],dim)}</div>` + panel(`${MON(0)} to date`, `<div class="tbl-wrap"><table><thead><tr><th>${{unit:'Ad unit',site:'Site',device:'Device'}[dim]}</th><th class="n m">Impressions</th><th class="n m">Clicks</th><th class="n m">CTR</th><th class="n m">Impression RPM</th><th class="n m">Earnings</th></tr></thead><tbody>${rows.map(([l,x])=>`<tr><td>${esc(l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${x.imps?pct(x.clicks/x.imps,2):'—'}</td><td class="n">${x.imps?'₹'+(x.rev/x.imps*1000).toFixed(1):'—'}</td><td class="n">${fmtINRx(x.rev)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'earnings are estimated until month end, after invalid-traffic checks'}); };
 
 /* ---------- PUBLISHER: Sites ---------- */
 VIEWS['pub-sites'] = () => panel('Sites', `<div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Category</th><th>Ownership</th><th>ads.txt</th><th>Status</th><th class="n">Page views / month</th><th></th></tr></thead><tbody>${PUB.sites.map(s=>`<tr><td><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">added ${dstr(s.since)}</div></td><td>${s.cat}</td><td>${s.verified?'<span class="ok">✓ Verified</span>':'<span class="no">Not verified</span>'}</td><td>${s.adsTxt?'<span class="ok">✓ Found</span>':'<span class="no">Missing</span>'}</td><td>${statusChip(s.status)}</td><td class="n">${s.pvDay?fmtN(s.pvDay*30):'—'}</td><td>${s.status==='verify'||s.status==='adstxt'?`<button class="btn sm" data-act="pub-resume" data-id="${s.id}">Continue setup</button>`:''}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="pub-new-site">${msi('add','s20')}Add a site</button>`})
@@ -2207,9 +2223,9 @@ ACT['pub-block-add'] = () => { const v=$('#blk-d').value.trim(); if(!v) return; 
 
 /* ---------- PUBLISHER: Payments ---------- */
 VIEWS['pub-pay'] = () => { const t=pubTotals(23); const bal=12480+t.rev;
-  return kpis([['Your balance',fmtINRx(bal),'includes this month so far'],['Next payment','21 Oct 2026','for September earnings'],['Payment threshold',fmtINRx(PUB.threshold),'balances below roll over'],['Paid to',PUB.profile.bank,'bank transfer (NEFT)']])
+  return kpis([['Your balance',fmtINRx(bal),'includes this month so far'],['Next payment',`21 ${MY(1)}`,`for ${MON(0)} earnings`],['Payment threshold',fmtINRx(PUB.threshold),'balances below roll over'],['Paid to',PUB.profile.bank,'bank transfer (NEFT)']])
   + panel('Payment history', `<div class="tbl-wrap"><table><thead><tr><th>Month</th><th class="n">Earnings</th><th class="n">TDS</th><th class="n">Invalid traffic deducted</th><th class="n">Paid</th><th>Status</th></tr></thead><tbody>
-    <tr class="total"><td>Sep 2026 (so far)</td><td class="n">${fmtINRx(t.rev)}</td><td class="n">${fmtINRx(t.rev*PUB.profile.tds)}</td><td class="n">—</td><td class="n">${fmtINRx(t.rev*(1-PUB.profile.tds))}</td><td>Estimated · finalised 3 Oct</td></tr>
+    <tr class="total"><td>${MY(0)} (so far)</td><td class="n">${fmtINRx(t.rev)}</td><td class="n">${fmtINRx(t.rev*PUB.profile.tds)}</td><td class="n">—</td><td class="n">${fmtINRx(t.rev*(1-PUB.profile.tds))}</td><td>Estimated · finalised 3 ${MON(1,'short')}</td></tr>
     ${PUB.payouts.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td><span class="pill live">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false})
   + `<div class="note">How it works: earnings are finalised on the 3rd after invalid-traffic checks, TDS is deducted as applicable, and payments above ₹${PUB.threshold.toLocaleString('en-IN')} are sent on the 21st. You receive a monthly statement for your records.</div>`; };
 VIEWS['pub-profile'] = () => { const p=PUB.profile; return panel('Payment profile', `<div class="tbl-wrap"><table><tbody>${[['Legal name',p.legal],['PAN',p.pan],['GSTIN',p.gstin+' <span class="muted">(optional; add to receive GST on your earnings)</span>'],['Bank account',p.bank],['IFSC',p.ifsc],['Address',p.address],['TDS rate',pct(p.tds,0)+' <span class="muted">(as applicable to your entity type)</span>']].map(([k,v])=>`<tr><th style="width:180px">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn" data-act="pub-profile-edit">Edit</button>'})
@@ -2246,10 +2262,10 @@ ACT['q-reject'] = el => { const d=resolveQ(el.dataset.k, false); audit('reviewer
 VIEWS['pub-payouts'] = () => { const rows = [...netLive().map(p=>{ const r=rng(p.id+'pay'); const g=p.pv*2.4*.41*OFFSITE.media.network/1000*p.share; const ivt=g*(r()*.02); return [p.name, 'pub-'+(4812063900+ +p.id.slice(1)), g, ivt, (g-ivt)*.01, r()<.9?'Ready':'Hold: KYC']; }),
     [PUB.name, PUB.id, 38412, 0, 384, 'Ready']];
   const tot = sum(rows.map(r=>r[2]-r[3]-r[4]));
-  return kpis([['Publishers to pay',rows.filter(r=>r[5]==='Ready').length,`${rows.length} with earnings`],['Total payout (Aug)',fmtINRx(tot),'after TDS and IVT'],['Invalid traffic withheld',fmtINRx(sum(rows.map(r=>r[3]))),'returned to advertisers'],['Payout date','21 Sep 2026','bulk NEFT']])
-  + panel('August 2026 payout run', `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>ID</th><th class="n">Gross earnings</th><th class="n">IVT deducted</th><th class="n">TDS</th><th class="n">Net payout</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${r[1]}</td><td class="n">${fmtINRx(r[2])}</td><td class="n">${fmtINRx(r[3])}</td><td class="n">${fmtINRx(r[4])}</td><td class="n"><b style="font-weight:500">${fmtINRx(r[2]-r[3]-r[4])}</b></td><td><span class="pill ${r[5]==='Ready'?'live':'limited'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn pri" data-act="payout-run">Approve payout run</button>'})
+  return kpis([['Publishers to pay',rows.filter(r=>r[5]==='Ready').length,`${rows.length} with earnings`],[`Total payout (${MON(-1,'short')})`,fmtINRx(tot),'after TDS and IVT'],['Invalid traffic withheld',fmtINRx(sum(rows.map(r=>r[3]))),'returned to advertisers'],['Payout date',`21 ${MY(0)}`,'bulk NEFT']])
+  + panel(`${MON(-1)} ${_mo(-1).getFullYear()} payout run`, `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>ID</th><th class="n">Gross earnings</th><th class="n">IVT deducted</th><th class="n">TDS</th><th class="n">Net payout</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${r[1]}</td><td class="n">${fmtINRx(r[2])}</td><td class="n">${fmtINRx(r[3])}</td><td class="n">${fmtINRx(r[4])}</td><td class="n"><b style="font-weight:500">${fmtINRx(r[2]-r[3]-r[4])}</b></td><td><span class="pill ${r[5]==='Ready'?'live':'limited'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn pri" data-act="payout-run">Approve payout run</button>'})
   + `<div class="note">Payouts go through a bulk-payout provider (e.g. RazorpayX) with TDS deducted as applicable and a monthly statement to each publisher. Publishers without verified PAN and bank details are held until KYC completes. Rates and TDS treatment to be confirmed with finance.</div>`; };
-ACT['payout-run'] = () => { audit('finance@torque','Admin','Approved publisher payout run','Aug 2026'); toast('Payout run approved — transfers scheduled for 21 Sep'); };
+ACT['payout-run'] = () => { audit('finance@torque','Admin','Approved publisher payout run',MY(-1)); toast(`Payout run approved — transfers scheduled for 21 ${MON(0,'short')}`); };
 
 render();
 
@@ -2502,9 +2518,9 @@ WIZ_STEPS[0] = d => _w0(d).replace(/<p class="muted"[^>]*>Lead generation[^<]*<\
 /* ---------- 3. Proposal maker (sales) ---------- */
 S.prop = {client:'Apex Motors', brand:'Apex Terrain SUV', contact:'Marketing team', objective:'Product/Model Launch', aud:'pkg:suv', channels:['youtube','meta'], split:{youtube:55,meta:45}, budget:1000000, start:'2027-01-05', end:'2027-02-03', valid:15, note:''};
 S.proposals = [
-  {id:'P-2031', client:'Apex Motors', title:'Apex Terrain SUV — Launch', budget:1000000, status:'Accepted', date:'2026-09-18', by:'Ritika (Sales)'},
-  {id:'P-2036', client:'Voltra Mobility', title:'Voltra E3 — EV conquest', budget:600000, status:'Sent', date:'2026-11-27', by:'Aman (Sales)'},
-  {id:'P-2039', client:'Northstar Finance', title:'Auto loan — Q4 awareness', budget:350000, status:'Draft', date:'2026-12-08', by:'Ritika (Sales)'},
+  {id:'P-2031', client:'Apex Motors', title:'Apex Terrain SUV — Launch', budget:1000000, status:'Accepted', date:sdRecent('2026-09-18'), by:'Ritika (Sales)'},
+  {id:'P-2036', client:'Voltra Mobility', title:'Voltra E3 — EV conquest', budget:600000, status:'Sent', date:sdRecent('2026-11-27'), by:'Aman (Sales)'},
+  {id:'P-2039', client:'Northstar Finance', title:'Auto loan — Q4 awareness', budget:350000, status:'Draft', date:sdRecent('2026-12-08'), by:'Ritika (Sales)'},
 ];
 function propDraft(){ const p=S.prop; const a = audFromKey(p.aud)||PACKAGES[0];
   const d = newDraft({name:p.brand, objective:p.objective, audienceName:a.name, audience:clone(a.aud), channels:p.channels.slice(), split:clone(p.split), budget:+p.budget||0, daily:Math.round((+p.budget||0)/Math.max(1,(new Date(p.end)-new Date(p.start))/DAY+1)), start:p.start, end:p.end, geos:[]});
@@ -2769,7 +2785,7 @@ function transparency(c){ const st=c.stats; const sp=effSplit(c); const pool = M
   return panel('Delivery transparency', `${kpis([['Reach',fmtN(T.reach),`${pct(Math.min(1,T.reach/pool),1)} of ${fmtN(pool)} in cohort`],['Impressions',fmtN(T.imps),''],['Frequency',fx(T.freq),'per person'],['Views',fmtN(T.views),`${pct(T.vtr,1)} view rate`],['CPM',`₹${Math.round(T.cpm)}`,'effective'],['CPV',`₹${T.cpv.toFixed(2)}`,'effective']])}
     <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Channel</th><th>Source</th><th class="n">Impressions</th><th class="n">Reach</th><th class="n">Freq.</th><th class="n">Views</th><th class="n">VTR</th><th class="n">CPM</th><th class="n">CPV</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="ink2">${r.src}</td><td class="n">${fmtN(r.imps)}</td><td class="n">${fmtN(r.reach)}</td><td class="n">${fx(r.freq)}</td><td class="n">${fmtN(r.views)}</td><td class="n">${pct(r.vtr,1)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="n">₹${r.cpv.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>
-    <div class="note" style="margin-top:12px">${msi('database','s20')} Audience source: <b>GA4</b> (${sites}) → shared to Google Ads for YouTube; matched to Meta via hashed contacts. Delivery numbers are pulled daily from Google Ads and Meta, unchanged.</div>`, {sub:'What the client sees'}); }
+    <div class="note" style="margin-top:12px">${msi('database','s20')} Audience source: <b>our GA4 data in BigQuery</b> (${sites}) → sent as a customer list to Google Ads for YouTube and as a Custom Audience to Meta, using hashed contacts of consenting logged-in users. Delivery numbers are pulled daily from Google Ads and Meta, unchanged.</div>`, {sub:'What the client sees'}); }
 const _rep0 = VIEWS.reports;
 VIEWS.reports = () => { const list=myCampaigns(); const c=list.find(x=>x.id===S.rep?.cid)||list[0]; const h=_rep0(); return c ? transparency(c) + h : h; };
 
@@ -2780,7 +2796,7 @@ VIEWS.clientview = () => { const list = CAMPAIGNS.filter(c=>!c.approval||c.appro
   return `<div class="row" style="gap:10px;align-items:center"><span class="muted">Preview as client:</span><select data-bind="cvId" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(advName(x.adv))} — ${esc(x.name)}</option>`).join('')}</select></div>
   <div class="note">${msi('visibility','s20')} <b>Read-only client view.</b> ReachIQ is run by CarDekho; clients see their setup, cohort and reporting, and can't edit, see media cost or other advertisers.</div>
   <div class="grid g2">${panel('Campaign setup', `<div class="funnel">${[['Campaign',esc(c.name)],['Objective',c.objective],['Flight',`${dstr(c.start)} – ${dstr(c.end)}`],['Budget',fmtINRx(c.budget)],['Channels',c.channels.filter(x=>LIVE_CH.includes(x)).map(chTag).join(' ')],['Formats',formats.join(', ')||'—'],['Buying model',c.ytBuy==='CPV'?'YouTube CPV · Meta CPM':'CPM'],['Changes used',`${used} of ${allowed} included`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div>`)}
-  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' people (30–60 day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','GA4 · CarDekho, BikeDekho, ZigWheels'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
+  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' people (60-day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','BigQuery (GA4 data) · CarDekho, BikeDekho; ZigWheels estimated'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
   ${transparency(c)}`; };
 
 /* ---------- navigation + styles ---------- */
@@ -2807,7 +2823,7 @@ ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience
   const row = (ok, icon, title, sub) => `<div class="ga4row"><span class="msi" style="color:${ok?'var(--good)':'var(--warn)'}">${icon}</span><div><b style="font-weight:500">${title}</b><div class="muted" style="font-size:12.5px">${sub}</div></div></div>`;
   return row(g.ready, g.ready?'check_circle':'block', `GA4 audience${g.ready?': '+esc(g.key):' — not used'}`, g.ready ? `Ready · reaches every consented visitor Google recognises, logged in or not (~${fmtN(ga)})` : 'Custom cohorts skip GA4 (limited audience slots per property)')
        + row(true, 'database', 'BigQuery customer list', `Built from the GA4 export, refreshed daily (first fill up to 48 h). Logged-in, consented users only (~${fmtN(bq)} matched)`); };
-CH.youtube.desc = 'Reaches YouTube two ways: a GA4 audience (every consented visitor) for ready cohorts, and a BigQuery customer list (logged-in users, refreshed daily) for any cohort. Runs as Demand Gen: in-stream, Shorts and feeds.';
+CH.youtube.desc = 'Your cohort is sent from BigQuery to Google Ads as a customer list (hashed contacts of consenting logged-in users, refreshed daily). Runs as Demand Gen: in-stream, Shorts and feeds.';
 const _w1bq = WIZ_STEPS[1];
 WIZ_STEPS[1] = d => _w1bq(d).replace(/<b>YouTube<\/b> reaches them through GA4 audiences[^.]*\./, '<b>YouTube</b> reaches them through GA4 audiences (ready cohorts, any consented visitor) and BigQuery customer lists (any cohort, logged-in users with a hashed email or phone).');
 
@@ -2889,11 +2905,14 @@ projection = function(d){ const m = reachModel(d); const q = quoteFor(d);
   return {q, rows, imps:band(m.imps), cpm:[m.cpm*.95, m.cpm*1.05], reach:band(m.reach, m.cohort), views:band(m.views), clicks:[0,0], days:m.days, hasYT:!!m.yt, freq:[m.freq*.95, m.freq*1.05], cpv: m.yt?.cpv?[m.yt.cpv,m.yt.cpv]:null}; };
 
 /* ---- one funnel, same labels everywhere ---- */
+/* How firm each number is: Measured (our BigQuery data) · Estimated (assumed rates) · Model (calculated) */
+const SRC_TAG = {meas:['Measured','q-meas'], est:['Estimated','q-est'], model:['Model','q-model']};
+const srcTag = k => `<span class="srctag s-${k}">${SRC_TAG[k][0]}<span class="gl-i" role="button" tabindex="0" data-gl-term="${SRC_TAG[k][1]}" aria-label="What does ${SRC_TAG[k][0]} mean?"><span class="msi" aria-hidden="true">info</span></span></span>`;
 function funnelHTML(d, m){ const chs = m.rows;
   return `<div class="rfun">
-    <div class="rf-step"><span class="rf-k">1 · CarDekho cohort</span><b>${fmtN(m.cohort)}</b><small>${esc(d.audienceName||'Custom audience')}${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
-    <div class="rf-step"><span class="rf-k">2 · Matched audience</span>${chs.map(r=>`<div class="rf-ch"><span>${CH[r.ch].name}</span><b>${fmtN(r.matched)}</b><small>${pctS(r.matched/Math.max(1,m.cohort))} of cohort</small></div>`).join('')}</div>
-    <div class="rf-step hi"><span class="rf-k">3 · Estimated reach at ${fmtINR(d.budget)}</span><b>${xrng(...band(m.reach, m.cohort))}</b><small>${pctS(m.reach/Math.max(1,m.cohort))} of cohort · ${fx(m.freq)} avg frequency</small></div></div>`; }
+    <div class="rf-step"><span class="rf-k">1 · Cohort</span>${srcTag('meas')}<b>${fmtN(m.cohort)}</b><small>${esc(d.audienceName||'Custom audience')} · CarDekho, BikeDekho, ZigWheels (est.)${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
+    <div class="rf-step"><span class="rf-k">2 · Matched audience</span>${srcTag('est')}${chs.map(r=>`<div class="rf-ch"><span>${CH[r.ch].name}</span><b>${fmtN(r.matched)}</b><small>${pctS(r.matched/Math.max(1,m.cohort))} of cohort</small></div>`).join('')}</div>
+    <div class="rf-step hi"><span class="rf-k">3 · Estimated reach at ${fmtINR(d.budget)}</span>${srcTag('model')}<b>${xrng(...band(m.reach, m.cohort))}</b><small>${pctS(m.reach/Math.max(1,m.cohort))} of cohort · ${fx(m.freq)} avg frequency</small></div></div>`; }
 function warnHTML(d, m){ const out=[];
   if (m.overSupply){ const r=m.rows.filter(x=>x.overSupply); out.push(`<div class="note bad">${r.map(x=>`<b>${CH[x.ch].name}</b> can deliver about <b>${fmtINR(x.maxSpend)}</b> to this audience at your frequency cap (budget ${fmtINR(x.budget)})`).join('; ')}. Lower the budget, widen the audience or cities, or raise the frequency cap. Launch is blocked until this is fixed; only delivered impressions are billed.</div>`); }
   if (m.dailyShort) out.push(`<div class="note warn">Your daily cap of <b>${fmtINRx(d.daily)}</b> × ${m.days} days spends at most <b>${fmtINRx(d.daily*m.days)}</b>, less than the ${fmtINRx(d.budget)} budget. <button class="linkbtn" data-act="fix-daily">Set daily cap to ${fmtINRx(Math.ceil(d.budget/m.days/100)*100)}</button></div>`);
@@ -2961,7 +2980,7 @@ proposalDoc = function(){ const p=S.prop, d=propDraft(), m=reachModel(d), t=tier
     <header class="pp-h"><div><div class="pp-logo"><span class="tq">Torque</span> Ads</div><div class="muted" style="font-size:12px">ReachIQ by CarDekho Group</div></div>
       <div style="text-align:right"><div class="eyebrow">Reach proposal</div><b>${esc(p.client)}</b><div class="muted" style="font-size:12px">${dstr(today)} · valid until ${dstr(vdate.toISOString().slice(0,10))}</div></div></header>
     <h1 class="pp-t">${esc(p.brand)} — ${esc(p.objective)}</h1>
-    <p class="pp-lead">Your CarDekho cohort is <b>${fmtN(m.cohort)}</b> in-market ${esc(d.audienceName.replace(/ Audience$/,''))} shoppers. ${m.rows.map(r=>`<b>${fmtN(r.matched)}</b> are matched on ${CH[r.ch].name}`).join(' and ')}. With ${fmtINRx(d.budget)} over ${m.days} days we estimate reaching <b>${xrng(...band(m.reach, m.cohort))}</b> unique people (${pctS(m.reach/Math.max(1,m.cohort))} of the cohort) at an average frequency of <b>${fx(m.freq)}</b>.</p>
+    <p class="pp-lead">Your cohort across CarDekho, BikeDekho and ZigWheels is <b>${fmtN(m.cohort)}</b> in-market ${esc(d.audienceName.replace(/ Audience$/,''))} shoppers. ${m.rows.map(r=>`<b>${fmtN(r.matched)}</b> are matched on ${CH[r.ch].name}`).join(' and ')}. With ${fmtINRx(d.budget)} over ${m.days} days we estimate reaching <b>${xrng(...band(m.reach, m.cohort))}</b> unique people (${pctS(m.reach/Math.max(1,m.cohort))} of the cohort) at an average frequency of <b>${fx(m.freq)}</b>.</p>
     ${funnelHTML(d,m)}
     <div class="em-grid">${[['Investment',fmtINRx(d.budget)],['Reach',xrng(...band(m.reach,m.cohort))],['Avg. frequency',fx(m.freq)],['Impressions',xrng(...band(m.imps))],...(yt?[['50% view completion',pctS(yt.quart[1])]]:[]),['Cost per person reached','₹'+m.cpp.toFixed(2)],['Avg. CPM','₹'+Math.round(m.cpm)]].map(([l,v])=>`<div class="em"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
     <h3>Media plan</h3><div class="tbl-wrap"><table><thead><tr><th>Channel</th><th>Formats</th><th class="n">Budget</th><th class="n">Reach</th><th class="n">Freq.</th><th class="n">Impr.</th><th class="n">${yt?.cpv?'CPV / CPM':'CPM'}</th></tr></thead><tbody>
@@ -3035,7 +3054,7 @@ const _pdT = propDraft; propDraft = () => { const d = _pdT(); d.temp = S.prop.te
 const _pvT = VIEWS.proposals;
 VIEWS.proposals = () => _pvT().replace('<div><div class="eyebrow" style="margin-bottom:6px">Channels</div>', `<div><div class="eyebrow" style="margin-bottom:6px">Audience temperature</div>${tempSeg('prop.temp', S.prop.temp)}</div><div><div class="eyebrow" style="margin-bottom:6px">Channels</div>`);
 const _funT = funnelHTML;
-funnelHTML = (d, m) => _funT(d, m).replace(/(<span class="rf-k">1 · CarDekho cohort<\/span><b>[^<]*<\/b><small>)/, `$1${(TEMP[d.temp]||TEMP.warm).label} · `);
+funnelHTML = (d, m) => _funT(d, m).replace(/(<span class="rf-k">1 · Cohort<\/span>[^]*?<b>[^<]*<\/b><small>)/, `$1${(TEMP[d.temp]||TEMP.warm).label} · `);
 
 /* ---------- ad sequencing ---------- */
 const SEQ_MAIN = [[120,'2 min film'],[150,'2.5 min film'],[180,'3 min film']];
@@ -3167,7 +3186,8 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 </style>`);
 
 /* ⓘ definitions for intent: builder chips, "Auto Intent — High" package, temperature cards */
-TEMP.hot.size = DIMS.intent_lvl.vals.high[1];      // Hot = high-intent users, measured share (was .22)
+TEMP.hot.size = LIVE_DATA.temp?.hot ?? DIMS.intent_lvl.vals.high[1];   // Hot = high-intent users (14 days) as a share of the 60-day pool
+TEMP.mix.size = LIVE_DATA.temp?.mix ?? TEMP.mix.size;                    // Warm + Cool = 180-day pool ÷ 60-day pool (measured)
 TEMP.hot.desc = 'High-intent users: price, EMI, dealer, compare or lead activity in the last 14 days';
 const TEMP_DEF = { hot: INTENT_DEF.high, warm: 'Warm: everyone who viewed pages in this segment in the last 60 days, all intent levels.',
   mix: 'Warm + Cool: the warm cohort plus lighter or older engagement (61–180 days). Lower price; sold only as this mix.' };
@@ -3227,22 +3247,89 @@ ACT['prop-save'] = () => { if (!S.api) return _saveA(); const p = S.prop, d = pr
 const _shellA = typeof bannerHTML === 'function' ? bannerHTML : null;
 document.head.insertAdjacentHTML('beforeend', `<style>.datasrc{position:fixed;right:14px;bottom:12px;z-index:50;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);box-shadow:var(--e1)}</style>`);
 const _renderA = render; render = function(){ _renderA(); let el = document.querySelector('.datasrc'); if (!el){ el = document.createElement('div'); el.className='datasrc'; document.body.appendChild(el); }
-  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : (typeof LIVE!=='undefined' ? `Sample campaigns · audience sizes from BigQuery (30 days to ${LIVE.asOf})` : 'Demo · sample data'); };
+  el.textContent = S.api ? (S.apiSizes==='bigquery' ? 'Live data · BigQuery' : 'Connected · model estimates') : (typeof LIVE!=='undefined' ? `Sample campaigns · audience sizes from BigQuery (as of ${LIVE.asOf})` : 'Demo · sample data'); };
+
+/* Measurement (replaces "Conversions & tracking"): what a reach product reports, brand lift, verification. */
+VIEWS.tracking = () => { const list = myCampaigns(); const c = list.find(x => x.channels?.includes('youtube')) || list[0];
+  const card = (ic, t, d, src) => `<div class="ms-card"><span class="msi" aria-hidden="true">${ic}</span><b>${t}</b><p>${d}</p><small>${src}</small></div>`;
+  return `<p class="muted" style="margin:0;max-width:80ch">ReachIQ is a reach and awareness product. Every campaign is measured on who saw the ad and how much of it they watched, not on clicks or leads.</p>
+  ${panel('Reported on every campaign', `<div class="ms-grid">
+    ${card('visibility','Reach and frequency','Unique people reached and how often, per channel and combined. Combined reach counts people seen on both YouTube and Meta once.','Google Ads and Meta reach reporting, daily')}
+    ${card('donut_large','Video completion','Share of impressions watched to 25%, 50%, 75% and 100%, by ad length.','Google Ads video quartiles · Meta ThruPlay')}
+    ${card('play_circle','Views and view rate','Views (30 s, or the full ad if shorter) and views ÷ impressions.','Google Ads · Meta')}
+    ${card('person','Cost per person reached','Spend ÷ unique people reached, the easiest way to compare plans.','Calculated by ReachIQ')}
+    ${card('groups','Audience delivered','Ads run only to the cohort\'s customer list, so delivery is on-audience by design. Size and match rate are shown on the report.','ReachIQ · Google Ads · Meta')}
+    ${card('verified','Invalid traffic removed','Platforms filter invalid traffic before billing; we bill exactly what they report.','Google Ads · Meta')}</div>`, {sub:'in Campaign reports'})}
+  <div class="grid g2">
+  ${panel('Brand lift study (YouTube)', `<div class="stack" style="gap:10px"><p style="margin:0">Google surveys people who saw the ad against a control group that didn't, and reports the lift in <b>ad recall</b>, <b>awareness</b> and <b>consideration</b>.</p>
+    <div class="note">Available on request for larger YouTube campaigns. Google sets the minimum spend per study; we confirm eligibility when the proposal is built.</div>
+    ${c ? `<div class="row" style="justify-content:space-between"><span class="muted">Example: ${esc(c.name)}</span><span class="pill">Not requested</span></div>` : ''}</div>`)}
+  ${panel('Independent verification', `<div class="stack" style="gap:10px"><p style="margin:0">Third-party measurement of reach and audience (e.g. Kantar or Comscore) for clients who need an independent number.</p>
+    <div class="note">Planned. Until then, all numbers come directly from Google Ads and Meta, unchanged.</div></div>`)}
+  </div>
+  ${panel('Landing page tagging', `<p style="margin:0">We add UTM tags to the advertiser's landing page link so their own analytics can see visits from the campaign (utm_source = youtube or meta, utm_medium = paid_video). Site visits and conversions belong to the advertiser's analytics; they are not ReachIQ KPIs.</p>`)}`; };
+document.head.insertAdjacentHTML('beforeend', `<style>
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ms-card{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.ms-card .msi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:20px}
+.ms-card b{font-size:14px}.ms-card p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.5}.ms-card small{color:var(--ink-3);font-size:12px}
+</style>`);
+
+/* Ads & creatives: YouTube and Meta video creatives (replaces the old display-banner preview). */
+VIEWS.creatives = () => {
+  const list = myCampaigns(); const cur = list.find(c => c.id === S.crPreview) || list[0];
+  if (!cur) return `<div class="note">No creatives yet. Upload videos in the Creative step of a new campaign.</div>`;
+  const cr = cur.creative || {}, chs = (cur.channels || ['youtube']).filter(ch => LIVE_CH.includes(ch));
+  const st = status(cur), stPill = st === 'sched' ? '<span class="pill">In review</span>' : '<span class="pill live">Approved</span>';
+  const len = cur.ytLen || 15;
+  const rows = [
+    ...(chs.includes('youtube') ? [['youtube', `Skippable in-stream · ${len} s`, '16:9 · 1920×1080'], ['youtube', 'Shorts', '9:16 · 1080×1920 · auto-crop needs your sign-off'], ['youtube', 'In-feed', 'Thumbnail 16:9 + headline']] : []),
+    ...(chs.includes('meta') ? [['meta', 'Facebook & Instagram feed', '4:5 or 1:1 · up to 60 s'], ['meta', 'Reels & Stories', '9:16 · 1080×1920']] : [])];
+  const frame = (ratio, cls) => `<div class="cv-frame ${cls}" style="--bg:${cr.c1 || '#1B2B3A'};--ac:${cr.c2 || '#2457D6'}"><div class="cv-video"><span class="msi" aria-hidden="true">play_circle</span>
+      <div class="cv-copy"><b>${esc(cr.headline || cur.name)}</b><small>${esc(cr.sub || '')}</small></div></div>
+      <div class="cv-bar"><span>${esc(cur.name.split(' — ')[0])} · Sponsored</span><span class="cv-cta">${esc(cr.cta || 'Learn more')}</span></div><span class="cv-r">${ratio}</span></div>`;
+  return `<div class="grid g-side">${panel('Preview: ' + esc(cur.name), `<div class="cv-wrap">${frame('16:9 · YouTube in-stream', 'wide')}${frame('9:16 · Shorts / Reels', 'tall')}</div>
+      <p class="muted" style="margin:10px 0 0;font-size:12.5px">Illustrative layout. Platforms render the final ad around your video; the call to action opens the advertiser's landing page.</p>`, {sub: 'YouTube and Meta'})}
+    ${panel('Creative library', `<div class="stack">${list.map(c => `<button class="opt" data-act="set" data-path="crPreview" data-val="${c.id}" aria-pressed="${c.id === cur.id}"><div class="row" style="justify-content:space-between"><b>${esc(c.creative?.headline || c.name)}</b>${(c.channels||[]).filter(x=>LIVE_CH.includes(x)).map(x=>chBadge(x,1)).join('')}</div><span class="muted" style="font-size:12.5px">${esc(c.name)}</span></button>`).join('')}</div>`)}</div>
+    ${panel('Assets in this campaign', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th>Placement</th><th>Spec</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(([ch, p, sp]) => `<tr><td>${chTag(ch)}</td><td>${p}</td><td class="ink2" style="font-size:12.5px">${sp}</td><td>${stPill}</td></tr>`).join('')}</tbody></table></div>
+      <div class="body" style="padding-top:8px"><p class="muted" style="margin:0;font-size:12.5px">Landing page: <span class="mono">${esc(cr.url || '—')}</span> · CTA: ${esc(cr.cta || 'Learn more')} · Creative and landing page are the advertiser's own.</p></div>`, {pad: false})}`;
+};
+document.head.insertAdjacentHTML('beforeend', `<style>
+.cv-wrap{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.cv-frame{position:relative;border-radius:14px;overflow:hidden;background:#0F1218;color:#fff;box-shadow:var(--e1)}
+.cv-frame.wide{width:min(420px,100%)}.cv-frame.tall{width:150px}
+.cv-video{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg),var(--ac))}
+.cv-frame.wide .cv-video{aspect-ratio:16/9}.cv-frame.tall .cv-video{aspect-ratio:9/16}
+.cv-video>.msi{font-size:48px;opacity:.9}
+.cv-copy{position:absolute;left:12px;right:12px;bottom:10px;display:grid;gap:2px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.cv-copy b{font-size:15px;line-height:1.25}.cv-frame.tall .cv-copy b{font-size:12.5px}.cv-copy small{font-size:11.5px;opacity:.9}
+.cv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#171B23;font-size:11.5px;color:#C9CED8}
+.cv-cta{background:#fff;color:#0F1218;border-radius:999px;padding:3px 10px;font-weight:600;white-space:nowrap}
+.cv-frame.tall .cv-bar{flex-direction:column;align-items:flex-start}
+.cv-r{position:absolute;top:8px;left:8px;font-size:10.5px;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px}
+</style>`);
 
 /* Demo honesty: campaigns, spend and delivery are sample data until the first real campaign runs.
    Audience sizes and forecasts are live (BigQuery). Reach-led reporting: no click / conversion tips. */
 const SAMPLE_NOTE = () => `<div class="samplebar" role="note"><span class="msi" aria-hidden="true">science</span>
   <span><b>Sample campaigns · demo account.</b> Campaigns, spend and delivery numbers here are illustrative; nothing has run yet.
-  Audience sizes and forecasts use real BigQuery data (30 days to ${LIVE.asOf}).</span></div>`;
-['campaigns', 'reports'].forEach(v => { const f = VIEWS[v]; VIEWS[v] = (...a) => {
+  Audience sizes and forecasts use our real BigQuery data (as of ${LIVE.asOf}).</span></div>`;
+const LATER_NOTE = () => `<div class="samplebar later" role="note"><span class="msi" aria-hidden="true">schedule</span>
+  <span><b>Later phase · preview.</b> Ads on our own sites and the publisher network are not live yet; ReachIQ runs on YouTube and Meta today. Numbers on this screen are sample data.</span></div>`;
+const SAMPLE_VIEWS = ['campaigns','reports','creatives','offsite','billing','delivery','advertisers','proposals','clientview','approvals'];
+const LATER_VIEWS = ['overview','inventory','inv-admin','adserver','network','network-adv','pub-home','pub-reports','pub-sites','pub-add','pub-units','pub-blocking','pub-pay','pub-profile','pub-policy','pub-queue','pub-payouts'];
+const wrapNote = (views, note) => views.forEach(v => { const f = VIEWS[v]; if (!f) return; VIEWS[v] = (...a) => {
   let h = f(...a);
   if (v === 'reports') h = h.replace(/<section class="panel"><header><h2>Optimisation suggestions<\/h2>[^]*?<\/section>/, '');
-  return S.api ? h : SAMPLE_NOTE() + h; }; });
+  return S.api && note === SAMPLE_NOTE ? h : note() + h; }; });
+wrapNote(SAMPLE_VIEWS, SAMPLE_NOTE); wrapNote(LATER_VIEWS, LATER_NOTE);
 document.head.insertAdjacentHTML('beforeend', `<style>
 .samplebar{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px dashed var(--line-2,#c9c9c9);border-radius:10px;background:var(--hover);color:var(--ink-2);font-size:13px;line-height:1.45;margin-bottom:14px}
 .panel:has(> .tbar + .selbar){position:relative}
 .tbar + .selbar{position:absolute;top:0;left:0;right:0;height:var(--tbar-h,65px);box-sizing:border-box;z-index:3;margin:0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;display:flex;align-items:center;animation:selIn .15s ease}
 @keyframes selIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.samplebar.later{border-color:#E8C77A;background:#FDF6E7}.samplebar.later .msi{color:#8A5300}
 .samplebar .msi{font-size:20px;color:var(--ink-3)}.samplebar b{color:var(--ink)}
 </style>`);
 
@@ -3638,6 +3725,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .pcard .pc-h .msi{color:var(--accent)!important}
 .btn.pri{box-shadow:none!important}
 /* Numbers: Inter with tabular figures; units (%, ₹, ×) set a step smaller so the digits lead */
+.srctag{display:inline-flex;align-items:center;gap:1px;margin-left:8px;padding:1px 2px 1px 8px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:none;vertical-align:1px}
+.rf-step .srctag,.srctag{justify-self:start;align-self:start;width:max-content;max-width:max-content}
+.srctag .gl-i{width:16px;height:16px;margin-left:1px}.srctag .gl-i .msi{font-size:13px}
+.s-meas{background:#E3F3E9;color:#17683F}.s-est{background:#FDF1DC;color:#8A5300}.s-model{background:#EAF0FD;color:#1B44AA}
 :root{--num:"Inter","Roboto",Arial,sans-serif}
 .kpi .v,.em b,.big,.rf-step b,.num{font-family:var(--num)!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.4px}
 .kpi .v{font-weight:600!important;font-size:28px!important}
@@ -3700,6 +3791,10 @@ const GLOSSARY = [
   {k:'package', t:'Audience package', m:/\baudience packages?\b/i, d:()=>`Ready-made audiences (e.g. SUV, Luxury, EV) with a known size and price. Build custom if you need a specific combination.`},
   {k:'dedupe', t:'De-duplicated', m:/\bde-?duplicat(ed|ion)\b|\bunique people\b/i, d:()=>`People reached on both YouTube and Meta are counted once, so combined reach is less than the two added together.`},
 ];
+GLOSSARY.push(
+  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Device IDs are converted to people (0.70 per device for 60 days). ZigWheels is still an estimate until its data is in BigQuery.`},
+  {k:'q-est', t:'Estimated', m:/(?!)/, d:()=>`Based on assumed rates, not yet measured: share of the cohort who consented to personalised ads, share we can identify (logged in, with email or phone), and YouTube / Meta match rates. Becomes measured once hashed contacts are connected and the platforms report match rates.`},
+  {k:'q-model', t:'Model', m:/(?!)/, d:()=>`Calculated from your budget, CPM, flight, frequency cap and creative length, using a reach curve and platform supply based on typical YouTube / Meta delivery. It will be calibrated with real delivery after the first ReachIQ campaign.`});
 const GL = Object.fromEntries(GLOSSARY.map(g=>[g.k,g]));
 
 /* ---- auto ⓘ on labels ---- */
@@ -3752,6 +3847,7 @@ const GL_META = { cohort:['audience','groups'], matched:['audience','join_inner'
   cpm:['pricing','payments'], cpv:['pricing','smart_display'], mov:['pricing','savings'], change:['pricing','edit_calendar'], festive:['pricing','celebration'],
   floor:['pricing','vertical_align_bottom'], cpmlock:['pricing','lock'], approval:['pricing','approval'], gm:['pricing','account_balance'],
   skippable:['formats','skip_next'], nonskip:['formats','timer_off'], bumper:['formats','timer'], shorts:['formats','smartphone'], seq:['formats','movie'],
+  'q-meas':['data','fact_check'], 'q-est':['data','rule'], 'q-model':['data','functions'],
   consent:['data','verified_user'], matchrate:['data','percent'], source:['data','database'] };
 const helpBtn = document.createElement('button'); helpBtn.className='gl-btn'; helpBtn.setAttribute('aria-label','Help: definitions (press ?)');
 helpBtn.innerHTML = '<span class="msi" aria-hidden="true">help</span><span>Help</span>'; helpBtn.onclick = () => openHelp(); document.body.appendChild(helpBtn);

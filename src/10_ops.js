@@ -51,9 +51,9 @@ WIZ_STEPS[0] = d => _w0(d).replace(/<p class="muted"[^>]*>Lead generation[^<]*<\
 /* ---------- 3. Proposal maker (sales) ---------- */
 S.prop = {client:'Apex Motors', brand:'Apex Terrain SUV', contact:'Marketing team', objective:'Product/Model Launch', aud:'pkg:suv', channels:['youtube','meta'], split:{youtube:55,meta:45}, budget:1000000, start:'2027-01-05', end:'2027-02-03', valid:15, note:''};
 S.proposals = [
-  {id:'P-2031', client:'Apex Motors', title:'Apex Terrain SUV — Launch', budget:1000000, status:'Accepted', date:'2026-09-18', by:'Ritika (Sales)'},
-  {id:'P-2036', client:'Voltra Mobility', title:'Voltra E3 — EV conquest', budget:600000, status:'Sent', date:'2026-11-27', by:'Aman (Sales)'},
-  {id:'P-2039', client:'Northstar Finance', title:'Auto loan — Q4 awareness', budget:350000, status:'Draft', date:'2026-12-08', by:'Ritika (Sales)'},
+  {id:'P-2031', client:'Apex Motors', title:'Apex Terrain SUV — Launch', budget:1000000, status:'Accepted', date:sdRecent('2026-09-18'), by:'Ritika (Sales)'},
+  {id:'P-2036', client:'Voltra Mobility', title:'Voltra E3 — EV conquest', budget:600000, status:'Sent', date:sdRecent('2026-11-27'), by:'Aman (Sales)'},
+  {id:'P-2039', client:'Northstar Finance', title:'Auto loan — Q4 awareness', budget:350000, status:'Draft', date:sdRecent('2026-12-08'), by:'Ritika (Sales)'},
 ];
 function propDraft(){ const p=S.prop; const a = audFromKey(p.aud)||PACKAGES[0];
   const d = newDraft({name:p.brand, objective:p.objective, audienceName:a.name, audience:clone(a.aud), channels:p.channels.slice(), split:clone(p.split), budget:+p.budget||0, daily:Math.round((+p.budget||0)/Math.max(1,(new Date(p.end)-new Date(p.start))/DAY+1)), start:p.start, end:p.end, geos:[]});

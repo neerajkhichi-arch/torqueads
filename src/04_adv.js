@@ -166,8 +166,8 @@ ACT['edit-aud'] = el => { const x=AUDIENCES.find(a=>a.id===el.dataset.id); S.aud
 /* ---- Packages ---- */
 VIEWS.packages = () => `<p class="muted" style="margin:0;max-width:70ch">Ready-made cohorts you can buy directly. Prices are rate-card CPMs; audience size is 30-day de-duplicated users across the package's websites.</p>
   <div class="grid g3">${PACKAGES.map(p=>{ const e=estimateAudience(p.aud,p.sites); const imps = e.users*sum(p.sites.map(s=>SITES[s].pv*2.6))/sum(p.sites.map(s=>SITES[s].uv));
-    return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">₹${p.cpm} CPM</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
-     <div class="meta"><span>${fmtN(e.users)} users</span><span>${fmtN(imps)} impr./month</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
+    return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">${(q=>`₹${q.cpm.meta}–${q.cpm.youtube} CPM`)(priceQuote(p.aud,[]))}</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
+     <div class="meta"><span>${fmtN(e.users)} in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
 ACT['use-pkg'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); S.draft=newDraft({sites:p.sites.slice(), audienceName:p.name, audience:clone(p.aud), bid:p.cpm, pageTypes:[]}); S.wiz=2; go('create'); };
 
 /* ---- Inventory & forecasting (advertiser) ---- */
@@ -220,11 +220,11 @@ VIEWS.creatives = () => {
 const BREAKDOWNS = {
   price:['Price segment', c=>{ const bike=c.sites.every(s=>!SITES[s].car); const d=bike?'price_bike':'price_car'; const r=(c.audience.groups.flatMap(g=>g.rules).find(r=>r.dim===d)?.vals)||Object.keys(DIMS[d].vals); return r.map(v=>[dimLabel(d,v), DIMS[d].vals[v][1]]); }],
   category:['Vehicle category', c=>{ const bike=c.sites.every(s=>!SITES[s].car); const d=bike?'body_bike':'body_car'; return Object.entries(DIMS[d].vals).map(([k,[l,s]])=>[l,s]); }],
-  site:['Website', c=>c.sites.map(s=>[SITES[s].name, SITES[s].pv])],
-  device:['Device', c=>c.devices.map(d=>[d==='mobile'?'Mobile':'Desktop', d==='mobile'?.78:.22])],
+  site:['Channel', c=>{ const sp = typeof effSplit==='function' ? effSplit(c) : {}; return (c.channels||['youtube']).filter(ch=>CH[ch]).map(ch=>[CH[ch].name, sp[ch] || 1]); }],
+  device:['Device (platform-reported)', c=>c.devices.map(d=>[d==='mobile'?'Mobile':'Desktop', d==='mobile'?.78:.22])],
   geo:['Geography', c=>(c.geos.length?c.geos:GEOS).map(g=>[g, GEO_SHARE[GEOS.indexOf(g)]])],
-  visitor:['New vs returning', c=>[['New visitors',.59],['Returning visitors',.41]]],
-  cohort:['Audience cohort', c=>[['High intent',.18],['Medium intent',.35],['Low intent',.47]]],
+  visitor:['New vs returning', c=>[['New visitors',DIMS.visitor.vals.new[1]],['Returning visitors',DIMS.visitor.vals.repeat[1]]]],
+  cohort:['Intent level', c=>['high','medium','low'].map(k=>[DIMS.intent_lvl.vals[k][0], DIMS.intent_lvl.vals[k][1]])],
 };
 function breakdown(c, key){
   const r=rng(c.id+key); const parts=BREAKDOWNS[key][1](c); const tw=sum(parts.map(p=>p[1]));
@@ -283,8 +283,8 @@ ACT['add-conv'] = () => { const n=$('#ce-name').value.trim(); if(!n){ toast('Nam
 /* ---- Billing ---- */
 VIEWS.billing = () => { const a=ADVERTISERS.find(x=>x.id===S.advId); const list=myCampaigns(); const spend=sum(list.map(c=>c.stats.spend));
   const byModel = ['CPM','CPC','CPL','Sponsorship'].map(m=>[m==='CPL'?'CPA / lead':m, sum(list.filter(c=>c.model===m).map(c=>c.stats.spend))]).filter(r=>r[1]>0);
-  const r=rng(a.id+'inv'); const inv=['Aug 2026','Jul 2026','Jun 2026','May 2026'].map((m,i)=>[`INV-${a.id.toUpperCase()}-${2608-i}`, m, Math.round(spend*(.6+r()*.5)), i===0?'Due 30 Sep':'Paid']);
-  return kpis([['Prepaid balance',fmtINR(a.wallet),'auto-debits daily'],['Credit line',fmtINR(a.credit),'net-30 terms'],['September spend',fmtINR(spend),`${list.length} campaigns`],['GST (18%)',fmtINR(spend*.18),'added to invoice']])
+  const r=rng(a.id+'inv'); const inv=[MY(-1),MY(-2),MY(-3),MY(-4)].map((m,i)=>[`INV-${a.id.toUpperCase()}-${2608-i}`, m, Math.round(spend*(.6+r()*.5)), i===0?`Due ${MEND(0)}`:'Paid']);
+  return kpis([['Prepaid balance',fmtINR(a.wallet),'auto-debits daily'],['Credit line',fmtINR(a.credit),'net-30 terms'],[`${MON(0)} spend`,fmtINR(spend),`${list.length} campaigns`],['GST (18%)',fmtINR(spend*.18),'added to invoice']])
    + `<div class="grid g2">${panel('Spend by commercial model', byModel.length?hbars(byModel,{fmt:fmtINR}):'<span class="muted">No spend yet</span>')}
      ${panel('Invoices', `<div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th>Period</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>${inv.map(([n,m,v,s])=>`<tr><td class="mono">${n}</td><td>${m}</td><td class="n">${fmtINR(v)}</td><td><span class="pill ${s==='Paid'?'live':'limited'}">${s}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false})}</div>
-   <div class="note">Billing is on delivered, verified units: impressions (CPM) counted when 50% of the ad is in view for 1 second, clicks after invalid-traffic filtering, leads after de-duplication.</div>`; };
+   <div class="note">Billing is on delivered units as reported by Google Ads and Meta: impressions on CPM, or views on CPV (YouTube skippable in-stream), after the platforms' invalid-traffic filtering. Rates are locked when the proposal is approved.</div>`; };

@@ -31,21 +31,21 @@ const PUB = {
   id:'pub-4812063917', name:'Desi Road Trips Media', share:.70, threshold:1000, currency:'INR',
   profile:{ legal:'Desi Road Trips Media LLP', pan:'•••••4812F', gstin:'27•••••••••1Z5', bank:'HDFC Bank ••••4821', ifsc:'HDFC0000•••', tds:.01, address:'Pune, Maharashtra', complete:true },
   sites:[
-    {id:'s1', domain:'desiroadtrips.example', cat:'Travel', status:'ready',  verified:true,  adsTxt:true,  pvDay:86000, since:'2026-07-04', scan:{traffic:94,content:91,policy:100,ivt:1.8,safety:95}},
-    {id:'s2', domain:'roadtripreels.example', cat:'Auto',   status:'review', verified:true,  adsTxt:true,  pvDay:21000, since:'2026-09-19', scan:{traffic:81,content:74,policy:96,ivt:3.9,safety:92}},
-    {id:'s3', domain:'highwaydhabas.example', cat:'Lifestyle', status:'verify', verified:false, adsTxt:false, pvDay:0, since:'2026-09-23', scan:null},
+    {id:'s1', domain:'desiroadtrips.example', cat:'Travel', status:'ready',  verified:true,  adsTxt:true,  pvDay:86000, since:sd('2026-07-04'), scan:{traffic:94,content:91,policy:100,ivt:1.8,safety:95}},
+    {id:'s2', domain:'roadtripreels.example', cat:'Auto',   status:'review', verified:true,  adsTxt:true,  pvDay:21000, since:sd('2026-09-19'), scan:{traffic:81,content:74,policy:96,ivt:3.9,safety:92}},
+    {id:'s3', domain:'highwaydhabas.example', cat:'Lifestyle', status:'verify', verified:false, adsTxt:false, pvDay:0, since:sd('2026-09-23'), scan:null},
   ],
   units:[
-    {id:'tq-u-1001', name:'Auto ads (whole site)', site:'s1', fmt:'auto', size:'Automatic', created:'2026-07-06'},
-    {id:'tq-u-1002', name:'In-article 1', site:'s1', fmt:'in-article', size:'Responsive', created:'2026-07-06'},
-    {id:'tq-u-1003', name:'Sidebar MPU', site:'s1', fmt:'display', size:'300x250', created:'2026-07-10'},
-    {id:'tq-u-1004', name:'Mobile sticky', site:'s1', fmt:'sticky', size:'320x50', created:'2026-08-02'},
+    {id:'tq-u-1001', name:'Auto ads (whole site)', site:'s1', fmt:'auto', size:'Automatic', created:sd('2026-07-06')},
+    {id:'tq-u-1002', name:'In-article 1', site:'s1', fmt:'in-article', size:'Responsive', created:sd('2026-07-06')},
+    {id:'tq-u-1003', name:'Sidebar MPU', site:'s1', fmt:'display', size:'300x250', created:sd('2026-07-10')},
+    {id:'tq-u-1004', name:'Mobile sticky', site:'s1', fmt:'sticky', size:'320x50', created:sd('2026-08-02')},
   ],
   blocks:{ cats:['Alcohol','Gambling','Dating'], advertisers:['competitor-travel.example'] },
-  payouts:[['Aug 2026','₹38,412','₹384','₹0','₹38,028','Paid · 21 Sep'],['Jul 2026','₹22,960','₹230','₹412','₹22,318','Paid · 21 Aug']],
+  payouts:[[MY(-1),'₹38,412','₹384','₹0','₹38,028',`Paid · 21 ${MON(0,'short')}`],[MY(-2),'₹22,960','₹230','₹412','₹22,318',`Paid · 21 ${MON(-1,'short')}`]],
   issues:[
-    {site:'s2', sev:'action', title:'Pages with little content', detail:'3 pages on roadtripreels.example are mostly video embeds with under 100 words. Ads are limited on those pages until content is added.', status:'Ad serving limited', since:'2026-09-21'},
-    {site:'s1', sev:'ok', title:'Invalid clicks from one referrer', detail:'A traffic spike from a paid-traffic source was filtered; ₹412 withheld from July earnings.', status:'Resolved', since:'2026-08-03'},
+    {site:'s2', sev:'action', title:'Pages with little content', detail:'3 pages on roadtripreels.example are mostly video embeds with under 100 words. Ads are limited on those pages until content is added.', status:'Ad serving limited', since:sd('2026-09-21')},
+    {site:'s1', sev:'ok', title:'Invalid clicks from one referrer', detail:'A traffic spike from a paid-traffic source was filtered; ₹412 withheld from July earnings.', status:'Resolved', since:sd('2026-08-03')},
   ],
 };
 const siteById = id => PUB.sites.find(s=>s.id===id);
@@ -85,7 +85,7 @@ function pubBannerHTML(){ const key='pub'; if (S.bannerOff[key]) return '';
 ACT['pub-dismiss'] = () => { S.bannerOff.pub=true; render(); };
 const _rp = renderPops;
 renderPops = function(){ _rp(); if (S.pop==='notif' && S.console==='pub'){ $('#pop-notif').innerHTML = `<div class="pop"><div class="ph">Notifications</div>${[
-  ['task_alt','Payment sent','₹38,028 for August reached HDFC ••••4821.','pub-pay'],
+  ['task_alt','Payment sent',`₹38,028 for ${MON(-1)} reached HDFC ••••4821.`,'pub-pay'],
   ['hourglass_top','roadtripreels.example is in review','Usually 2–3 days. We\'ll email you when it\'s done.','pub-sites'],
   ['warning','Ad serving limited on 3 pages','Add more original content to restore full ad serving.','pub-policy']].map(([ic,t,d,v])=>`<button class="pi" data-act="go" data-v="${v}">${msi(ic)}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`; } };
 if (S.pop==null) S.pop=null;
@@ -97,7 +97,7 @@ VIEWS['pub-home'] = () => {
   const r = rng('pubdays'); const labels=[], rev=[]; for (let i=1;i<=23;i++){ const dt=new Date(2026,8,i); labels.push(dstr(dt)); rev.push(t.rev/23*(0.85+i/23*.25+(r()-.5)*.2)*(dt.getDay()%6===0?1.15:1)); }
   const bal = 12480 + t.rev;
   return kpis([['Estimated earnings today',fmtINRx(today.rev*.52),'so far, updates hourly'],['This month',fmtINRx(t.rev),`${pct(PUB.share,0)} revenue share`],['Page views',fmtN(t.pv),'this month, ready sites'],['Page RPM','₹'+t.rpm.toFixed(1),'earnings per 1,000 page views'],['Fill rate',pct(t.fill,0),'ad requests filled'],['Balance',fmtINRx(bal),`paid on the 21st · min ₹${PUB.threshold.toLocaleString('en-IN')}`]])
-  + `<div class="grid g-side">${panel('Earnings — September', lineChart('ch-pub',labels,[{name:'Earnings',color:'var(--c1)',vals:rev,area:true}],{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}), {sub:'hover for values'})}
+  + `<div class="grid g-side">${panel(`Earnings — ${MON(0)}`, lineChart('ch-pub',labels,[{name:'Earnings',color:'var(--c1)',vals:rev,area:true}],{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}), {sub:'hover for values'})}
      ${panel('Your sites', `<div class="stack" style="gap:12px">${PUB.sites.map(s=>`<div class="row" style="justify-content:space-between"><span><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">${s.cat}${s.pvDay?` · ${fmtN(s.pvDay*30)} page views/month`:''}</div></span>${statusChip(s.status)}</div>`).join('')}<div><button class="btn" data-act="pub-new-site">${msi('add','s20')}Add a site</button></div></div>`)}</div>
   ${panel('Top ad units this month', pubUnitTable(), {pad:false, actions:'<button class="btn sm" data-act="go" data-v="pub-units">Manage ad units</button>'})}
   <div class="note">Ads come from Torque advertisers (auto brands, EV makers, banks, insurers) who target readers by interest and context. You earn ${pct(PUB.share,0)} of what advertisers pay for ads on your pages.</div>`;
@@ -109,7 +109,7 @@ ACT['pub-new-site'] = () => { S.pub.add={step:0, domain:'', cat:'Auto', pv:'', m
 VIEWS['pub-reports'] = () => { const dim=S.pub.repDim;
   const rows = dim==='unit' ? PUB.units.map(u=>[u.name, unitStats(u)]) : dim==='site' ? PUB.sites.map(s=>[s.domain, PUB.units.filter(u=>u.site===s.id).map(unitStats).reduce((a,b)=>({imps:a.imps+b.imps,clicks:a.clicks+b.clicks,rev:a.rev+b.rev,req:(a.req||0)+(b.req||0)}),{imps:0,clicks:0,rev:0,req:0})])
     : [['Mobile',.79],['Desktop',.21]].map(([l,w])=>{ const t=pubTotals(); return [l,{imps:t.imps*w, clicks:t.clicks*w*(l==='Mobile'?.9:1.35), rev:t.rev*w*(l==='Mobile'?.92:1.3)}]; });
-  return `<div class="row">${seg('pub.repDim',[['unit','By ad unit'],['site','By site'],['device','By device']],dim)}</div>` + panel('September to date', `<div class="tbl-wrap"><table><thead><tr><th>${{unit:'Ad unit',site:'Site',device:'Device'}[dim]}</th><th class="n m">Impressions</th><th class="n m">Clicks</th><th class="n m">CTR</th><th class="n m">Impression RPM</th><th class="n m">Earnings</th></tr></thead><tbody>${rows.map(([l,x])=>`<tr><td>${esc(l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${x.imps?pct(x.clicks/x.imps,2):'—'}</td><td class="n">${x.imps?'₹'+(x.rev/x.imps*1000).toFixed(1):'—'}</td><td class="n">${fmtINRx(x.rev)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'earnings are estimated until month end, after invalid-traffic checks'}); };
+  return `<div class="row">${seg('pub.repDim',[['unit','By ad unit'],['site','By site'],['device','By device']],dim)}</div>` + panel(`${MON(0)} to date`, `<div class="tbl-wrap"><table><thead><tr><th>${{unit:'Ad unit',site:'Site',device:'Device'}[dim]}</th><th class="n m">Impressions</th><th class="n m">Clicks</th><th class="n m">CTR</th><th class="n m">Impression RPM</th><th class="n m">Earnings</th></tr></thead><tbody>${rows.map(([l,x])=>`<tr><td>${esc(l)}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${x.imps?pct(x.clicks/x.imps,2):'—'}</td><td class="n">${x.imps?'₹'+(x.rev/x.imps*1000).toFixed(1):'—'}</td><td class="n">${fmtINRx(x.rev)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'earnings are estimated until month end, after invalid-traffic checks'}); };
 
 /* ---------- PUBLISHER: Sites ---------- */
 VIEWS['pub-sites'] = () => panel('Sites', `<div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Category</th><th>Ownership</th><th>ads.txt</th><th>Status</th><th class="n">Page views / month</th><th></th></tr></thead><tbody>${PUB.sites.map(s=>`<tr><td><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">added ${dstr(s.since)}</div></td><td>${s.cat}</td><td>${s.verified?'<span class="ok">✓ Verified</span>':'<span class="no">Not verified</span>'}</td><td>${s.adsTxt?'<span class="ok">✓ Found</span>':'<span class="no">Missing</span>'}</td><td>${statusChip(s.status)}</td><td class="n">${s.pvDay?fmtN(s.pvDay*30):'—'}</td><td>${s.status==='verify'||s.status==='adstxt'?`<button class="btn sm" data-act="pub-resume" data-id="${s.id}">Continue setup</button>`:''}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="pub-new-site">${msi('add','s20')}Add a site</button>`})
@@ -169,9 +169,9 @@ ACT['pub-block-add'] = () => { const v=$('#blk-d').value.trim(); if(!v) return; 
 
 /* ---------- PUBLISHER: Payments ---------- */
 VIEWS['pub-pay'] = () => { const t=pubTotals(23); const bal=12480+t.rev;
-  return kpis([['Your balance',fmtINRx(bal),'includes this month so far'],['Next payment','21 Oct 2026','for September earnings'],['Payment threshold',fmtINRx(PUB.threshold),'balances below roll over'],['Paid to',PUB.profile.bank,'bank transfer (NEFT)']])
+  return kpis([['Your balance',fmtINRx(bal),'includes this month so far'],['Next payment',`21 ${MY(1)}`,`for ${MON(0)} earnings`],['Payment threshold',fmtINRx(PUB.threshold),'balances below roll over'],['Paid to',PUB.profile.bank,'bank transfer (NEFT)']])
   + panel('Payment history', `<div class="tbl-wrap"><table><thead><tr><th>Month</th><th class="n">Earnings</th><th class="n">TDS</th><th class="n">Invalid traffic deducted</th><th class="n">Paid</th><th>Status</th></tr></thead><tbody>
-    <tr class="total"><td>Sep 2026 (so far)</td><td class="n">${fmtINRx(t.rev)}</td><td class="n">${fmtINRx(t.rev*PUB.profile.tds)}</td><td class="n">—</td><td class="n">${fmtINRx(t.rev*(1-PUB.profile.tds))}</td><td>Estimated · finalised 3 Oct</td></tr>
+    <tr class="total"><td>${MY(0)} (so far)</td><td class="n">${fmtINRx(t.rev)}</td><td class="n">${fmtINRx(t.rev*PUB.profile.tds)}</td><td class="n">—</td><td class="n">${fmtINRx(t.rev*(1-PUB.profile.tds))}</td><td>Estimated · finalised 3 ${MON(1,'short')}</td></tr>
     ${PUB.payouts.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td><span class="pill live">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false})
   + `<div class="note">How it works: earnings are finalised on the 3rd after invalid-traffic checks, TDS is deducted as applicable, and payments above ₹${PUB.threshold.toLocaleString('en-IN')} are sent on the 21st. You receive a monthly statement for your records.</div>`; };
 VIEWS['pub-profile'] = () => { const p=PUB.profile; return panel('Payment profile', `<div class="tbl-wrap"><table><tbody>${[['Legal name',p.legal],['PAN',p.pan],['GSTIN',p.gstin+' <span class="muted">(optional; add to receive GST on your earnings)</span>'],['Bank account',p.bank],['IFSC',p.ifsc],['Address',p.address],['TDS rate',pct(p.tds,0)+' <span class="muted">(as applicable to your entity type)</span>']].map(([k,v])=>`<tr><th style="width:180px">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn" data-act="pub-profile-edit">Edit</button>'})
@@ -208,9 +208,9 @@ ACT['q-reject'] = el => { const d=resolveQ(el.dataset.k, false); audit('reviewer
 VIEWS['pub-payouts'] = () => { const rows = [...netLive().map(p=>{ const r=rng(p.id+'pay'); const g=p.pv*2.4*.41*OFFSITE.media.network/1000*p.share; const ivt=g*(r()*.02); return [p.name, 'pub-'+(4812063900+ +p.id.slice(1)), g, ivt, (g-ivt)*.01, r()<.9?'Ready':'Hold: KYC']; }),
     [PUB.name, PUB.id, 38412, 0, 384, 'Ready']];
   const tot = sum(rows.map(r=>r[2]-r[3]-r[4]));
-  return kpis([['Publishers to pay',rows.filter(r=>r[5]==='Ready').length,`${rows.length} with earnings`],['Total payout (Aug)',fmtINRx(tot),'after TDS and IVT'],['Invalid traffic withheld',fmtINRx(sum(rows.map(r=>r[3]))),'returned to advertisers'],['Payout date','21 Sep 2026','bulk NEFT']])
-  + panel('August 2026 payout run', `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>ID</th><th class="n">Gross earnings</th><th class="n">IVT deducted</th><th class="n">TDS</th><th class="n">Net payout</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${r[1]}</td><td class="n">${fmtINRx(r[2])}</td><td class="n">${fmtINRx(r[3])}</td><td class="n">${fmtINRx(r[4])}</td><td class="n"><b style="font-weight:500">${fmtINRx(r[2]-r[3]-r[4])}</b></td><td><span class="pill ${r[5]==='Ready'?'live':'limited'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn pri" data-act="payout-run">Approve payout run</button>'})
+  return kpis([['Publishers to pay',rows.filter(r=>r[5]==='Ready').length,`${rows.length} with earnings`],[`Total payout (${MON(-1,'short')})`,fmtINRx(tot),'after TDS and IVT'],['Invalid traffic withheld',fmtINRx(sum(rows.map(r=>r[3]))),'returned to advertisers'],['Payout date',`21 ${MY(0)}`,'bulk NEFT']])
+  + panel(`${MON(-1)} ${_mo(-1).getFullYear()} payout run`, `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>ID</th><th class="n">Gross earnings</th><th class="n">IVT deducted</th><th class="n">TDS</th><th class="n">Net payout</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${r[1]}</td><td class="n">${fmtINRx(r[2])}</td><td class="n">${fmtINRx(r[3])}</td><td class="n">${fmtINRx(r[4])}</td><td class="n"><b style="font-weight:500">${fmtINRx(r[2]-r[3]-r[4])}</b></td><td><span class="pill ${r[5]==='Ready'?'live':'limited'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn pri" data-act="payout-run">Approve payout run</button>'})
   + `<div class="note">Payouts go through a bulk-payout provider (e.g. RazorpayX) with TDS deducted as applicable and a monthly statement to each publisher. Publishers without verified PAN and bank details are held until KYC completes. Rates and TDS treatment to be confirmed with finance.</div>`; };
-ACT['payout-run'] = () => { audit('finance@torque','Admin','Approved publisher payout run','Aug 2026'); toast('Payout run approved — transfers scheduled for 21 Sep'); };
+ACT['payout-run'] = () => { audit('finance@torque','Admin','Approved publisher payout run',MY(-1)); toast(`Payout run approved — transfers scheduled for 21 ${MON(0,'short')}`); };
 
 render();

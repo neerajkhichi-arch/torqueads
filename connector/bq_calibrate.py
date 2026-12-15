@@ -1,7 +1,7 @@
 """Monthly refresh of ReachIQ's audience shares from the GA4 flat tables in BigQuery.
 
     python bq_calibrate.py --estimate     # dry run: prints GB each query would scan (free)
-    python bq_calibrate.py                # runs the queries (~200 GB, ≈ ₹100), writes src/live_data.json
+    python bq_calibrate.py                # runs the queries (~370 GB, ≈ ₹200), writes src/live_data.json
                                           # and server/reachiq/data/taxonomy.json, prints old → new
 Then: python3 build.py, regenerate the backend fixtures (node server/tests/regen_fixtures.js), run pytest, push.
 
@@ -130,9 +130,19 @@ def intent_sql():
             f"SELECT COUNT(*) all_u, COUNTIF(hi) high, COUNTIF(NOT hi AND (mdays>=2 OR mpv>=3)) medium FROM u")
 
 
+def windows_sql():
+    """Distinct device IDs over 30 / 60 / 180 days, web and app (Warm = 60 days, Warm + Cool = 180 days)."""
+    one = lambda t, pv: (f"SELECT '{t}' t, COUNT(DISTINCT IF({SINCE(30)}, user_pseudo_id, NULL)) d30, "
+                         f"COUNT(DISTINCT IF({SINCE(60)}, user_pseudo_id, NULL)) d60, COUNT(DISTINCT user_pseudo_id) d180 "
+                         f"FROM `{PROJECT}.{DATASET}.{t}` WHERE {SINCE(180)}{pv}")
+    pv = " AND event_name='page_view'"
+    return " UNION ALL ".join([one("cardekho_events_flat", pv), one("bikedekho_events_flat", pv),
+                               one("cardekho_app_events_flat", ""), one("bikedekho_app_events_flat", "")])
+
+
 def queries():
     return {"cd": flags_sql("cardekho", {**CAR, **ANY}), "bd": flags_sql("bikedekho", {**BIKE, **ANY}),
-            "geo": geo_sql(), "intent": intent_sql()}
+            "geo": geo_sql(), "intent": intent_sql(), "windows": windows_sql()}
 
 
 def main():
@@ -159,6 +169,7 @@ def main():
     run = lambda q: [dict(r) for r in client.query(q, job_config=cfg).result()]
     cd, bd = run(qs["cd"])[0], run(qs["bd"])[0]
     geo, lvl = run(qs["geo"]), run(qs["intent"])[0]
+    win = {r["t"]: r for r in run(qs["windows"])}
 
     r4 = lambda x: round(x, 4)
     n_cd, n_bd = cd["all_users"], bd["all_users"]; n = n_cd + n_bd
@@ -170,7 +181,9 @@ def main():
         shares[d] = {k: r4((cd[alias(d, k)] + bd[alias(d, k)]) / n) for k in vals}
     shares["market"]["new"] = r4(1 - shares["market"]["used"])
     shares["visitor"]["new"] = r4(1 - shares["visitor"]["repeat"])
-    shares["recency"]["30d"] = 1
+    # base pool = 60 days (Warm); 30-day shares are scaled to it
+    r = (win["cardekho_events_flat"]["d30"] + win["bikedekho_events_flat"]["d30"]) / (win["cardekho_events_flat"]["d60"] + win["bikedekho_events_flat"]["d60"])
+    shares["recency"] = {"7d": r4(shares["recency"]["7d"] * r), "14d": r4(shares["recency"]["14d"] * r), "30d": r4(r), "60d": 1}
     shares["vehicle"] = {"car": r4(n_cd / n), "bike": r4(n_bd / n)}
     # brand/model values with almost no traffic keep the sample share (not measurable)
     for d in ("brand", "model"):
@@ -179,12 +192,17 @@ def main():
     shares["tier"] = {t: r4(sum(r["u"] for r in geo if r["tier"] == t) / g_tot) for t in ("metro", "tier1", "tier2")}
     geo_share = [r4(sum(r["u"] for r in geo if r["geo"] == g) / g_tot) for g in GEOS]
     hi, med = lvl["high"] / lvl["all_u"], lvl["medium"] / lvl["all_u"]
+    hi, med = hi * r, med * r          # as a share of the 60-day pool
     shares["intent_lvl"] = {"high": r4(hi), "medium": r4(med), "low": r4(1 - hi - med)}
 
     old = json.loads(LIVE_JSON.read_text())
-    new = {**old, "asOf": (date.today() - timedelta(days=2)).strftime("%-d %b %Y"), "window": WINDOW,
-           "devices": {"cd": {"web": n_cd, "app": cd["app_users"]}, "bd": {"web": n_bd, "app": bd["app_users"]}},
-           "shares": shares, "geo_share": geo_share}
+    dw = {w: {"cd": {"web": win["cardekho_events_flat"][f"d{w}"], "app": win["cardekho_app_events_flat"][f"d{w}"]},
+              "bd": {"web": win["bikedekho_events_flat"][f"d{w}"], "app": win["bikedekho_app_events_flat"][f"d{w}"]}} for w in ("30", "60", "180")}
+    ppdw = old.get("people_per_device_by_window", {"30": 0.75, "60": 0.70, "180": 0.60})
+    ppl = lambda w: sum((dw[w][s]["web"] + dw[w][s]["app"]) * ppdw[w] for s in ("cd", "bd"))
+    new = {**old, "asOf": (date.today() - timedelta(days=2)).strftime("%-d %b %Y"), "window": 60, "people_per_device": ppdw["60"],
+           "people_per_device_by_window": ppdw, "devices": dw["60"], "devices_by_window": dw,
+           "shares": shares, "geo_share": geo_share, "temp": {"hot": r4(hi), "mix": round(ppl("180") / ppl("60"), 2)}}
     print(f"{'value':28s} {'old':>8s} {'new':>8s}")
     for d, vals in shares.items():
         for k, v in vals.items():
@@ -195,7 +213,7 @@ def main():
 
     # backend copy
     t = json.loads(TAXONOMY.read_text())
-    ppd = new["people_per_device"]
+    ppd = new["people_per_device"]   # 60-day factor
     for s in ("cd", "bd"):
         t["SITES"][s]["uv"] = round((new["devices"][s]["web"] + new["devices"][s]["app"]) * ppd)
     for d, vals in shares.items():
@@ -208,7 +226,8 @@ def main():
                 t["DIMS"][d]["vals"][k] = [new.get("labels", {}).get(d, {}).get(k, k), v]
         t["DIMS"][d]["live"] = True
     t["GEO_SHARE"] = geo_share
-    t["TEMP"]["hot"]["size"] = shares["intent_lvl"]["high"]
+    t["TEMP"]["hot"]["size"] = new["temp"]["hot"]
+    t["TEMP"]["mix"]["size"] = new["temp"]["mix"]
     TAXONOMY.write_text(json.dumps(t, ensure_ascii=False))
     print(f"\nWrote {LIVE_JSON.relative_to(ROOT)} and {TAXONOMY.relative_to(ROOT)} (as of {new['asOf']}).")
     print("Next: python3 build.py && node server/tests/regen_fixtures.js && (cd server && pytest -q)")

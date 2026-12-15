@@ -44,6 +44,10 @@ const GLOSSARY = [
   {k:'package', t:'Audience package', m:/\baudience packages?\b/i, d:()=>`Ready-made audiences (e.g. SUV, Luxury, EV) with a known size and price. Build custom if you need a specific combination.`},
   {k:'dedupe', t:'De-duplicated', m:/\bde-?duplicat(ed|ion)\b|\bunique people\b/i, d:()=>`People reached on both YouTube and Meta are counted once, so combined reach is less than the two added together.`},
 ];
+GLOSSARY.push(
+  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Device IDs are converted to people (0.70 per device for 60 days). ZigWheels is still an estimate until its data is in BigQuery.`},
+  {k:'q-est', t:'Estimated', m:/(?!)/, d:()=>`Based on assumed rates, not yet measured: share of the cohort who consented to personalised ads, share we can identify (logged in, with email or phone), and YouTube / Meta match rates. Becomes measured once hashed contacts are connected and the platforms report match rates.`},
+  {k:'q-model', t:'Model', m:/(?!)/, d:()=>`Calculated from your budget, CPM, flight, frequency cap and creative length, using a reach curve and platform supply based on typical YouTube / Meta delivery. It will be calibrated with real delivery after the first ReachIQ campaign.`});
 const GL = Object.fromEntries(GLOSSARY.map(g=>[g.k,g]));
 
 /* ---- auto ⓘ on labels ---- */
@@ -96,6 +100,7 @@ const GL_META = { cohort:['audience','groups'], matched:['audience','join_inner'
   cpm:['pricing','payments'], cpv:['pricing','smart_display'], mov:['pricing','savings'], change:['pricing','edit_calendar'], festive:['pricing','celebration'],
   floor:['pricing','vertical_align_bottom'], cpmlock:['pricing','lock'], approval:['pricing','approval'], gm:['pricing','account_balance'],
   skippable:['formats','skip_next'], nonskip:['formats','timer_off'], bumper:['formats','timer'], shorts:['formats','smartphone'], seq:['formats','movie'],
+  'q-meas':['data','fact_check'], 'q-est':['data','rule'], 'q-model':['data','functions'],
   consent:['data','verified_user'], matchrate:['data','percent'], source:['data','database'] };
 const helpBtn = document.createElement('button'); helpBtn.className='gl-btn'; helpBtn.setAttribute('aria-label','Help: definitions (press ?)');
 helpBtn.innerHTML = '<span class="msi" aria-hidden="true">help</span><span>Help</span>'; helpBtn.onclick = () => openHelp(); document.body.appendChild(helpBtn);

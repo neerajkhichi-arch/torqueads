@@ -9,7 +9,12 @@
 const LIVE = { asOf: LIVE_DATA.asOf, window: LIVE_DATA.window, PEOPLE_PER_DEVICE: LIVE_DATA.people_per_device, devices: LIVE_DATA.devices };
 (function applyLive(){
   const ppl = s => Math.round((LIVE.devices[s].web + LIVE.devices[s].app) * LIVE.PEOPLE_PER_DEVICE);
-  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd');            // ZigWheels: no flat table yet, sample kept
+  // base pool = the Warm window (60 days); ZigWheels has no flat table yet: its sample monthly size is scaled by
+  // the window ratio measured on CarDekho + BikeDekho, and stays marked as an estimate
+  const W = LIVE_DATA.devices_by_window, P = LIVE_DATA.people_per_device_by_window || {};
+  const pw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + (W[w][s].web + W[w][s].app) * (P[w] || LIVE.PEOPLE_PER_DEVICE), 0) : 0;
+  const zwScale = pw('30') ? pw(String(LIVE.window)) / pw('30') : 1;   // ZigWheels sample is a 30-day figure
+  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd'); SITES.zw.uv = Math.round(SITES.zw.uv * zwScale); SITES.zw.estimate = true;
   for (const [dim, vals] of Object.entries(LIVE_DATA.shares)) { const d = DIMS[dim]; if (!d) continue;
     for (const [k, v] of Object.entries(vals)) { if (d.vals[k]) d.vals[k][1] = v; else d.vals[k] = [LIVE_DATA.labels?.[dim]?.[k] || k, v]; }
     d.live = true; }
@@ -47,7 +52,7 @@ estimateAudience = function(aud, sites){
 
 /* Intent level definitions, shown on the ⓘ icons (builder chips, Auto Intent package, temperature cards). */
 const INTENT_DEF = {
-  high: `High intent: in the last 14 days did at least one of these: checked on-road price, used EMI / loan pages, looked up a dealer or showroom, compared vehicles, or started a lead or test drive. ~${Math.round(LIVE_DATA.shares.intent_lvl.high*100)}% of monthly users.`,
-  medium: `Medium intent: no high-intent action, but researched specific models in the last 30 days — model or variant pages on 2+ days, or 3+ model pages. ~${Math.round(LIVE_DATA.shares.intent_lvl.medium*100)}% of monthly users.`,
-  low: `Low intent: everyone else in the last 30 days — news, homepages, listings, or a single model page. ~${Math.round(LIVE_DATA.shares.intent_lvl.low*100)}% of monthly users.`,
+  high: `High intent: in the last 14 days did at least one of these: checked on-road price, used EMI / loan pages, looked up a dealer or showroom, compared vehicles, or started a lead or test drive. ~${Math.round(LIVE_DATA.shares.intent_lvl.high*100)}% of the 60-day audience.`,
+  medium: `Medium intent: no high-intent action, but researched specific models in the last 30 days — model or variant pages on 2+ days, or 3+ model pages. ~${Math.round(LIVE_DATA.shares.intent_lvl.medium*100)}% of the 60-day audience.`,
+  low: `Low intent: everyone else in the last 60 days — news, homepages, listings, or a single model page. ~${Math.round(LIVE_DATA.shares.intent_lvl.low*100)}% of the 60-day audience.`,
 };
