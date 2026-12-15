@@ -22,7 +22,7 @@ VIEWS.campaigns = () => {
     ['Cost (flight to date)', fmtINR(tot('spend')), `of ${fmtINR(sum(list.map(c=>c.budget)))} booked`],
     ['People reached', fmtN(tot('reach')), `${fmtN(imps)} impressions`],
     ['Avg. frequency', tot('reach') ? (imps/tot('reach')).toFixed(1) : '—', 'impressions per person'],
-    ['Cost per person reached', tot('reach') ? '₹'+(tot('spend')/tot('reach')).toFixed(2) : '—', imps ? `₹${Math.round(tot('spend')/imps*1000)} avg. CPM` : ''],
+    ['Cost per person', tot('reach') ? '₹'+(tot('spend')/tot('reach')).toFixed(2) : '—', imps ? `₹${Math.round(tot('spend')/imps*1000)} avg. CPM` : ''],
   ]) + `<section class="panel">
    <div class="tbar"><div class="filter"><span class="msi">filter_alt</span><input id="camp-q" type="text" placeholder="Add filter" aria-label="Filter campaigns" value="${esc(S.campQ)}" data-bind="campQ" data-live="1"></div>
      <button class="btn pri" data-act="new-camp"><span class="msi s20">add</span>New campaign</button><span class="vdiv"></span>

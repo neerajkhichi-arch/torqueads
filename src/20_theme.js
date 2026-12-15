@@ -13,4 +13,19 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .logo b .tq,.pp-logo .tq,.tq{background:linear-gradient(100deg,#5B86F2 0%,#2457D6 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .pcard .pc-h .msi{color:var(--accent)!important}
 .btn.pri{box-shadow:none!important}
+/* Numbers: Inter with tabular figures; units (%, ₹, ×) set a step smaller so the digits lead */
+:root{--num:"Inter","Roboto",Arial,sans-serif}
+.kpi .v,.em b,.big,.rf-step b,.num{font-family:var(--num)!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.4px}
+.kpi .v{font-weight:600!important;font-size:28px!important}
+.kpi .v .u-pct,.kpi .v .u-cur,.em b .u-pct,.em b .u-cur,.big .u-pct,.big .u-cur,.u-pct,.u-cur{font-size:.68em!important;font-weight:500;letter-spacing:0;margin-left:1px;color:var(--ink-2)}
+.kpi .v .u-cur,.em b .u-cur,.big .u-cur{margin:0 1px 0 0!important}
+/* KPI cards: keep the ⓘ in the card's top-right corner so long labels never push the number down */
+.kpi{position:relative}.kpi .l .gl-i{position:absolute;top:10px;right:10px;margin:0}.kpi .l{padding-right:22px;display:block}
 </style>`);
+
+/* wrap units in big numbers after each render (cheap, idempotent) */
+function _unitize(root){ (root||document).querySelectorAll('.kpi .v,.em b,.big').forEach(el=>{ if (el.dataset.u || el.children.length) return; const t = el.textContent;
+  if (!/[%₹]/.test(t)) { el.dataset.u = 1; return; }
+  el.innerHTML = esc(t).replace(/^(\s*)₹/, '$1<span class="u-cur">₹</span>').replace(/%(\s*)$/, '<span class="u-pct">%</span>$1'); el.dataset.u = 1; }); }
+if (typeof render === 'function'){ const _rU = render; render = function(...a){ const r = _rU.apply(this, a); try { _unitize(); } catch(e){} return r; }; }
+new MutationObserver(()=>{ try { _unitize(); } catch(e){} }).observe(document.body, {childList:true, subtree:true});
