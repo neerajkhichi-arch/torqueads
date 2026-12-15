@@ -27,7 +27,18 @@ const LIVE = {
   set('intent',    { onroad:.293, compare:.065, emi:.025, offers:.0065, dealer:.0106, reviews:.015 });   // test drive / lead: sample kept
   set('visitor',   { repeat:.407, new:.593 });
   set('recency',   { '7d':.288, '14d':.525, '30d':1 });
-  // brand, model, intent level, city tier: not measured yet (sample shares)
+  // brand / model: share of all CarDekho + BikeDekho users (28.4M devices) who viewed that brand's or model's pages
+  set('brand', { Maruti:.156, Hyundai:.088, Tata:.140, Mahindra:.136, Kia:.053, Toyota:.090, Honda:.070, MG:.029,
+                 Skoda:.053, BMW:.021, Mercedes:.0147, Hero:.041, TVS:.045, Bajaj:.040, RE:.034, Ather:.0068, OlaE:.0046, KTM:.0145 });
+  Object.assign(DIMS.brand.vals, { Yamaha:['Yamaha',.026], Renault:['Renault',.022], JSW:['JSW MG',.022],
+                 Nissan:['Nissan',.017], LandRover:['Land Rover',.015], Suzuki2W:['Suzuki (two-wheeler)',.014] });
+  set('model', { Creta:.0198, Nexon:.0198, XUV700:.0132, ScorpioN:.021, Seltos:.0185, Brezza:.0277, Swift:.0209,
+                 GrandVitara:.0115, Fortuner:.0114, Classic350:.0068, Apache:.0063, Activa:.0064 });   // City, Rizta: below top-45, sample kept
+  DIMS.model.vals.XUV700[0] = 'Mahindra XUV 7XO';
+  Object.assign(DIMS.model.vals, { Hycross:['Toyota Innova Hycross',.0257], Punch:['Tata Punch',.0249], Thar:['Mahindra Thar',.0237],
+                 Sierra:['Tata Sierra',.0229], Fronx:['Maruti Fronx',.0221], Venue:['Hyundai Venue',.0166], Sonet:['Kia Sonet',.0135],
+                 Kylaq:['Skoda Kylaq',.0138], Splendor:['Hero Splendor Plus',.0139], Hunter350:['RE Hunter 350',.0083] });
+  // intent level, city tier: not measured yet (sample shares)
 })();
 
 /* Combining rules with live shares.

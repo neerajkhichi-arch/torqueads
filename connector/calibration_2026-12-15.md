@@ -33,3 +33,10 @@ Bike: Commuter .133, Scooter .193, Sports .280, Cruiser .061, Adventure .044; pr
 Fuel EV .125, Petrol .626, Diesel .257, CNG .214 · Used .085 · On-road price .293, Compare .065, EMI .025
 Repeat .407 · Active in 7d .288, 14d .525
 Co-occurrence boost for live dims: 1.13 (measured), sample dims keep 1.45. Not yet live: ZigWheels, brand, model, intent level, city tier.
+
+## Brand / model shares (added 15 Dec, 22 GB scanned)
+Share of all CarDekho + BikeDekho 30-day users. Top car brands: Maruti .156, Tata .140, Mahindra .136, Toyota .090, Hyundai .088,
+Honda (car+2W) .070, Kia .053, Skoda+VW .053. Two-wheelers: TVS .045, Hero .041, Bajaj .040, RE .034, Yamaha .026.
+Top models: Brezza, Innova Hycross, Punch, Thar, Sierra, Fronx, Scorpio N, Swift, Creta, Nexon (each ~2–2.8%).
+Added to the taxonomy: Yamaha, Renault, JSW MG, Nissan, Land Rover, Suzuki 2W; Hycross, Punch, Thar, Sierra, Fronx, Venue,
+Sonet, Kylaq, Splendor Plus, Hunter 350. Not in the top 45 (sample kept): Honda City, Ather Rizta.
