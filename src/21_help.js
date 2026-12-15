@@ -61,11 +61,13 @@ function annotate(root){
     el.insertAdjacentHTML('beforeend', `<span class="gl-i" role="button" tabindex="0" data-gl-term="${g.k}" aria-label="What is ${esc(g.t)}?"><span class="msi" aria-hidden="true">info</span></span>`);
   }
 }
-let _glT; const _glObs = new MutationObserver(ms => {
+const _glObs = new MutationObserver(ms => {
   const ours = n => n.nodeType!==1 || n.classList?.contains('gl-i') || n.closest?.('#gl-tip,#gl-drawer,.datasrc');
   if (ms.every(m => ours(m.target) || ([...m.addedNodes].length && [...m.addedNodes].every(ours)))) return;
-  clearTimeout(_glT); _glT = setTimeout(()=>annotate(), 60); });
+  annotate(); });   // runs as a microtask, before the browser paints: no flicker or layout jump
 function _glStart(){ _glObs.observe(document.body, {childList:true, subtree:true}); annotate(); }
+/* also annotate in the same task as every full render */
+if (typeof render === 'function'){ const _rH = render; render = function(...a){ const r = _rH.apply(this, a); try { annotate(); } catch(e){} return r; }; }
 
 /* ---- one floating tooltip, clamped to the viewport ---- */
 const tip = document.createElement('div'); tip.id = 'gl-tip'; tip.setAttribute('role','tooltip'); tip.hidden = true; document.body.appendChild(tip);
