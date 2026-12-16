@@ -297,6 +297,35 @@ section{padding:104px 0}
 .step.on .sic,.step:hover .sic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6);color:#fff;box-shadow:0 10px 22px -10px rgba(36,87,214,.8)}
 @media (max-width:960px){.track{display:none}.bign{font-size:120px}}
 @media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none;transition:none}}
+
+/* ---- explorer: visual layer ---- */
+.tiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.tile{overflow:hidden;padding:16px;border-radius:18px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .2s,background .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(36,87,214,.6)}
+.tbig{position:absolute;right:10px;top:6px;font:800 50px/1 var(--disp);letter-spacing:-.05em;background:linear-gradient(160deg,#7C6CFF,#2457D6 50%,#14B8E6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.08;transition:opacity .35s,transform .4s;pointer-events:none}
+.tbig:after{content:"%";font-size:.45em;margin-left:2px}
+.tile:hover .tbig,.tile.on .tbig{opacity:.25;transform:scale(1.06)}
+.tile.on .tbig{right:38px}
+.tile.on:after{z-index:1}
+.tic{width:42px;height:42px;border-radius:13px;background:var(--as);display:grid;place-items:center;transition:.3s}
+.tile .tic .msi{font-size:24px;color:var(--a)}
+.tile.on .tic,.tile:hover .tic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6);box-shadow:0 8px 18px -8px rgba(36,87,214,.8)}
+.tile.on .tic .msi,.tile:hover .tic .msi{color:#fff}
+.tile .tb i{background:linear-gradient(90deg,#7C6CFF,#2457D6,#14B8E6)}
+.tile.on{background:linear-gradient(160deg,#F5F3FF,#F3F7FF 50%,#EEFBFE)}
+.tile.on:after{background:linear-gradient(135deg,#7C6CFF,#2457D6)}
+.tile b,.tile .tb,.tile .tv{position:relative}
+.col.on .cb{background:linear-gradient(180deg,#7C6CFF,#2457D6 60%,#14B8E6)}
+.ring.on .fg{stroke:url(#rg)}
+.bchip.on{background:linear-gradient(120deg,#7C6CFF,#2457D6 60%,#14B8E6);border-color:transparent}
+.pop{animation:popin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.xt{overflow:hidden}
+.tnum{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 52px/1 var(--disp);letter-spacing:-.05em;background:linear-gradient(160deg,#7C6CFF,#2457D6 50%,#14B8E6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.07;transition:opacity .35s;pointer-events:none}
+.xt.on .tnum,.xt:hover .tnum{opacity:.2}
+.xt.on .ic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6)!important}
+.xt .cnt{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -346,6 +375,7 @@ section{padding:104px 0}
 </div></div>
 <p class="src">Source: CarDekho and BikeDekho first-party analytics, measured {{ASOF}}. People are estimated from devices. ZigWheels adds further reach.</p>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset=".55" stop-color="#2457D6"/><stop offset="1" stop-color="#14B8E6"/></linearGradient></defs></svg>
 <section id="audiences"><div class="wrap">
   <div class="sh"><span class="k">Audiences</span><h2>Build an audience. Watch it size up.</h2><p>Pick what your buyers are shopping for. Every number comes from what people actually browse on our sites.</p></div>
   <div class="presets"><span>Try:</span>
@@ -534,7 +564,7 @@ const on=(k,id)=>SEL[k]&&SEL[k].has(id);
 function toggle(k,id){ stopAuto(); document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on')); (SEL[k]=SEL[k]||new Set()); SEL[k].has(id)?SEL[k].delete(id):SEL[k].add(id); render(true); }
 function body(k){
   const it=items(k);
-  if(k==='body'){ const g=b=>it.filter(i=>i.b===b); const tiles=a=>`<div class="tiles">${a.map(i=>`<button class="tile ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="msi">${i.ic}</span><b>${i.n}</b><div class="tb"><i style="width:${Math.min(100,i.s*100/0.6*100/100)}%"></i></div><div class="tv"><span>${pc(i.s)}</span><span>${fmtP(i.s*X.base[i.b])}</span></div></button>`).join('')}</div>`;
+  if(k==='body'){ const g=b=>it.filter(i=>i.b===b); const tiles=a=>`<div class="tiles">${a.map(i=>`<button class="tile ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="tbig" aria-hidden="true">${Math.round(i.s*100)}</span><span class="tic"><span class="msi">${i.ic}</span></span><b>${i.n}</b><div class="tb"><i style="width:${Math.min(100,i.s*100/0.6*100/100)}%"></i></div><div class="tv"><span>${pc(i.s)}</span><span>${fmtP(i.s*X.base[i.b])}</span></div></button>`).join('')}</div>`;
     return `<div class="grp">Car shoppers</div>${tiles(g('cd'))}<div class="grp">Two-wheeler shoppers</div>${tiles(g('bd'))}`; }
   if(k==='price'){ const cols=a=>{const mx=Math.max(...a.map(i=>i.s)); return `<div class="cols">${a.map(i=>`<button class="col ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="cv">${pc(i.s)}</span><span class="cb" style="height:${i.s/mx*150}px"></span><span class="cl">${i.n}</span></button>`).join('')}</div>`;};
     return `<div class="grp">Cars · share of car shoppers</div>${cols(it.filter(i=>i.b==='cd'))}<div class="grp">Two-wheelers · share of bike shoppers</div>${cols(it.filter(i=>i.b==='bd'))}`; }
@@ -551,10 +581,11 @@ function render(keep){
   document.getElementById('xt').textContent=d.t; document.getElementById('xd').textContent=d.h;
   const xb=document.getElementById('xb'); xb.innerHTML=body(cur); if(!keep){xb.style.animation='none'; xb.offsetHeight; xb.style.animation='';}
   xb.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>toggle(cur,b.dataset.i));
+  if(!keep) xb.querySelectorAll('.tile,.col,.ring,.bchip,.lg,.fl,.seg').forEach((el,n)=>{el.classList.add('pop');el.style.animationDelay=(n*45)+'ms';});
   requestAnimationFrame(()=>xb.querySelectorAll('[data-to]').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.to)));
   foot();
 }
-document.getElementById('xtabs').innerHTML=DIMS.map(d=>`<button class="xt" role="tab" data-k="${d.k}"><span class="ic"><span class="msi">${d.ic}</span></span><span><b>${d.t}</b><small>${d.d}</small></span><span class="cnt"></span><i class="tm"></i></button>`).join('');
+document.getElementById('xtabs').innerHTML=DIMS.map(d=>`<button class="xt" role="tab" data-k="${d.k}"><span class="tnum" aria-hidden="true">${String(DIMS.indexOf(d)+1).padStart(2,'0')}</span><span class="ic"><span class="msi">${d.ic}</span></span><span><b>${d.t}</b><small>${d.d}</small></span><span class="cnt"></span><i class="tm"></i></button>`).join('');
 document.querySelectorAll('.xt').forEach(t=>t.onclick=()=>{stopAuto(); cur=t.dataset.k; render();});
 function stopAuto(){ auto=false; clearInterval(timer); document.querySelectorAll('.xt').forEach(t=>t.classList.remove('auto')); }
 function startAuto(){ timer=setInterval(()=>{ if(!auto) return; const i=DIMS.findIndex(d=>d.k===cur); cur=DIMS[(i+1)%DIMS.length].k; render(); },5000); }
