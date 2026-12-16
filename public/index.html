@@ -92,8 +92,7 @@ h2{font-size:38px;line-height:1.15;letter-spacing:-.03em;font-weight:760;margin:
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
 .step{position:relative;padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
-.step:before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;margin-bottom:14px}
-.step h3{font-size:16.5px;margin-bottom:6px}.step p{font-size:14px;color:var(--ink2)}
+.step h3{font-size:18px;margin-bottom:8px}.step p{font-size:14.5px;color:var(--ink2)}
 /* channels */
 .chg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .chc{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff;display:flex;gap:18px}
@@ -277,6 +276,27 @@ section{padding:104px 0}
 .lk-yt{height:17px;width:auto;margin:0 14px 0 6px;vertical-align:middle}.lk-mt{height:17px;width:auto;vertical-align:middle}
 .lk-big{height:28px;width:auto;display:block;margin:4px 0 14px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- How it works: big faded numerals ---- */
+.steps{position:relative;padding-top:8px}
+.track{position:absolute;left:4%;right:4%;top:62px;height:3px;background:#E3EAFB;border-radius:3px;z-index:0}
+.track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#7C6CFF,#2457D6,#14B8E6);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.step{position:relative;z-index:1;overflow:hidden;padding:30px 26px 26px;min-height:270px;border-radius:24px;background:#fff;border:1px solid var(--line);
+  opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.step.in{opacity:1;transform:none}
+.bign{position:absolute;right:-6px;top:-30px;font:800 150px/1 var(--disp);letter-spacing:-.06em;color:transparent;
+  -webkit-text-stroke:0;background:linear-gradient(160deg,#7C6CFF,#2457D6 50%,#14B8E6);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;opacity:.09;pointer-events:none;user-select:none}
+.step .sic{width:52px;height:52px;border-radius:16px;background:var(--as);color:var(--a);display:grid;place-items:center;margin-bottom:22px;transition:.35s;position:relative}
+.step .sic .msi{font-size:26px}
+.step h3,.step p,.when{position:relative}
+.when{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:600 12.5px var(--disp);color:var(--a2);background:var(--as);border-radius:99px;padding:5px 11px}
+.when .msi{font-size:15px}
+.step.on,.step:hover{border-color:#C3D3F8;box-shadow:0 24px 50px -30px rgba(36,87,214,.55);transform:translateY(-4px)}
+.step.on .bign,.step:hover .bign{opacity:.3;transform:translate(-6px,6px) scale(1.04)}
+.step.on .sic,.step:hover .sic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6);color:#fff;box-shadow:0 10px 22px -10px rgba(36,87,214,.8)}
+@media (max-width:960px){.track{display:none}.bign{font-size:120px}}
+@media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -380,11 +400,11 @@ section{padding:104px 0}
 
 <section id="how" class="alt"><div class="wrap">
   <div class="sh"><span class="k">How it works</span><h2>Live in days, not weeks</h2><p>We plan, launch and report. You approve every step.</p></div>
-  <div class="steps">
-    <div class="step"><h3>Choose your audience</h3><p>Pick a ready-made cohort or build your own. See its size before you spend.</p></div>
-    <div class="step"><h3>Share your creative</h3><p>Send your videos and landing page. We check formats for YouTube and Meta.</p></div>
-    <div class="step"><h3>We launch</h3><p>Campaigns run from CarDekho's ad accounts with your approval on budget and dates.</p></div>
-    <div class="step"><h3>See the impact</h3><p>Track reach, frequency, video views and brand lift in your dashboard.</p></div>
+  <div class="steps" id="steps"><div class="track"><i id="trackfill"></i></div>
+    <div class="step" data-i="0"><span class="bign" aria-hidden="true">01</span><span class="sic"><span class="msi">groups</span></span><h3>Choose your audience</h3><p>Pick a ready-made cohort or build your own. See its size before you spend.</p><span class="when"><span class="msi">schedule</span>2 min</span></div>
+    <div class="step" data-i="1"><span class="bign" aria-hidden="true">02</span><span class="sic"><span class="msi">movie</span></span><h3>Share your creative</h3><p>Send your videos and landing page. We check formats for YouTube and Meta.</p><span class="when"><span class="msi">schedule</span>Same day</span></div>
+    <div class="step" data-i="2"><span class="bign" aria-hidden="true">03</span><span class="sic"><span class="msi">rocket_launch</span></span><h3>We launch</h3><p>Campaigns run from CarDekho's ad accounts with your approval on budget and dates.</p><span class="when"><span class="msi">schedule</span>24–48 hrs</span></div>
+    <div class="step" data-i="3"><span class="bign" aria-hidden="true">04</span><span class="sic"><span class="msi">insights</span></span><h3>See the impact</h3><p>Track reach, frequency, video views and brand lift in your dashboard.</p><span class="when"><span class="msi">schedule</span>Live</span></div>
   </div>
 </div></section>
 
@@ -574,6 +594,16 @@ document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{stopAuto(); const p=
 document.getElementById('xclr').onclick=()=>{for(const k in SEL) delete SEL[k]; document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on')); render(true);};
 shown=P; document.getElementById('xn').textContent=fmtP(P); render(); 
 new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ startAuto(); o.disconnect(); } },{threshold:.4}).observe(document.querySelector('.ex'));
+
+// ---- How it works: reveal + cycle ----
+(()=>{const st=[...document.querySelectorAll('#steps .step')], fill=document.getElementById('trackfill'); let i=0,t=null,hover=false;
+ const set=k=>{st.forEach((s,j)=>s.classList.toggle('on',j===k)); fill.style.width=((k+1)/st.length*92)+'%';};
+ new IntersectionObserver((e,o)=>{ if(!e[0].isIntersecting) return; o.disconnect();
+   st.forEach((s,j)=>setTimeout(()=>s.classList.add('in'),j*160));
+   setTimeout(()=>{set(0); t=setInterval(()=>{ if(hover) return; i=(i+1)%st.length; set(i); },2600);},st.length*160+200);
+ },{threshold:.35}).observe(document.getElementById('steps'));
+ st.forEach((s,j)=>{s.addEventListener('mouseenter',()=>{hover=true;i=j;set(j);}); s.addEventListener('mouseleave',()=>{hover=false;});});
+})();
 </script>
 </body>
 </html>
