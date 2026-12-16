@@ -403,15 +403,17 @@ section{padding:104px 0}
     <form id="f-signup" novalidate>
       <div class="row2"><label>Full name<input name="name" required autocomplete="name"></label><label>Company / brand<input name="company" required autocomplete="organization"></label></div>
       <label>Work email<input name="email" type="email" required autocomplete="email" placeholder="you@brand.com"></label>
+      <div class="row2"><label>Create password<input name="pw" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><label>Confirm password<input name="pw2" type="password" required autocomplete="new-password"></label></div>
       <div class="row2"><label>I am a<select name="role"><option>Brand (OEM) team</option><option>Media agency</option><option>Dealer group</option><option>Other</option></select></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>
       <label class="ck"><input type="checkbox" name="ok" required>I agree that the {{BRAND}} team can contact me about my account.</label>
-      <div class="err" id="e-signup">Please fill in your name, company, a valid work email and tick the box.</div>
+      <div class="err" id="e-signup">Please fill in your name, company and a valid work email, and tick the box.</div>
       <button class="btn p lg" type="submit" style="justify-content:center">Create account</button>
       <p class="fine">Already have an account? <a data-tab="login">Log in</a></p>
     </form>
     <form id="f-login" novalidate>
       <label>Work email<input name="email" type="email" required autocomplete="username" placeholder="you@brand.com"></label>
       <label>Password<input name="pw" type="password" required autocomplete="current-password"></label>
+      <div style="display:flex;justify-content:flex-end;margin-top:-6px"><a class="fine" style="cursor:pointer;color:var(--a);font-weight:600" id="forgot">Forgot password?</a></div>
       <div class="err" id="e-login">Please enter your work email and password.</div>
       <button class="btn p lg" type="submit" style="justify-content:center">Log in</button>
       <p class="fine">New to {{BRAND}}? <a data-tab="signup">Create an account</a></p>
@@ -454,12 +456,19 @@ function finish(user,h,p){
   setTimeout(()=>location.href=APP_URL,1400);
 }
 document.getElementById('f-signup').onsubmit=e=>{e.preventDefault();const f=e.target;
-  const bad=!f.name.value.trim()||!f.company.value.trim()||!okEmail(f.email.value)||!f.ok.checked;
-  document.getElementById('e-signup').style.display=bad?'block':'none';if(bad)return;
+  const es=document.getElementById('e-signup');
+  let msg='';
+  if(!f.name.value.trim()||!f.company.value.trim()||!okEmail(f.email.value)) msg='Please fill in your name, company and a valid work email.';
+  else if(f.pw.value.length<8) msg='Your password needs at least 8 characters.';
+  else if(f.pw.value!==f.pw2.value) msg='The two passwords don\'t match.';
+  else if(!f.ok.checked) msg='Please tick the box to continue.';
+  es.textContent=msg; es.style.display=msg?'block':'none'; if(msg) return;
+  f.pw.value=''; f.pw2.value='';
   finish({name:f.name.value.trim(),company:f.company.value.trim(),role:f.role.value},'Welcome, '+f.name.value.trim().split(' ')[0]+'!','Setting up your '+f.company.value.trim()+' workspace…');};
+document.getElementById('forgot').onclick=()=>{const el=document.getElementById('e-login'); el.style.color='var(--ink2)'; el.textContent='Password reset isn\'t available in this preview yet. Please contact your Torque Ads team.'; el.style.display='block';};
 document.getElementById('f-login').onsubmit=e=>{e.preventDefault();const f=e.target;
   const bad=!okEmail(f.email.value)||!f.pw.value;
-  document.getElementById('e-login').style.display=bad?'block':'none';if(bad)return;
+  const el=document.getElementById('e-login'); el.style.color=''; el.textContent='Please enter your work email and password.'; el.style.display=bad?'block':'none';if(bad)return;
   f.pw.value='';finish({email:f.email.value},'Signed in','Opening your workspace…');};
 
 // ---- audience explorer ----
