@@ -10,6 +10,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 :root[data-theme="dark"]{--accent:#7FA2F5;--accent-strong:#9DB8F8;--accent-ink:#0B1B44;--accent-soft:#1A2747;--accent-soft-ink:#C9D7FB;
   --pri:#4F7BEA;--pri-h:#6B91F0;--sel-bg:#18213A;--sel-bd:#2D4580;--sel-ink:#C9D7FB;--c1:#7FA2F5;
   --grad:linear-gradient(135deg,#7FA2F5 0%,#4F7BEA 100%);--grad-soft:linear-gradient(135deg,#141C30 0%,#18213A 100%)}
+.logo svg{display:block!important;width:34px!important;height:34px!important;flex:none}
 .logo b .tq,.pp-logo .tq,.tq{background:linear-gradient(100deg,#5B86F2 0%,#2457D6 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .pcard .pc-h .msi{color:var(--accent)!important}
 .btn.pri{box-shadow:none!important}

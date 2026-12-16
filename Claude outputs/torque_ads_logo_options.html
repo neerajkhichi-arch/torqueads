@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Torque Ads – logo options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
+<style>
+:root{--a:#2457D6;--a2:#1B44AA;--ink:#0F172A;--ink2:#475569;--line:#E2E8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#F8FAFC;color:var(--ink);padding:40px 32px 60px}
+h1{font:650 30px "Google Sans Flex",Inter,sans-serif;letter-spacing:-.02em}
+.lead{color:var(--ink2);margin:6px 0 28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:16px}
+.head{display:flex;align-items:baseline;gap:10px}
+.num{font:700 13px Inter;color:#fff;background:var(--a);border-radius:99px;padding:3px 9px}
+.head b{font:650 18px "Google Sans Flex",Inter,sans-serif}
+.head span{color:var(--ink2);font-size:13.5px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:stretch}
+.icon{width:120px;height:120px;border-radius:28px;background:linear-gradient(135deg,#5B86F2,#2457D6 60%,#1B44AA);display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(36,87,214,.7)}
+.icon svg{width:76px;height:76px}
+.lockups{display:grid;gap:10px}
+.lk{border-radius:14px;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line)}
+.lk svg{width:40px;height:40px;flex:none}
+.lk.dark{background:#0F172A;border-color:#0F172A}
+.wm{font:650 24px "Google Sans Flex",Inter,sans-serif;letter-spacing:-.02em;line-height:1}
+.wm small{display:block;font:500 11.5px Inter;color:#64748B;letter-spacing:0;margin-top:4px}
+.dark .wm{color:#fff}.dark .wm small{color:#94A3B8}
+.small{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.fav{display:flex;gap:8px;align-items:center}
+.fav i{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#5B86F2,#2457D6);display:grid;place-items:center}
+.fav i svg{width:22px;height:22px}
+.fav em{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#5B86F2,#2457D6);display:grid;place-items:center}
+.fav em svg{width:13px;height:13px}
+.cur{outline:2px dashed #94A3B8;outline-offset:4px}
+</style></head><body>
+<h1>Torque Ads · logo options</h1>
+<p class="lead">Nine original marks in the current Cobalt blue. Each shows the app icon, the logo on white and on dark, and favicon sizes. Option 0 is what's live today.</p>
+<div class="grid" id="g"></div>
+<script>
+const A='#2457D6';
+const M={
+ current:{n:'Current · Bolt',d:'What the site uses today (generic icon).',svg:c=>`<path d="M36 6 14 36h15l-3 22 24-32H35z" fill="${c}"/>`},
+ torque:{n:'Torque arrow',d:'A T inside a turning arrow: the literal torque symbol, force that moves.',svg:c=>`<path d="M43 12.9A22 22 0 1 0 54 32" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M47 33.5 54 23l7 10.5z" fill="${c}"/><rect x="21" y="21" width="22" height="6.5" rx="2" fill="${c}"/><rect x="28.75" y="21" width="6.5" height="22" rx="2" fill="${c}"/>`},
+ gauge:{n:'Rev gauge',d:'A rev counter with the needle in the high zone: reach at full throttle.',svg:c=>`<path d="M12.6 46A22 22 0 1 1 51.4 46" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><g stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M32 13v4"/><path d="M17.5 19 20 22"/><path d="M46.5 19 44 22"/></g><path d="M32 36 46 23" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="36" r="5.5" fill="${c}"/>`},
+ reach:{n:'Reach rings',d:'Signal rings spreading from one point: one cohort, reached everywhere.',svg:c=>`<circle cx="16" cy="48" r="6" fill="${c}"/><g fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"><path d="M16 31a17 17 0 0 1 17 17"/><path d="M16 19a29 29 0 0 1 29 29"/><path d="M16 7a41 41 0 0 1 41 41" opacity=".55"/></g>`},
+ play:{n:'Road play',d:'A play button with a road running through it: video ads for vehicle buyers.',svg:c=>`<path d="M19 12.5c0-2.6 2.8-4.2 5-2.9l29 17.6c2.2 1.3 2.2 4.5 0 5.8L24 50.6c-2.2 1.3-5-.3-5-2.9z" fill="${c}"/><g stroke="${c==='#fff'?A:'#fff'}" stroke-width="3.2" stroke-linecap="round"><path d="M23 30.5h5"/><path d="M32 30.5h5"/><path d="M41 30.5h3"/></g>`},
+ mono:{n:'TA monogram',d:'T and A in one stroke: the A’s peak hangs from the T’s bar.',svg:c=>`<rect x="9" y="11" width="46" height="8" rx="3" fill="${c}"/><path d="M20 53 32 19l12 34" fill="none" stroke="${c}" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.5 41h13" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`},
+ wheel:{n:'Wheel signal',d:'A wheel that broadcasts: auto audiences sent out to YouTube and Meta.',svg:c=>`<circle cx="24" cy="40" r="14" fill="none" stroke="${c}" stroke-width="6"/><circle cx="24" cy="40" r="4.5" fill="${c}"/><g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M38 17a14 14 0 0 1 9 9"/><path d="M40 7a25 25 0 0 1 17 17" opacity=".6"/></g>`},
+ ribbon:{n:'Twisted T',d:'A T with a twist in the stem: motion and turning force, in one letter.',svg:c=>`<path d="M10 12h44l-5 9H5z" fill="${c}"/><path d="M27 21h10l-2 15h-10z" fill="${c}" opacity=".7"/><path d="M25 36h10l-2 17H23z" fill="${c}"/>`},
+ cohort:{n:'Cohort grid',d:'A crowd of dots with a T lit up: picking the right buyers out of the crowd.',svg:c=>{let s='';const on=new Set(['0,0','1,0','2,0','3,0','4,0','2,1','2,2','2,3','2,4']);for(let y=0;y<5;y++)for(let x=0;x<5;x++){const k=x+','+y;s+=`<circle cx="${12+x*10}" cy="${12+y*10}" r="${on.has(k)?4.6:3}" fill="${c}" opacity="${on.has(k)?1:.28}"/>`;}return s;}},
+ piston:{n:'Piston arrow',d:'A piston pushing up through an arrow: power that drives growth.',svg:c=>`<path d="M32 6 50 26H38v10H26V26H14z" fill="${c}"/><rect x="23" y="40" width="18" height="5" rx="2" fill="${c}"/><rect x="23" y="48" width="18" height="5" rx="2" fill="${c}" opacity=".6"/><rect x="23" y="56" width="18" height="3" rx="1.5" fill="${c}" opacity=".35"/>`},
+};
+const svg=(k,c)=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${M[k].svg(c)}</svg>`;
+document.getElementById('g').innerHTML=Object.keys(M).map((k,i)=>`
+<div class="card ${k==='current'?'cur':''}">
+  <div class="head"><span class="num">${i}</span><b>${M[k].n}</b></div>
+  <span style="color:var(--ink2);font-size:13.5px;margin-top:-8px">${M[k].d}</span>
+  <div class="row"><div class="icon">${svg(k,'#fff')}</div>
+    <div class="lockups">
+      <div class="lk">${svg(k,A)}<div class="wm">Torque Ads<small>by CarDekho Group</small></div></div>
+      <div class="lk dark">${svg(k,'#7FA2F5')}<div class="wm">Torque Ads<small>by CarDekho Group</small></div></div>
+    </div></div>
+  <div class="small">Favicon & small sizes <span class="fav"><i>${svg(k,'#fff')}</i><em>${svg(k,'#fff')}</em></span></div>
+</div>`).join('');
+</script>
+</body></html>
