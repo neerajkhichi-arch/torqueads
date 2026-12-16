@@ -50,15 +50,15 @@ VIEWS['inv-admin'] = () => {
      <select aria-label="Device" data-bind="invFilter.dev" data-rr="1" style="width:auto">${[['all','All devices'],['desktop','Desktop'],['mobile','Mobile']].map(([v,l])=>`<option value="${v}" ${f.dev===v?'selected':''}>${l}</option>`).join('')}</select>
      <select aria-label="Format type" data-bind="invFilter.kind" data-rr="1" style="width:auto">${[['all','All formats'],['Display','Display'],['Native','Native'],['Rich media','Rich media']].map(([v,l])=>`<option value="${v}" ${f.kind===v?'selected':''}>${l}</option>`).join('')}</select>`});
 };
-ACT_CHANGE.floor = el => { const i=INVENTORY.find(x=>x.id===el.dataset.id); const old=i.floor; i.floor=Math.max(10,+el.value||old); audit('ops@torque','Admin','Changed floor CPM',`${SITES[i.site].name} · ${pageName(i.site,i.pt)} · ${i.pos} ${i.fmt}: ₹${old} → ₹${i.floor}`); toast('Floor updated to ₹'+i.floor); };
-ACT_CHANGE['inv-active'] = el => { const i=INVENTORY.find(x=>x.id===el.dataset.id); i.active=el.checked; audit('ops@torque','Admin',i.active?'Activated placement':'Deactivated placement',`${SITES[i.site].name} · ${pageName(i.site,i.pt)} · ${i.pos}`); render(); };
+ACT_CHANGE.floor = el => { const i=INVENTORY.find(x=>x.id===el.dataset.id); const old=i.floor; i.floor=Math.max(10,+el.value||old); audit('ops@reachiq','Admin','Changed floor CPM',`${SITES[i.site].name} · ${pageName(i.site,i.pt)} · ${i.pos} ${i.fmt}: ₹${old} → ₹${i.floor}`); toast('Floor updated to ₹'+i.floor); };
+ACT_CHANGE['inv-active'] = el => { const i=INVENTORY.find(x=>x.id===el.dataset.id); i.active=el.checked; audit('ops@reachiq','Admin',i.active?'Activated placement':'Deactivated placement',`${SITES[i.site].name} · ${pageName(i.site,i.pt)} · ${i.pos}`); render(); };
 
 /* ---- Rate card ---- */
 VIEWS.pricing = () => `<div class="grid g2">${panel('Commercial models', `<div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Charged on</th><th>Where it's used</th><th class="n">Guide price</th></tr></thead><tbody>
   ${[['CPM','1,000 viewable impressions','Awareness, launch, audience packages','₹140 – ₹520'],['CPC','Valid click after IVT filtering','Traffic, finance, insurance','₹8 – ₹25'],['CPA / lead','De-duplicated lead or defined conversion','Lead gen, test drives, dealer leads','₹300 – ₹1,200'],['Fixed sponsorship','Flat fee for a time-bound roadblock','Homepage takeover, launch day','₹60K – ₹5L / day'],['Package','Bundle of audience + sites at a set CPM','Mass, Entry, Premium, EV…','see packages'],['Premium placement','Floor × multiplier on high-demand slots','Billboard, masthead, compare pages','1.3× – 2.4×']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="ink2">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})}
   ${panel('Premium multipliers', `<div class="tbl-wrap"><table><thead><tr><th>Placement or context</th><th class="n">Multiplier</th></tr></thead><tbody>${[['Expandable masthead',2.4],['In-article / outstream video',3.0],['Half-page 300x600',1.8],['Billboard 970x250',1.6],['EMI / finance pages',1.4],['Comparison pages',1.35],['Offers pages',1.3],['EV pages',1.3],['Model pages',1.25]].map(([l,m])=>`<tr><td>${l}</td><td class="n mono">${m.toFixed(2)}×</td></tr>`).join('')}</tbody></table></div>`, {pad:false})}</div>
   ${panel('Audience package pricing', `<div class="tbl-wrap"><table><thead><tr><th>Package</th><th>Websites</th><th class="n">Users</th><th class="n">Rate card CPM (₹)</th></tr></thead><tbody>${PACKAGES.map(p=>`<tr><td><b>${p.name}</b><div class="muted" style="font-size:12px">${p.desc}</div></td><td><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div></td><td class="n">${fmtN(estimateAudience(p.aud,p.sites).users)}</td><td class="n"><input type="number" id="pk-${p.id}" aria-label="CPM for ${p.name}" value="${p.cpm}" data-act-change="pkg-cpm" data-id="${p.id}" style="width:90px;text-align:right;padding:4px 6px"></td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'Phase 3 adds automated pricing from sell-through and demand'})}`;
-ACT_CHANGE['pkg-cpm'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); const o=p.cpm; p.cpm=+el.value||o; audit('ops@torque','Admin','Changed package CPM',`${p.name}: ₹${o} → ₹${p.cpm}`); toast('Rate card updated'); };
+ACT_CHANGE['pkg-cpm'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); const o=p.cpm; p.cpm=+el.value||o; audit('ops@reachiq','Admin','Changed package CPM',`${p.name}: ₹${o} → ₹${p.cpm}`); toast('Rate card updated'); };
 
 /* ---- Ad server simulator ---- */
 const SIM_BRANDS = { car:['Maruti','Hyundai','Tata','Mahindra','Kia','Toyota','Honda','MG','BMW','Mercedes'], bike:['Hero','Honda','TVS','Bajaj','RE','KTM','Ather','OlaE'] };
@@ -128,7 +128,7 @@ ACT.bulk = () => {
   }
   times.sort((a,b)=>a-b);
   S.bulk={n:N, filled, rev, capped, p50:times[Math.floor(N*.5)], p99:times[Math.floor(N*.99)], wins:Object.entries(wins).sort((a,b)=>b[1]-a[1]), reasons:Object.entries(reasons).sort((a,b)=>b[1]-a[1])};
-  audit('ops@torque','Admin','Ran delivery simulation',`10,000 requests · ${pct(filled/N,1)} fill`); render(); toast('Simulation complete');
+  audit('ops@reachiq','Admin','Ran delivery simulation',`10,000 requests · ${pct(filled/N,1)} fill`); render(); toast('Simulation complete');
 };
 
 /* ---- Audience engine ---- */
@@ -192,7 +192,7 @@ VIEWS.privacy = () => { const g=S.gov;
      <div><div class="eyebrow" style="color:var(--bad);margin-bottom:6px">Never shared</div><ul style="margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px"><li>Name, phone number, email</li><li>Individual browsing history</li><li>Individual user identity or IDs</li><li>Row-level logs or cohort exports</li></ul></div></div>
      <div class="note" style="margin-top:14px">Role-based access: Advertiser users see only their own account. Ad Ops can edit inventory and pricing. Only the Data Governance role can change the controls on the left; every change is written to the audit log.</div>`)}</div>
   ${panel('Audit log', `<div class="tbl-wrap" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Time (IST)</th><th>Actor</th><th>Role</th><th>Action</th><th>Detail</th></tr></thead><tbody>${AUDIT.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${esc(r[1])}</td><td><span class="tag">${r[2]}</span></td><td><b>${esc(r[3])}</b></td><td class="ink2">${esc(r[4])}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'append-only, retained 7 years'})}`; };
-ACT['save-gov'] = () => { audit('dpo@torque','Governance','Updated data controls',`k=${S.gov.k}, report k=${S.gov.repK}, retention=${S.gov.retention}d, consent=${S.gov.consent}`); toast('Controls saved and logged'); render(); };
+ACT['save-gov'] = () => { audit('dpo@reachiq','Governance','Updated data controls',`k=${S.gov.k}, report k=${S.gov.repK}, retention=${S.gov.retention}d, consent=${S.gov.consent}`); toast('Controls saved and logged'); render(); };
 
 /* model switch sets sensible default bid */
 const _set = ACT.set; ACT.set = el => { if (el.dataset.path==='draft.model'){ S.draft.bid = {CPM:260,CPC:12,CPL:450,Sponsorship:400000}[el.dataset.val]; } _set(el); };

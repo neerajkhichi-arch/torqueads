@@ -1,5 +1,5 @@
 /* =========================================================
-   CHANNELS — take Torque cohorts off-site (YouTube, Meta) and
+   CHANNELS — take ReachIQ cohorts off-site (YouTube, Meta) and
    onto a partner publisher network + open exchange.
    Loaded after 05_admin.js; extends the wizard, forecast,
    reports, navigation and admin console.
@@ -73,23 +73,23 @@ h3 .chmono,h3 .chlogo,b .chmono,b .chlogo{margin-right:2px}
 
 /* ---------- channel catalogue ---------- */
 const CH = {
-  owned:  {name:'Torque sites',      icon:'language',      desc:'CarDekho, BikeDekho and ZigWheels — our own pages, first-party cohorts, full control.', color:'var(--c1)'},
+  owned:  {name:'ReachIQ sites',      icon:'language',      desc:'CarDekho, BikeDekho and ZigWheels — our own pages, first-party cohorts, full control.', color:'var(--c1)'},
   youtube:{name:'YouTube',           icon:'smart_display', desc:'Your cohort becomes a GA4 audience automatically and reaches YouTube through the GA4 360 → Google Ads link — nothing is uploaded. Runs as Demand Gen: in-stream, Shorts and feeds.', color:'var(--c2)'},
   meta:   {name:'Meta',              icon:'diversity_3',   desc:'Facebook and Instagram via Custom Audiences built from the same consented cohorts.', color:'var(--c3)'},
-  network:{name:'Publisher network', icon:'hub',           desc:'Partner blogs and sites running the Torque tag, plus the open exchange via OpenRTB.', color:'var(--c4)'},
+  network:{name:'Publisher network', icon:'hub',           desc:'Partner blogs and sites running the ReachIQ tag, plus the open exchange via OpenRTB.', color:'var(--c4)'},
 };
 const CH_ORDER = ['youtube','meta','owned','network'];
-const LIVE_CH = ['youtube','meta'];   // Torque sites and the publisher network come in a later phase
+const LIVE_CH = ['youtube','meta'];   // ReachIQ sites and the publisher network come in a later phase
 const OFFSITE = {
   consent:.58,        // share of cohort users who consented to off-site ad personalisation
   identifiable:.46,   // share with a hashed email / phone on file (logged-in, lead, app)
-  idSync:.38,         // share recognised on partner sites via Torque ID sync
+  idSync:.38,         // share recognised on partner sites via ReachIQ ID sync
   match:{youtube:.52, meta:.61},
   googleMatch:.72,    // share of consented GA4 visitors Google can recognise on YouTube (signed-in)
-  minList:{youtube:1000, meta:10000},   // Google won't serve lists under ~1,000; Torque rule for Meta uploads
+  minList:{youtube:1000, meta:10000},   // Google won't serve lists under ~1,000; ReachIQ rule for Meta uploads
   perUser:{youtube:7, meta:9, network:12},    // monthly ad opportunities per matched user
   media:{youtube:80, meta:40, network:70, exchange:48},  // ₹ CPM, 2026 P75 buying cost
-  dataFee:40,          // ₹ CPM Torque audience fee on off-site delivery
+  dataFee:40,          // ₹ CPM ReachIQ audience fee on off-site delivery
   mgmt:.15,            // managed-service fee on media
   minMatched:10000,
 };
@@ -180,16 +180,16 @@ function forecastChannels(d){
 }
 
 /* ---------- GA4 audiences (YouTube) ---------- */
-const GA4_PROPS = [['cd','CarDekho','151299973',37],['bd','BikeDekho','346078998',22],['zw','ZigWheels','—',18]];  // [site, name, property, Torque audiences in use]
+const GA4_PROPS = [['cd','CarDekho','151299973',37],['bd','BikeDekho','346078998',22],['zw','ZigWheels','—',18]];  // [site, name, property, ReachIQ audiences in use]
 const GA4_LIMIT = 400;
-const ga4Key = name => 'Torque | ' + String(name||'').toLowerCase().replace(/[^a-z0-9₹]+/g,'-').replace(/^-|-$/g,'');
+const ga4Key = name => 'ReachIQ | ' + String(name||'').toLowerCase().replace(/[^a-z0-9₹]+/g,'-').replace(/^-|-$/g,'');
 const GA4_READY = new Set();            // filled below: packages + saved audiences are kept warm
 const ga4State = d => { const k = ga4Key(d.audienceName); const custom = d.audienceName==='Custom audience' || d.audSrc==='custom';
   return {key:k, ready: !custom && GA4_READY.has(k)}; };
 function ga4Card(d){ const g = ga4State(d); const sites = (d.sites?.length? d.sites : ['cd','bd','zw']).map(s=>SITES[s].name).join(' · ');
   return `<div class="ga4row"><span class="msi" style="color:${g.ready?'var(--good, #188038)':'var(--warn, #b06000)'}">${g.ready?'check_circle':'hourglass_top'}</span>
     <div><b style="font-weight:500">Google audience: ${esc(g.key)}</b><div class="muted" style="font-size:12.5px">${g.ready
-      ? `Ready on YouTube · GA4 audience on ${sites}, shared to Torque's Google Ads account`
+      ? `Ready on YouTube · GA4 audience on ${sites}, shared to ReachIQ's Google Ads account`
       : `Will be created in GA4 automatically when you launch (${sites}). Fills from that moment — usually ready in 24–48 h; the YouTube line starts as soon as it passes ~1,000 users.`}</div></div></div>`; }
 
 /* ---------- wizard: Channels step replaces Websites ---------- */
@@ -205,10 +205,10 @@ function ensureDraftChannels(d){ d.channels = (d.channels||[]).filter(c=>LIVE_CH
 
 WIZ_STEPS[1] = d => { ensureDraftChannels(d); const has = ch => d.channels.includes(ch);
   const card = ch => { const u = chAudience(ch, d); if (!LIVE_CH.includes(ch)) return `<div class="opt soon" aria-disabled="true"><b style="display:flex;gap:8px;align-items:center">${chBadge(ch)}${CH[ch].name}<span class="soontag">Coming later</span></b><small>${CH[ch].desc}</small></div>`; return `<button class="opt" data-act="toggle" data-path="draft.channels" data-val="${ch}" aria-pressed="${has(ch)}"><b style="display:flex;gap:8px;align-items:center">${chBadge(ch)}${CH[ch].name}</b><small>${CH[ch].desc}</small><small style="color:var(--ink)">${fmtN(u)} reachable in this audience</small></button>`; };
-  return `<p class="muted" style="margin:0">Reach your audience on YouTube and Meta. Our own sites and partner publishers will be added in a later phase. Your audience list is never shared with you or other advertisers; Torque runs the off-site buys in its own managed accounts.</p>
+  return `<p class="muted" style="margin:0">Reach your audience on YouTube and Meta. Our own sites and partner publishers will be added in a later phase. Your audience list is never shared with you or other advertisers; ReachIQ runs the off-site buys in its own managed accounts.</p>
   <div class="opt-grid">${CH_ORDER.map(card).join('')}</div>
-  ${has('owned')?`<div class="chcard"><h3>${msi('language','s20')} Torque sites</h3>${chips('draft.sites',Object.values(SITES).map(s=>[s.id,`${s.name} <span class="muted">· ${fmtN(s.uv)} users</span>`]),d.sites)}</div>`:''}
-  ${has('youtube')?`<div class="chcard"><h3>${msi('smart_display','s20')} YouTube formats</h3>${chips('draft.yt.formats',[['instream','Skippable in-stream'],['nonskip','Non-skippable (≤15 s)'],['bumper','Bumper (6 s)'],['shorts','Shorts'],['infeed','In-feed']],d.yt.formats)}<p class="muted" style="margin:0;font-size:12.5px">${ga4Card(d)}Bought as a Demand Gen campaign in Torque's Google Ads account; Google places the ads across the YouTube surfaces you select.</p>${''}</div>`:''}
+  ${has('owned')?`<div class="chcard"><h3>${msi('language','s20')} ReachIQ sites</h3>${chips('draft.sites',Object.values(SITES).map(s=>[s.id,`${s.name} <span class="muted">· ${fmtN(s.uv)} users</span>`]),d.sites)}</div>`:''}
+  ${has('youtube')?`<div class="chcard"><h3>${msi('smart_display','s20')} YouTube formats</h3>${chips('draft.yt.formats',[['instream','Skippable in-stream'],['nonskip','Non-skippable (≤15 s)'],['bumper','Bumper (6 s)'],['shorts','Shorts'],['infeed','In-feed']],d.yt.formats)}<p class="muted" style="margin:0;font-size:12.5px">${ga4Card(d)}Bought as a Demand Gen campaign in ReachIQ's Google Ads account; Google places the ads across the YouTube surfaces you select.</p>${''}</div>`:''}
   ${has('meta')?`<div class="chcard"><h3>${msi('diversity_3','s20')} Meta placements</h3>${chips('draft.meta.platforms',[['fb','Facebook'],['ig','Instagram']],d.meta.platforms)}${chips('draft.meta.placements',[['feed','Feed'],['stories','Stories'],['reels','Reels']],d.meta.placements)}</div>`:''}
   ${has('network')?`<div class="chcard"><h3>${msi('hub','s20')} Publisher network</h3><div class="f"><span>Content categories</span>${chips('draft.net.cats',NET_CATS.map(c=>[c,`${c} <span class="muted">· ${netLive().filter(p=>p.cat===c).length}</span>`]),d.net.cats)}</div>
      <label class="chk" for="net-ex"><input id="net-ex" type="checkbox" data-bind="draft.net.exchange" data-rr="1" ${d.net.exchange?'checked':''}> Also buy the open exchange (OpenRTB) — ${EXCHANGE.sites}</label>
@@ -216,7 +216,7 @@ WIZ_STEPS[1] = d => { ensureDraftChannels(d); const has = ch => d.channels.inclu
   ${(has('youtube')||has('meta'))?`<div class="note">Off-site reach counts only users who <b>allowed ad personalisation</b> (${pct(OFFSITE.consent,0)} of the cohort). <b>YouTube</b> reaches them through GA4 audiences — any consented visitor Google recognises, no login needed. <b>Meta</b> needs a hashed email or phone (${pct(OFFSITE.identifiable,0)}) and its match rate. Minimum ${fmtN(OFFSITE.minList.youtube)} users on YouTube, ${fmtN(OFFSITE.minList.meta)} on Meta.</div>`:''}`;
 };
 ACT.wiz = el => { const i=+el.dataset.i; if (i<0||i>=WIZ.length) return; const d=S.draft; ensureDraftChannels(d);
-  if (S.wiz===1 && i>1){ if (!d.channels.length){ toast('Choose at least one channel'); return; } if (d.channels.includes('owned') && !d.sites.length){ toast('Pick at least one Torque site, or turn Torque sites off'); return; } if (d.channels.includes('network') && !d.net.cats.length && !d.net.exchange){ toast('Pick at least one publisher category'); return; } }
+  if (S.wiz===1 && i>1){ if (!d.channels.length){ toast('Choose at least one channel'); return; } if (d.channels.includes('owned') && !d.sites.length){ toast('Pick at least one ReachIQ site, or turn ReachIQ sites off'); return; } if (d.channels.includes('network') && !d.net.cats.length && !d.net.exchange){ toast('Pick at least one publisher category'); return; } }
   S.wiz=i; render(); };
 
 /* Inventory step: owned-site pages only */
@@ -235,7 +235,7 @@ function budgetOffsite(d){ d.model='CPM'; const days=Math.max(1,Math.round((new 
     <label class="f" for="d-daily">Daily budget cap (₹)<input id="d-daily" type="number" min="0" step="1000" data-bind="draft.daily" data-live="fc" value="${d.daily}"></label>
     <label class="f" for="d-start">Start<input id="d-start" type="date" data-bind="draft.start" data-rr="1" value="${d.start}"></label>
     <label class="f" for="d-end">End<input id="d-end" type="date" data-bind="draft.end" data-rr="1" value="${d.end}"></label></div>
-    <div class="note">Even pacing target: <b>${fmtINRx(d.budget/days)}/day</b> over ${days} days. YouTube and Meta are bought on CPM in Torque's accounts; delivery stops automatically when spend reaches the total budget.</div>`; }
+    <div class="note">Even pacing target: <b>${fmtINRx(d.budget/days)}/day</b> over ${days} days. YouTube and Meta are bought on CPM in ReachIQ's accounts; delivery stops automatically when spend reaches the total budget.</div>`; }
 WIZ_STEPS[5] = d => { ensureDraftChannels(d); if (d.channels.includes('owned')) return _freq(d);
   return `<div class="opt-grid">${[[1,'1 per person / day','Best for launches'],[3,'3 per person / day','Balance of reach and recall'],[2,'2 per person / week','Light-touch, always-on']].map(([n,l,t])=>{ const per = l.includes('week')?'week':'day'; return `<button class="opt" data-act="freq" data-n="${n}" data-per="${per}" aria-pressed="${d.freq.n===n&&d.freq.per===per}"><b>${l}</b><small>${t}</small></button>`; }).join('')}</div>
      <div class="grid g2"><label class="f" for="d-fn">Custom cap — impressions<input id="d-fn" type="number" min="1" max="50" data-bind="draft.freq.n" data-rr="1" value="${d.freq.n}"></label>
@@ -245,7 +245,7 @@ WIZ_STEPS[4] = d => { ensureDraftChannels(d); const sp = effSplit(d);
   const split = d.channels.length>1 ? `<div class="chcard"><h3>${msi('donut_large','s20')} Budget split by channel</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n">Share (%)</th><th class="n">Budget</th><th class="n">Buying CPM</th></tr></thead><tbody>
     ${d.channels.map(ch=>`<tr><td>${chTag(ch)}</td><td class="n"><input type="number" min="0" max="100" id="sp-${ch}" aria-label="${CH[ch].name} share" value="${Math.round((+d.split[ch]||0))}" data-bind="draft.split.${ch}" data-live="fc" data-rr="1" style="width:90px;text-align:right;height:34px"></td><td class="n">${fmtINR(d.budget*sp[ch])}</td><td class="n">₹${Math.round(chCpm(ch,d))}</td></tr>`).join('')}</tbody></table></div>
-    <p class="muted" style="margin:0;font-size:12.5px">Shares are normalised to 100%. Off-site CPM = platform media + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} Torque audience fee. ${d.channels.includes('owned')&&d.model!=='CPM'&&d.model!=='Sponsorship'?`Your ${d.model} price applies to Torque sites; off-site channels are bought on CPM and reported against the same goal.`:''}</p></div>` : '';
+    <p class="muted" style="margin:0;font-size:12.5px">Shares are normalised to 100%. Off-site CPM = platform media + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} ReachIQ audience fee. ${d.channels.includes('owned')&&d.model!=='CPM'&&d.model!=='Sponsorship'?`Your ${d.model} price applies to ReachIQ sites; off-site channels are bought on CPM and reported against the same goal.`:''}</p></div>` : '';
   return (d.channels.includes('owned') ? _bud(d) : budgetOffsite(d)) + split; };
 
 /* Creative step: ad formats per channel (horizontal 16:9, vertical 9:16, feed 4:5 / 1:1) */
@@ -284,7 +284,7 @@ WIZ_STEPS[6] = d => { ensureDraftChannels(d); d.assets ||= {}; const cr=d.creati
   if (!owned){ // no banner or site preview when our sites are not a channel
     base = base.replace(/<label class="f" for="cr-file">[\s\S]*?<\/label>/, '');
     base = base.replace(/<div class="grid g2" style="gap:6px"><label class="f" for="cr-c1">[\s\S]*?<\/label><\/div>/, '');
-    base = base.replace('utm_source=torque&amp;utm_medium=display', 'utm_source={youtube|meta}&amp;utm_medium=paid_video');
+    base = base.replace('utm_source=reachiq&amp;utm_medium=display', 'utm_source={youtube|meta}&amp;utm_medium=paid_video');
     const i = base.indexOf('<div class="stack"><div class="eyebrow">Preview on');
     base = base.slice(0, i) + `<div class="stack"><div class="eyebrow">Formats this campaign needs</div>${shapes.length? shapes.map(s=>`<div class="fneed">${msi(SHAPES[s].icon,'s20')}<div><b>${SHAPES[s].label}</b><small>${need[s].map(([ch,k])=>CH[ch].name+' '+PLACEMENTS[ch][k][0]).join(' · ')}</small></div>${(d.assets[s])?'<span class="pill live">Uploaded</span>':'<span class="pill limited">To upload</span>'}</div>`).join('') : '<p class="muted">Pick YouTube formats or Meta placements in the Channels step.</p>'}</div></div>`;
   }
@@ -331,7 +331,7 @@ forecastPanel = function(){
     <div><div class="eyebrow">Estimated reach, all channels</div><div class="big">${fmtN(fc.reach)}</div><div class="muted" style="font-size:12px">${fmtN(fc.imps)} impressions · ${fc.days} days · de-duplicated across channels</div>
       ${(()=>{ const pool=Math.max(1,cohortPool(d.audience)); const sh=Math.min(100,Math.round(fc.reach/pool*100)); return `<div class="meter" role="img" aria-label="${sh}% of the audience reached"><span style="width:${sh}%"></span></div><div class="meter-l"><span>${sh}% of the audience reached</span><span>${fmtN(pool)} in audience</span></div>`; })()}</div>
     <div class="stack" style="gap:10px">${fc.rows.map(r=>`<div style="display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px">${chBadge(r.ch)}<span>${CH[r.ch].name}</span><b style="font-weight:500">${fmtN(r.reach)}</b><span></span><span class="muted" style="font-size:12px">${fmtN(r.users)} in audience · ${fmtN(r.imps)} impr.</span><span class="muted" style="font-size:12px">${fmtINR(r.budget)}</span><span></span><div class="meter thin" style="grid-column:2/4"><span style="width:${Math.min(100,Math.round(r.reach/Math.max(1,fc.reach)*100))}%;${r.ch==='meta'?'background:linear-gradient(90deg,#8B5CF6,#C084FC)':r.ch==='youtube'?'background:linear-gradient(90deg,#E8710A,#F59E0B)':''}"></span></div></div>`).join('')}</div>
-    <div class="funnel">${[['Selected audience', esc(d.audienceName)],...(d.channels.includes('owned')?[['Torque-site placements', `${f.invCount} on ${d.sites.map(s=>SITES[s].name).join(', ')}`]]:[]),['Flight', `${dstr(d.start)} – ${dstr(d.end)}`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right">${v}</b></div>`).join('')}</div>
+    <div class="funnel">${[['Selected audience', esc(d.audienceName)],...(d.channels.includes('owned')?[['ReachIQ-site placements', `${f.invCount} on ${d.sites.map(s=>SITES[s].name).join(', ')}`]]:[]),['Flight', `${dstr(d.start)} – ${dstr(d.end)}`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right">${v}</b></div>`).join('')}</div>
     ${verdict}
     <p class="muted" style="font-size:11.5px;margin:0">Advertisers only ever see aggregated counts. Off-site figures assume consent, ID coverage and platform match rates shown in Reach planner.</p></div>`;
 };
@@ -362,12 +362,12 @@ VIEWS.reach = () => {
   ${kpis([['Cohort',fmtN(pool),'60-day audience, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
   ${panel('Where this audience can run', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n m">Reachable users</th><th class="n m">Match / coverage</th><th class="n m">Monthly impressions</th><th class="n m">Buying CPM</th><th>Formats</th><th>Status</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${!LIVE_CH.includes(r.ch)?'<span class="pill">Coming later</span>':r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
-  ${panel('How your audience travels — without leaving Torque', `<div class="flow">${[
+  ${panel('How your audience travels — without leaving ReachIQ', `<div class="flow">${[
     ['person_search','Cohort built','Page views on our 3 sites → price, body type, intent'],
     ['verified_user','Consent check','Only users who opted in to off-site personalisation'],
-    ['tag','Hashed IDs','SHA-256 email / phone, or Torque ID for partner sites'],
+    ['tag','Hashed IDs','SHA-256 email / phone, or ReachIQ ID for partner sites'],
     ['join','Platform match','Google / Meta match inside their systems'],
-    ['campaign','Torque-managed buy','Runs in Torque\'s ad accounts on your behalf'],
+    ['campaign','ReachIQ-managed buy','Runs in ReachIQ\'s ad accounts on your behalf'],
     ['bar_chart','Aggregated reporting','Reach, frequency, views and video completion — never the list']].map(([i,t,s])=>`<div class="st"><span class="msi">${i}</span><b>${t}</b><span>${s}</span></div>`).join('')}</div>`)}`;
 };
 ACT['rp-plan'] = () => { const src=audFromKey(S.rp.aud); S.draft=newDraft({audience:clone(src.aud), audienceName:src.name, audSrc:'custom', channels:CH_ORDER.slice(), split:{owned:45,youtube:20,meta:20,network:15}}); S.wiz=1; go('create'); };
@@ -378,25 +378,25 @@ VIEWS.offsite = () => {
   const lines = list.flatMap(c=>c.channels.filter(ch=>ch==='youtube'||ch==='meta').map(ch=>{ const sp=effSplit(c)[ch]; const r=rng(c.id+ch); const st=status(c);
     const imps=Math.round(c.stats.imps*sp*(ch==='youtube'?.55:.8)); const matched=chAudience(ch,c);
     return {c, ch, st, matched, imps, spend:c.stats.spend*sp, views: ch==='youtube'? Math.round(imps*(.28+r()*.08)) : 0, clicks: Math.round(imps*(ch==='meta'?.011:.004)*(0.9+r()*.2)), sync: st==='sched'?'Scheduled':'Synced · today 06:00'}; }));
-  return `<div class="note">Off-site campaigns run in Torque-managed Google Ads and Meta accounts, using your Torque cohort. You approve creative and budget here; Torque handles audience sync, platform setup and optimisation.</div>
+  return `<div class="note">Off-site campaigns run in ReachIQ-managed Google Ads and Meta accounts, using your ReachIQ cohort. You approve creative and budget here; ReachIQ handles audience sync, platform setup and optimisation.</div>
   ${lines.length ? panel('Off-site line items', `<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Status</th><th>Audience sync</th><th class="n m">Matched users</th><th class="n m">Impr.</th><th class="n m">Views</th><th class="n m">View rate</th><th class="n m">Cost</th></tr></thead><tbody>
     ${lines.map(l=>`<tr><td><button class="cname" data-act="open-rep" data-id="${l.c.id}">${esc(l.c.name)}</button><div class="muted" style="font-size:12.5px">${esc(l.c.audienceName)}</div></td><td>${chTag(l.ch)}</td><td>${pill(l.st)}</td><td>${l.sync}</td><td class="n">${fmtN(l.matched)}</td><td class="n">${fmtN(l.imps)}</td><td class="n">${l.views?fmtN(l.views):'—'}</td><td class="n">${l.views?pct(l.views/Math.max(1,l.imps),1):'—'}</td><td class="n">${fmtINR(l.spend)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
     : `<div class="panel"><div class="body stack"><b>No YouTube or Meta campaigns yet</b><span class="muted">Add YouTube or Meta in the Channels step of a new campaign to reach your cohort off-site.</span><div><button class="btn pri" data-act="rp-plan">Plan an off-site campaign</button></div></div></div>`}
   <div class="grid g2">${panel('YouTube', `<div class="stack"><div class="row" style="gap:6px">${['Skippable in-stream','Bumper (6 s)','Shorts','In-feed video'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM or CPV. Reported as impressions, views, view rate and video completion.</p></div>`)}
-    ${panel('Meta', `<div class="stack"><div class="row" style="gap:6px">${['Facebook Feed','Instagram Feed','Stories','Reels'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM. Loans, insurance and similar ads may fall under Meta's special ad category rules, which limit audience targeting — Torque checks this before launch.</p></div>`)}</div>`;
+    ${panel('Meta', `<div class="stack"><div class="row" style="gap:6px">${['Facebook Feed','Instagram Feed','Stories','Reels'].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted" style="margin:0">Bought on CPM. Loans, insurance and similar ads may fall under Meta's special ad category rules, which limit audience targeting — ReachIQ checks this before launch.</p></div>`)}</div>`;
 };
 
 /* ---------- ADVERTISER: Publisher network ---------- */
 VIEWS['network-adv'] = () => {
   const cat=S.netAdv.cat; const pubs=netLive().filter(p=>cat==='all'||p.cat===cat);
   const tot = sum(netLive().map(p=>p.pv*2.4));
-  return kpis([['Partner publishers',netLive().length,`${NET_CATS.length} content categories`],['Monthly impressions',fmtN(tot),'direct, Torque tag'],['Open exchange',fmtN(EXCHANGE.imps),'monthly, via OpenRTB'],['Avg. brand safety',Math.round(sum(netLive().map(p=>p.safety))/netLive().length)+'/100','verified quarterly']])
+  return kpis([['Partner publishers',netLive().length,`${NET_CATS.length} content categories`],['Monthly impressions',fmtN(tot),'direct, ReachIQ tag'],['Open exchange',fmtN(EXCHANGE.imps),'monthly, via OpenRTB'],['Avg. brand safety',Math.round(sum(netLive().map(p=>p.safety))/netLive().length)+'/100','verified quarterly']])
   + panel('Publishers', `<div class="tbar"><div class="filter" style="gap:8px;flex-wrap:wrap">${['all',...NET_CATS].map(c=>`<button class="chipv" data-act="set" data-path="netAdv.cat" data-val="${c}" aria-pressed="${cat===c}">${c==='all'?'All categories':c}</button>`).join('')}</div></div>
     <div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>Category</th><th class="n m">Monthly users</th><th class="n m">Monthly impr.</th><th class="n m">Auto-intent readers</th><th class="n m">Brand safety</th><th class="n m">Floor CPM</th></tr></thead><tbody>
     ${pubs.map(p=>`<tr><td><b style="font-weight:500">${p.name}</b><div class="muted mono">${p.domain}</div></td><td><span class="tag">${p.cat}</span></td><td class="n">${fmtN(p.uv)}</td><td class="n">${fmtN(p.pv*2.4)}</td><td class="n">${pct(p.ctx,0)}</td><td class="n">${p.safety}</td><td class="n">₹${Math.round(OFFSITE.media.network*(0.8+p.ctx*.6))}</td></tr>`).join('')}
     <tr class="total"><td><b style="font-weight:500">${EXCHANGE.name}</b><div class="muted">${EXCHANGE.sites}</div></td><td><span class="tag">All</span></td><td class="n">—</td><td class="n">${fmtN(EXCHANGE.imps)}</td><td class="n">contextual</td><td class="n">pre-bid filtered</td><td class="n">₹${EXCHANGE.cpm}</td></tr></tbody></table></div>`,
     {pad:false, actions:`<button class="btn pri" data-act="net-plan">Use in a campaign</button>`})
-  + `<div class="note">How targeting works on partner sites: readers already in your Torque cohort are recognised through a consented Torque ID sync; everyone else is targeted by page context (auto, finance, travel content). Sample publishers shown — names are placeholders.</div>`;
+  + `<div class="note">How targeting works on partner sites: readers already in your ReachIQ cohort are recognised through a consented ReachIQ ID sync; everyone else is targeted by page context (auto, finance, travel content). Sample publishers shown — names are placeholders.</div>`;
 };
 ACT['net-plan'] = () => { const cat=S.netAdv.cat; S.draft=newDraft({channels:['network'], split:{network:100}, net:{cats:cat==='all'?NET_CATS.slice():[cat], exchange:false, safety:'strict'}}); S.wiz=1; go('create'); };
 
@@ -405,20 +405,20 @@ VIEWS.network = () => {
   const live=netLive(); const pend=NET_PUBS.filter(p=>p.status!=='Live');
   const imps=sum(live.map(p=>p.pv*2.4)); const fill=.41; const rev=imps*fill*OFFSITE.media.network/1000*23/30;
   const f=S.pubForm;
-  return kpis([['Live publishers',live.length,`${pend.length} in review`],['Monthly impressions',fmtN(imps),'Torque tag, direct'],['Fill rate',pct(fill,0),'rest to house / backfill'],['Gross revenue MTD',fmtINR(rev),'network'],['Publisher payouts MTD',fmtINR(sum(live.map(p=>p.pv*2.4*fill*OFFSITE.media.network/1000*p.share))*23/30),'rev share 60–72%']])
+  return kpis([['Live publishers',live.length,`${pend.length} in review`],['Monthly impressions',fmtN(imps),'ReachIQ tag, direct'],['Fill rate',pct(fill,0),'rest to house / backfill'],['Gross revenue MTD',fmtINR(rev),'network'],['Publisher payouts MTD',fmtINR(sum(live.map(p=>p.pv*2.4*fill*OFFSITE.media.network/1000*p.share))*23/30),'rev share 60–72%']])
   + panel('Partner publishers', `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>Category</th><th>Status</th><th class="n">Monthly users</th><th class="n">Monthly impr.</th><th class="n">Brand safety</th><th class="n">Rev share</th><th>Checks</th><th></th></tr></thead><tbody>
     ${NET_PUBS.map(p=>`<tr><td><b style="font-weight:500">${p.name}</b><div class="muted mono">${p.domain}</div></td><td><span class="tag">${p.cat}</span></td><td><span class="pill ${p.status==='Live'?'live':'limited'}">${p.status}</span></td><td class="n">${fmtN(p.uv)}</td><td class="n">${fmtN(p.pv*2.4)}</td><td class="n">${p.safety||'pending'}</td><td class="n">${pct(p.share,0)}</td>
       <td style="font-size:12.5px">${p.status==='Live'?'<span class="ok">✓</span> ads.txt · <span class="ok">✓</span> tag · <span class="ok">✓</span> content':'<span class="ok">✓</span> ads.txt · <span class="no">✕</span> tag · … content'}</td><td>${p.status!=='Live'?`<button class="btn sm" data-act="pub-approve" data-id="${p.id}">Approve</button>`:''}</td></tr>`).join('')}</tbody></table></div>`, {pad:false})
   + `<div class="grid g2">${panel('Onboard a publisher', `<div class="stack"><div class="grid g2" style="gap:10px"><label class="f" for="pf-n">Site name<input id="pf-n" type="text" data-bind="pubForm.name" value="${esc(f.name)}" placeholder="e.g. Highway Diaries"></label><label class="f" for="pf-d">Domain<input id="pf-d" type="text" data-bind="pubForm.domain" value="${esc(f.domain)}" placeholder="highwaydiaries.in"></label>
       <label class="f" for="pf-c">Category<select id="pf-c" data-bind="pubForm.cat">${NET_CATS.map(c=>`<option ${c===f.cat?'selected':''}>${c}</option>`).join('')}</select></label><label class="f" for="pf-pv">Monthly page views<input id="pf-pv" type="number" data-bind="pubForm.pv" value="${esc(f.pv)}" placeholder="500000"></label></div>
-      <div class="note">Next steps sent to the publisher: add the Torque line to <span class="mono">ads.txt</span>, install the Torque tag, pass content and brand-safety review (usually 2–3 days). Monthly payouts by bank transfer at the agreed revenue share.</div>
+      <div class="note">Next steps sent to the publisher: add the ReachIQ line to <span class="mono">ads.txt</span>, install the ReachIQ tag, pass content and brand-safety review (usually 2–3 days). Monthly payouts by bank transfer at the agreed revenue share.</div>
       <div><button class="btn pri" data-act="pub-add">Send invite</button></div></div>`)}
-    ${panel('Exchange connections (OpenRTB)', `<div class="tbl-wrap"><table><thead><tr><th>Exchange</th><th>Protocol</th><th>Status</th><th class="n">India monthly impr. (est.)</th></tr></thead><tbody>${SSPS.map(s=>`<tr><td><b style="font-weight:500">${s[0]}</b></td><td class="ink2" style="font-size:12.5px">${s[1]}</td><td><span class="pill sched">${s[2]}</span></td><td class="n">${s[3]}</td></tr>`).join('')}</tbody></table></div><div class="body" style="padding-top:0"><p class="muted" style="margin:0;font-size:12.5px">Torque bids as a buyer (DSP seat) into these exchanges, applying the same audience, frequency and brand-safety rules. Volumes are placeholders pending integration.</p></div>`, {pad:false})}</div>`;
+    ${panel('Exchange connections (OpenRTB)', `<div class="tbl-wrap"><table><thead><tr><th>Exchange</th><th>Protocol</th><th>Status</th><th class="n">India monthly impr. (est.)</th></tr></thead><tbody>${SSPS.map(s=>`<tr><td><b style="font-weight:500">${s[0]}</b></td><td class="ink2" style="font-size:12.5px">${s[1]}</td><td><span class="pill sched">${s[2]}</span></td><td class="n">${s[3]}</td></tr>`).join('')}</tbody></table></div><div class="body" style="padding-top:0"><p class="muted" style="margin:0;font-size:12.5px">ReachIQ bids as a buyer (DSP seat) into these exchanges, applying the same audience, frequency and brand-safety rules. Volumes are placeholders pending integration.</p></div>`, {pad:false})}</div>`;
 };
-ACT['pub-approve'] = el => { const p=NET_PUBS.find(x=>x.id===el.dataset.id); p.status='Live'; p.safety=p.safety||93; audit('ops@torque','Admin','Approved publisher',`${p.name} (${p.domain})`); toast(p.name+' is live on the network'); render(); };
+ACT['pub-approve'] = el => { const p=NET_PUBS.find(x=>x.id===el.dataset.id); p.status='Live'; p.safety=p.safety||93; audit('ops@reachiq','Admin','Approved publisher',`${p.name} (${p.domain})`); toast(p.name+' is live on the network'); render(); };
 ACT['pub-add'] = () => { const f=S.pubForm; if (!f.name.trim()||!f.domain.trim()){ toast('Add a site name and domain'); return; }
   NET_PUBS.push({id:'p'+(NET_PUBS.length+1), name:f.name.trim(), domain:f.domain.trim(), cat:f.cat, uv:(+f.pv||300000)/3.5, pv:+f.pv||300000, safety:0, status:'In review', share:.65, since:iso(TODAY), ctx:f.cat==='Auto'?.6:.08});
-  audit('ops@torque','Admin','Invited publisher',`${f.name} (${f.domain}) · ${f.cat}`); S.pubForm={name:'',domain:'',cat:'Auto',pv:''}; toast('Invite sent — publisher added as In review'); render(); };
+  audit('ops@reachiq','Admin','Invited publisher',`${f.name} (${f.domain}) · ${f.cat}`); S.pubForm={name:'',domain:'',cat:'Auto',pv:''}; toast('Invite sent — publisher added as In review'); render(); };
 
 /* ---------- ADMIN: Audience activation ---------- */
 const SYNCS = [];
@@ -430,15 +430,15 @@ const SYNCS = [];
 PACKAGES.forEach(p=>GA4_READY.add(ga4Key(p.name))); AUDIENCES.forEach(a=>GA4_READY.add(ga4Key(a.name)));
 const GA4_AUDS = (()=>{ const r=rng('ga4'); return [...GA4_READY].slice(0,9).map((k,i)=>({key:k, sites: i%3===2?'CarDekho · ZigWheels':'CarDekho · BikeDekho · ZigWheels',
   size: i===8 ? 780 : Math.round((cohortPool(PACKAGES[i%PACKAGES.length].aud)*OFFSITE.consent*OFFSITE.googleMatch)*(0.8+r()*.4)), status: i===8?'Filling':'Ready', used: i<6? 'Live campaign' : `${3+i} days ago`})); })();
-GA4_AUDS.push({key:'Torque | car.suv.10_20l.price.30d', sites:'CarDekho · ZigWheels', size:640, status:'Filling', used:'Created today'});
+GA4_AUDS.push({key:'ReachIQ | car.suv.10_20l.price.30d', sites:'CarDekho · ZigWheels', size:640, status:'Filling', used:'Created today'});
 VIEWS.activation = () => kpis([['Destinations','2','YouTube (GA4 audiences), Meta (Marketing API)'],['GA4 audiences',GA4_AUDS.length,`${GA4_AUDS.filter(a=>a.status==='Ready').length} ready on YouTube`],['Meta audiences synced',SYNCS.length,'refreshed daily'],['IDs uploaded',fmtN(sum(SYNCS.map(s=>s.uploaded))),'hashed, consented'],['Avg. match rate',pct(sum(SYNCS.map(s=>s.rate))/SYNCS.length,0),''],['Opt-outs applied (24h)','3,412','removed on next sync']])
-  + `<div class="grid g2">${['youtube','meta'].map(ch=>`<div class="chcard"><h3>${chBadge(ch)}${CH[ch].name}<span style="flex:1"></span><span class="pill live">Connected</span></h3><div class="muted" style="font-size:13px">${ch==='youtube'?'Cohorts are created as GA4 audiences on the CarDekho, BikeDekho and ZigWheels GA4 360 properties (Admin API) and shared to the Torque Google Ads account by the GA4 link. Nothing is uploaded; Google already sees these visits through the Google tag. Customer Match (Data Manager API) stays optional for logged-in users.':'Custom Audiences in the Torque Business Manager. POST /{audience_id}/users via Marketing API, max 10,000 records per call, matched within ~24 h; SHA-256 normalised email and phone.'}</div><div class="row" style="font-size:13px">${ch==='youtube'?`<span>Audiences: <b style="font-weight:500">${GA4_AUDS.length}</b></span><span>Status check: hourly</span><span>Archive after 60 days unused</span>`:`<span>Lists: <b style="font-weight:500">${SYNCS.length}</b></span><span>Matched users: <b style="font-weight:500">${fmtN(sum(SYNCS.map(s=>s.matched)))}</b></span><span>Refresh: daily 04:00 IST</span>`}</div></div>`).join('')}</div>`
+  + `<div class="grid g2">${['youtube','meta'].map(ch=>`<div class="chcard"><h3>${chBadge(ch)}${CH[ch].name}<span style="flex:1"></span><span class="pill live">Connected</span></h3><div class="muted" style="font-size:13px">${ch==='youtube'?'Cohorts are created as GA4 audiences on the CarDekho, BikeDekho and ZigWheels GA4 360 properties (Admin API) and shared to the ReachIQ Google Ads account by the GA4 link. Nothing is uploaded; Google already sees these visits through the Google tag. Customer Match (Data Manager API) stays optional for logged-in users.':'Custom Audiences in the ReachIQ Business Manager. POST /{audience_id}/users via Marketing API, max 10,000 records per call, matched within ~24 h; SHA-256 normalised email and phone.'}</div><div class="row" style="font-size:13px">${ch==='youtube'?`<span>Audiences: <b style="font-weight:500">${GA4_AUDS.length}</b></span><span>Status check: hourly</span><span>Archive after 60 days unused</span>`:`<span>Lists: <b style="font-weight:500">${SYNCS.length}</b></span><span>Matched users: <b style="font-weight:500">${fmtN(sum(SYNCS.map(s=>s.matched)))}</b></span><span>Refresh: daily 04:00 IST</span>`}</div></div>`).join('')}</div>`
   + panel('GA4 audiences (YouTube)', `<div class="tbl-wrap"><table><thead><tr><th>GA4 audience</th><th>Sites</th><th class="n">Size on YouTube</th><th>Status</th><th>Last used</th></tr></thead><tbody>
     ${GA4_AUDS.map(a=>`<tr><td class="mono" style="font-size:12.5px">${esc(a.key)}</td><td>${a.sites}</td><td class="n">${fmtN(a.size)}</td><td><span class="pill ${a.status==='Ready'?'live':'limited'}">${a.status}</span></td><td>${a.used}</td></tr>`).join('')}</tbody></table></div>
     <div class="row" style="padding:12px 16px;font-size:13px;gap:20px">${GA4_PROPS.map(([s,n,p,u])=>`<span>${n} <span class="muted">(${p})</span>: <b style="font-weight:500">${u}</b> / ${GA4_LIMIT} audience slots</span>`).join('')}</div>`,
     {pad:false, sub:'Created on demand when an advertiser picks a cohort; popular cohorts kept warm. Ready = visible in Google Ads and above ~1,000 users.'})
   + panel('Synced audiences (Meta)', `<div class="tbl-wrap"><table><thead><tr><th>Cohort</th><th>Destination</th><th class="n">Uploaded (consented)</th><th class="n">Matched</th><th class="n">Match rate</th><th>Last sync</th><th>Status</th><th></th></tr></thead><tbody>
-    ${SYNCS.map((s,i)=>`<tr><td><b style="font-weight:500">${esc(s.name)}</b></td><td>${chTag(s.ch)}</td><td class="n">${fmtN(s.uploaded)}</td><td class="n">${fmtN(s.matched)}</td><td class="n">${pct(s.rate,0)}</td><td>${s.last}</td><td><span class="pill ${s.status==='Active'?'live':'limited'}">${s.status}</span></td><td><button class="btn sm ghost" data-act="sync-now" data-i="${i}">Sync now</button></td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'Lists live only in Torque-owned accounts; advertisers never receive them'})
+    ${SYNCS.map((s,i)=>`<tr><td><b style="font-weight:500">${esc(s.name)}</b></td><td>${chTag(s.ch)}</td><td class="n">${fmtN(s.uploaded)}</td><td class="n">${fmtN(s.matched)}</td><td class="n">${pct(s.rate,0)}</td><td>${s.last}</td><td><span class="pill ${s.status==='Active'?'live':'limited'}">${s.status}</span></td><td><button class="btn sm ghost" data-act="sync-now" data-i="${i}">Sync now</button></td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:'Lists live only in ReachIQ-owned accounts; advertisers never receive them'})
   + `<div class="note"><b>Rules applied on every sync:</b> only users with off-site consent · withdrawn consent removed within 24 hours · no sensitive categories · Meta list must match ≥ ${fmtN(OFFSITE.minList.meta)} users and a YouTube GA4 audience ≥ ${fmtN(OFFSITE.minList.youtube)} before a campaign can use it · lists deleted on the platform 30 days after last use.</div>`;
 ACT['sync-now'] = el => { const s=SYNCS[+el.dataset.i]; const d=new Date(); s.last=`Today ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; audit('system','Governance','Synced audience',`${s.name} → ${CH[s.ch].name} · ${fmtN(s.matched)} matched`); toast(`${s.name} synced to ${CH[s.ch].name}`); render(); };
 
@@ -447,24 +447,24 @@ const _ov = VIEWS.overview;
 VIEWS.overview = () => { const by = CH_ORDER.map(ch=>[CH[ch].name, sum(CAMPAIGNS.map(c=>(effSplit(c)[ch]||0)*c.stats.spend))]);
   const netRev = sum(netLive().map(p=>p.pv*2.4*.41*OFFSITE.media.network/1000))*23/30;
   by[3][1] += netRev;
-  return _ov() + `<div class="grid g2">${panel('Revenue by channel (MTD)', hbars(by,{fmt:fmtINR}), {sub:'Torque sites include direct campaigns only in this view'})}${panel('Off-site & network at a glance', `<div class="stack" style="gap:10px;font-size:13.5px">${[['Audiences synced to YouTube / Meta', SYNCS.length, 'activation'],['Partner publishers live', netLive().length, 'network'],['Publishers in review', NET_PUBS.filter(p=>p.status!=='Live').length, 'network'],['Exchange connections planned', SSPS.length, 'network']].map(([l,v,go_])=>`<div class="row" style="justify-content:space-between"><span>${l}</span><span class="row"><b style="font-weight:500">${v}</b><button class="btn sm ghost" data-act="go" data-v="${go_}">Open</button></span></div>`).join('')}</div>`)}</div>`; };
+  return _ov() + `<div class="grid g2">${panel('Revenue by channel (MTD)', hbars(by,{fmt:fmtINR}), {sub:'ReachIQ sites include direct campaigns only in this view'})}${panel('Off-site & network at a glance', `<div class="stack" style="gap:10px;font-size:13.5px">${[['Audiences synced to YouTube / Meta', SYNCS.length, 'activation'],['Partner publishers live', netLive().length, 'network'],['Publishers in review', NET_PUBS.filter(p=>p.status!=='Live').length, 'network'],['Exchange connections planned', SSPS.length, 'network']].map(([l,v,go_])=>`<div class="row" style="justify-content:space-between"><span>${l}</span><span class="row"><b style="font-weight:500">${v}</b><button class="btn sm ghost" data-act="go" data-v="${go_}">Open</button></span></div>`).join('')}</div>`)}</div>`; };
 
 const _pr = VIEWS.pricing;
 VIEWS.pricing = () => _pr() + panel('Off-site and network pricing', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th>What the advertiser pays</th><th class="n">Sample buying CPM</th></tr></thead><tbody>
   <tr><td>${chTag('youtube')}</td><td>Platform media at cost + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} CPM audience fee</td><td class="n">₹${Math.round(OFFSITE.media.youtube*(1+OFFSITE.mgmt)+OFFSITE.dataFee)}</td></tr>
   <tr><td>${chTag('meta')}</td><td>Platform media at cost + ${pct(OFFSITE.mgmt,0)} management fee + ₹${OFFSITE.dataFee} CPM audience fee</td><td class="n">₹${Math.round(OFFSITE.media.meta*(1+OFFSITE.mgmt)+OFFSITE.dataFee)}</td></tr>
   <tr><td>${chTag('network')}</td><td>Network CPM (publisher gets 60–72%) + ₹${OFFSITE.dataFee/2} CPM when cohort-targeted</td><td class="n">₹${Math.round(OFFSITE.media.network+OFFSITE.dataFee/2)}</td></tr>
-  <tr><td><span class="chtag"><span class="msi">public</span>Open exchange</span></td><td>Clearing price + Torque margin + audience fee</td><td class="n">₹${Math.round(OFFSITE.media.exchange+OFFSITE.dataFee/2)}</td></tr></tbody></table></div>`, {pad:false, sub:'sample rates — to be set by Sales / Yield'});
+  <tr><td><span class="chtag"><span class="msi">public</span>Open exchange</span></td><td>Clearing price + ReachIQ margin + audience fee</td><td class="n">₹${Math.round(OFFSITE.media.exchange+OFFSITE.dataFee/2)}</td></tr></tbody></table></div>`, {pad:false, sub:'sample rates — to be set by Sales / Yield'});
 
 const _ar = VIEWS.arch;
 VIEWS.arch = () => _ar() + panel('Channels architecture', `<div class="tbl-wrap"><table><tbody>${[
   ['Channel router','Splits a campaign into per-channel line items and budgets; re-balances daily in Phase 2','Campaign service'],
   ['GA4 audience service','Turns each picked cohort into a GA4 audience on every site (find-or-create, reuse identical picks, archive unused); the GA4 → Google Ads link shares it for YouTube','GA4 Admin API (v1alpha) · Google Ads API'],
   ['Activation service (Meta)','Builds consented, hashed ID lists per cohort; pushes to Meta Marketing API (Custom Audiences); optional Google Customer Match via Data Manager API; daily refresh, opt-out purge','Worker · KMS for hashing salt'],
-  ['Off-site buyer','Creates YouTube buys as Demand Gen campaigns (classic Video campaigns are read-only in the API) and Meta campaign → ad set → ad in Torque-owned accounts','Google Ads API · Meta Marketing API'],
+  ['Off-site buyer','Creates YouTube buys as Demand Gen campaigns (classic Video campaigns are read-only in the API) and Meta campaign → ad set → ad in ReachIQ-owned accounts','Google Ads API · Meta Marketing API'],
   ['Reporting sync','Pulls impressions, views, clicks, cost and conversions hourly into unified reporting','Google Ads API reporting · Meta Insights API'],
   ['Pixel route (optional)','Fires cohort events via Meta Pixel / Conversions API and Google tag so platforms build audiences from site visitors — larger reach, needs explicit consent','Meta CAPI · Google tag'],
-  ['Publisher SDK / tag','Torque tag on partner sites calls the same /v1/decide API; ID sync with consent','Edge ad server'],
+  ['Publisher SDK / tag','ReachIQ tag on partner sites calls the same /v1/decide API; ID sync with consent','Edge ad server'],
   ['Publisher portal','Onboarding, ads.txt check, brand-safety review, earnings, payouts','Web app · ledger'],
   ['DSP bidder','OpenRTB 2.6 bidder for exchange supply; same targeting, caps and pacing','Go · < 80 ms bid timeout'],
   ['Unified reporting','Normalises platform metrics into one schema (impr., views, clicks, conversions) by channel','ClickHouse'],
@@ -472,8 +472,8 @@ VIEWS.arch = () => _ar() + panel('Channels architecture', `<div class="tbl-wrap"
 
 const _pv = VIEWS.privacy;
 VIEWS.privacy = () => panel('Off-site activation controls', `<div class="stack"><label class="chk" for="gv-os"><input id="gv-os" type="checkbox" checked disabled> Separate consent purpose for “personalised ads on other platforms” — users can opt in to on-site cohorts but out of off-site sharing</label>
-  <label class="chk" for="gv-os2"><input id="gv-os2" type="checkbox" checked disabled> Hash identifiers (SHA-256, normalised) before they leave Torque; raw email / phone never sent</label>
-  <label class="chk" for="gv-os3"><input id="gv-os3" type="checkbox" checked disabled> Lists stay in Torque-owned platform accounts; never shared to advertiser accounts</label>
+  <label class="chk" for="gv-os2"><input id="gv-os2" type="checkbox" checked disabled> Hash identifiers (SHA-256, normalised) before they leave ReachIQ; raw email / phone never sent</label>
+  <label class="chk" for="gv-os3"><input id="gv-os3" type="checkbox" checked disabled> Lists stay in ReachIQ-owned platform accounts; never shared to advertiser accounts</label>
   <label class="chk" for="gv-os4"><input id="gv-os4" type="checkbox" checked disabled> Minimum ${fmtN(OFFSITE.minList.meta)} matched users per Meta list, ${fmtN(OFFSITE.minList.youtube)} per YouTube GA4 audience · withdrawn consent purged within 24 hours</label>
   <p class="muted" style="margin:0;font-size:12.5px">These need Legal / DPO sign-off and matching updates to the consent notice and platform data-processing terms before launch.</p></div>`) + _pv();
 

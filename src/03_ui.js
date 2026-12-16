@@ -15,10 +15,10 @@ const S = {
   gov:{ k:K_ANON, repK:REPORT_K, retention:90, aggRetention:25, consent:true, gpc:true, sensitive:true },
   conv:[
     {name:'Test drive booked', type:'Lead', value:1500, window:30, src:'Pixel on thank-you page', count:412},
-    {name:'On-road price request', type:'Lead', value:600, window:14, src:'Torque lead form', count:1284},
+    {name:'On-road price request', type:'Lead', value:600, window:14, src:'ReachIQ lead form', count:1284},
     {name:'Brochure download', type:'Engagement', value:0, window:7, src:'Pixel event', count:2710},
   ],
-  utm:{ url:'https://example.com/terrain', source:'torque', medium:'display', campaign:'terrain_launch', content:'{placement}_{size}' },
+  utm:{ url:'https://example.com/terrain', source:'reachiq', medium:'display', campaign:'terrain_launch', content:'{placement}_{size}' },
 };
 
 /* ---------- small components ---------- */

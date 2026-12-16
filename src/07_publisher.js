@@ -1,6 +1,6 @@
 /* =========================================================
    PUBLISHER CONSOLE — AdSense-style self-serve onboarding for
-   blogs and sites joining the Torque Publisher Network, plus the
+   blogs and sites joining the ReachIQ Publisher Network, plus the
    admin review queue, policy workflow and payouts run.
    ========================================================= */
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -52,10 +52,10 @@ const siteById = id => PUB.sites.find(s=>s.id===id);
 const STATUS_TXT = {ready:['ready','Ready — ads serving'], review:['review','In review'], verify:['action','Verify ownership'], adstxt:['action','Add ads.txt'], rejected:['bad','Not approved'], limited:['action','Ad serving limited']};
 const statusChip = st => { const [c,t] = STATUS_TXT[st]||['review',st]; return `<span class="statuschip ${c}">${t}</span>`; };
 const VERIFY_TOKEN = 'tsv-8f3a2c91d7e4';
-const ADS_TXT_LINE = `torque-ads.example, ${PUB.id}, DIRECT, 7c3e91a2b4d5f608`;
-const TAG = `<script async src="https://tag.torque-ads.example/t.js?pub=${PUB.id}" crossorigin="anonymous"><\/script>`;
-function unitCode(u){ if (u.fmt==='auto') return TAG + `\n<!-- Auto ads: Torque places ads automatically on this site -->`;
-  return `<ins class="torque-ad" style="display:block"\n     data-pub="${PUB.id}"\n     data-unit="${u.id}"\n     data-format="${u.fmt}"${u.size!=='Responsive'&&u.size!=='Automatic'?`\n     data-size="${u.size}"`:''}></ins>\n<script>(window.torque = window.torque || []).push({});<\/script>`; }
+const ADS_TXT_LINE = `reachiq.example, ${PUB.id}, DIRECT, 7c3e91a2b4d5f608`;
+const TAG = `<script async src="https://tag.reachiq.example/t.js?pub=${PUB.id}" crossorigin="anonymous"><\/script>`;
+function unitCode(u){ if (u.fmt==='auto') return TAG + `\n<!-- Auto ads: ReachIQ places ads automatically on this site -->`;
+  return `<ins class="reachiq-ad" style="display:block"\n     data-pub="${PUB.id}"\n     data-unit="${u.id}"\n     data-format="${u.fmt}"${u.size!=='Responsive'&&u.size!=='Automatic'?`\n     data-size="${u.size}"`:''}></ins>\n<script>(window.reachiq = window.reachiq || []).push({});<\/script>`; }
 function codeBox(code, id){ return `<div class="codebox"><pre class="code" id="${id}">${esc(code)}</pre><button class="btn sm copy" data-act="copy" data-t="${id}">${msi('content_copy','s18')}Copy</button></div>`; }
 ACT.copy = el => { const t=$('#'+el.dataset.t).textContent; const done=()=>toast('Copied to clipboard'); try{ navigator.clipboard.writeText(t).then(done, ()=>{ selectText(el.dataset.t); toast('Press Ctrl/Cmd+C to copy'); }); }catch(e){ selectText(el.dataset.t); toast('Press Ctrl/Cmd+C to copy'); } };
 function selectText(id){ const r=document.createRange(); r.selectNodeContents($('#'+id)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -100,7 +100,7 @@ VIEWS['pub-home'] = () => {
   + `<div class="grid g-side">${panel(`Earnings — ${MON(0)}`, lineChart('ch-pub',labels,[{name:'Earnings',color:'var(--c1)',vals:rev,area:true}],{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}), {sub:'hover for values'})}
      ${panel('Your sites', `<div class="stack" style="gap:12px">${PUB.sites.map(s=>`<div class="row" style="justify-content:space-between"><span><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">${s.cat}${s.pvDay?` · ${fmtN(s.pvDay*30)} page views/month`:''}</div></span>${statusChip(s.status)}</div>`).join('')}<div><button class="btn" data-act="pub-new-site">${msi('add','s20')}Add a site</button></div></div>`)}</div>
   ${panel('Top ad units this month', pubUnitTable(), {pad:false, actions:'<button class="btn sm" data-act="go" data-v="pub-units">Manage ad units</button>'})}
-  <div class="note">Ads come from Torque advertisers (auto brands, EV makers, banks, insurers) who target readers by interest and context. You earn ${pct(PUB.share,0)} of what advertisers pay for ads on your pages.</div>`;
+  <div class="note">Ads come from ReachIQ advertisers (auto brands, EV makers, banks, insurers) who target readers by interest and context. You earn ${pct(PUB.share,0)} of what advertisers pay for ads on your pages.</div>`;
 };
 function pubUnitTable(){ return `<div class="tbl-wrap"><table><thead><tr><th>Ad unit</th><th>Site</th><th>Type</th><th class="n m">Impressions</th><th class="n m">Clicks</th><th class="n m">Fill</th><th class="n m">Earnings</th></tr></thead><tbody>${PUB.units.map(u=>{ const x=unitStats(u); return `<tr><td><b style="font-weight:500">${esc(u.name)}</b><div class="muted mono">${u.id}</div></td><td>${siteById(u.site)?.domain||'—'}</td><td>${u.fmt==='auto'?'Auto ads':u.fmt==='in-article'?'In-article':u.fmt==='sticky'?'Sticky':'Display'} · ${u.size}</td><td class="n">${fmtN(x.imps)}</td><td class="n">${fmtN(x.clicks)}</td><td class="n">${x.req?pct(x.fill,0):'—'}</td><td class="n">${fmtINRx(x.rev)}</td></tr>`; }).join('')}</tbody></table></div>`; }
 ACT['pub-new-site'] = () => { S.pub.add={step:0, domain:'', cat:'Auto', pv:'', method:'meta', verified:false, adsTxt:false}; go('pub-add'); };
@@ -113,7 +113,7 @@ VIEWS['pub-reports'] = () => { const dim=S.pub.repDim;
 
 /* ---------- PUBLISHER: Sites ---------- */
 VIEWS['pub-sites'] = () => panel('Sites', `<div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Category</th><th>Ownership</th><th>ads.txt</th><th>Status</th><th class="n">Page views / month</th><th></th></tr></thead><tbody>${PUB.sites.map(s=>`<tr><td><b style="font-weight:500">${s.domain}</b><div class="muted" style="font-size:12.5px">added ${dstr(s.since)}</div></td><td>${s.cat}</td><td>${s.verified?'<span class="ok">✓ Verified</span>':'<span class="no">Not verified</span>'}</td><td>${s.adsTxt?'<span class="ok">✓ Found</span>':'<span class="no">Missing</span>'}</td><td>${statusChip(s.status)}</td><td class="n">${s.pvDay?fmtN(s.pvDay*30):'—'}</td><td>${s.status==='verify'||s.status==='adstxt'?`<button class="btn sm" data-act="pub-resume" data-id="${s.id}">Continue setup</button>`:''}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="pub-new-site">${msi('add','s20')}Add a site</button>`})
-  + `<div class="note">A site starts showing ads once it's verified, has the Torque line in ads.txt and passes review. Review checks traffic quality, original content, our programme policies and brand safety — usually within 2–3 days.</div>`;
+  + `<div class="note">A site starts showing ads once it's verified, has the ReachIQ line in ads.txt and passes review. Review checks traffic quality, original content, our programme policies and brand safety — usually within 2–3 days.</div>`;
 ACT['pub-resume'] = el => { const s=siteById(el.dataset.id); S.pub.add={step:s.verified?2:1, domain:s.domain, cat:s.cat, pv:'', method:'meta', verified:s.verified, adsTxt:s.adsTxt, siteId:s.id}; go('pub-add'); };
 
 /* ---------- PUBLISHER: Add a site (wizard) ---------- */
@@ -125,17 +125,17 @@ VIEWS['pub-add'] = () => { const a=S.pub.add; const st=a.step;
        <label class="f" for="pa-pv">Monthly page views (approx.)<input id="pa-pv" type="number" data-bind="pub.add.pv" value="${esc(a.pv)}" placeholder="100000"></label></div>
        <div class="row" style="margin-top:12px"><button class="btn pri" data-act="pub-add-1">Save and continue</button></div>`],
     ['Verify you own the site', `${seg('pub.add.method',[['meta','HTML meta tag'],['dns','DNS TXT record']],a.method)}<div style="margin-top:10px">${a.method==='meta'
-       ? `<p>Paste this inside the <span class="mono">&lt;head&gt;</span> of your homepage:</p>${codeBox(`<meta name="torque-site-verification" content="${VERIFY_TOKEN}">`,'vcode')}`
-       : `<p>Add this TXT record at your domain provider:</p>${codeBox(`Host: @\nType: TXT\nValue: torque-site-verification=${VERIFY_TOKEN}`,'vcode')}`}</div>
+       ? `<p>Paste this inside the <span class="mono">&lt;head&gt;</span> of your homepage:</p>${codeBox(`<meta name="reachiq-site-verification" content="${VERIFY_TOKEN}">`,'vcode')}`
+       : `<p>Add this TXT record at your domain provider:</p>${codeBox(`Host: @\nType: TXT\nValue: reachiq-site-verification=${VERIFY_TOKEN}`,'vcode')}`}</div>
        <div class="row" style="margin-top:12px"><button class="btn pri" data-act="pub-verify">Check now</button>${a.verified?'<span class="ok">✓ Ownership verified</span>':''}</div>`],
-    ['Add Torque to ads.txt', `<p>Add this line to <span class="mono">${esc(a.domain||'yoursite.in')}/ads.txt</span> (create the file if it doesn't exist). It tells advertisers Torque is allowed to sell your ad space.</p>${codeBox(ADS_TXT_LINE,'adscode')}
+    ['Add ReachIQ to ads.txt', `<p>Add this line to <span class="mono">${esc(a.domain||'yoursite.in')}/ads.txt</span> (create the file if it doesn't exist). It tells advertisers ReachIQ is allowed to sell your ad space.</p>${codeBox(ADS_TXT_LINE,'adscode')}
        <div class="row" style="margin-top:12px"><button class="btn pri" data-act="pub-adstxt">Check ads.txt</button>${a.adsTxt?'<span class="ok">✓ Found</span>':'<span class="muted" style="font-size:12.5px">We re-check daily; changes can take up to 24 hours to be picked up.</span>'}</div>`],
-    ['Add the Torque code', `<p>Paste this once in the <span class="mono">&lt;head&gt;</span> of every page. With Auto ads on, that's all you need — Torque finds good placements automatically. You can add manual ad units later.</p>${codeBox(TAG,'tagcode')}
+    ['Add the ReachIQ code', `<p>Paste this once in the <span class="mono">&lt;head&gt;</span> of every page. With Auto ads on, that's all you need — ReachIQ finds good placements automatically. You can add manual ad units later.</p>${codeBox(TAG,'tagcode')}
        <div class="row" style="margin-top:12px"><button class="btn pri" data-act="pub-submit">Request review</button></div>`],
     ['Review', `<p>We're checking traffic quality, original content, programme policies and brand safety. This usually takes 2–3 days. You'll get an email when it's done.</p>`],
   ];
   return `<div class="stepper-v">${steps.map(([h,body],i)=>`<div class="sv ${cls(i)}"><span class="dot">${i<st?'✓':i+1}</span><div><h4>${h}</h4>${i===st?body:`<p>${i<st?'Done':'—'}</p>`}</div><span></span></div>`).join('')}</div>
-  <div class="note">Your site must meet the Torque Publisher Policies: original content, no adult, gambling, hate or copyright-infringing material, no paid or incentivised traffic, and no clicking your own ads.</div>`; };
+  <div class="note">Your site must meet the ReachIQ Publisher Policies: original content, no adult, gambling, hate or copyright-infringing material, no paid or incentivised traffic, and no clicking your own ads.</div>`; };
 ACT['pub-add-1'] = () => { const a=S.pub.add; const d=a.domain.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)){ toast('Enter a site address like yourblog.in'); return; }
   if (PUB.sites.some(s=>s.domain===d && s.id!==a.siteId)){ toast('That site is already in your account'); return; }
@@ -150,7 +150,7 @@ ACT['pub-submit'] = () => { const a=S.pub.add; const s=siteById(a.siteId); const
 /* ---------- PUBLISHER: Ad units ---------- */
 VIEWS['pub-units'] = () => { const n=S.pub.newUnit; const cur=PUB.units.find(u=>u.id===S.pub.showCode)||PUB.units[0]; const ready=PUB.sites.filter(s=>s.status==='ready');
   return `<div class="grid g-side">${panel('Ad units', pubUnitTable() + `<div class="body"><div class="row">${PUB.units.map(u=>`<button class="chipv" data-act="set" data-path="pub.showCode" data-val="${u.id}" aria-pressed="${u.id===cur.id}">${esc(u.name)}</button>`).join('')}</div></div>`, {pad:false})}
-    ${panel('Get code: '+esc(cur.name), `<div class="stack"><p class="muted" style="margin:0;font-size:13px">${cur.fmt==='auto'?'Paste once in the &lt;head&gt; of every page.':'Paste where you want the ad to appear. The Torque code in &lt;head&gt; must also be on the page.'}</p>${codeBox(unitCode(cur),'ucode')}</div>`)}</div>
+    ${panel('Get code: '+esc(cur.name), `<div class="stack"><p class="muted" style="margin:0;font-size:13px">${cur.fmt==='auto'?'Paste once in the &lt;head&gt; of every page.':'Paste where you want the ad to appear. The ReachIQ code in &lt;head&gt; must also be on the page.'}</p>${codeBox(unitCode(cur),'ucode')}</div>`)}</div>
     ${panel('Create an ad unit', ready.length?`<div class="grid g4" style="gap:10px"><label class="f" for="nu-n">Name<input id="nu-n" type="text" data-bind="pub.newUnit.name" value="${esc(n.name)}" placeholder="e.g. Below article"></label>
       <label class="f" for="nu-s">Site<select id="nu-s" data-bind="pub.newUnit.site">${ready.map(s=>`<option value="${s.id}" ${s.id===n.site?'selected':''}>${s.domain}</option>`).join('')}</select></label>
       <label class="f" for="nu-f">Type<select id="nu-f" data-bind="pub.newUnit.fmt" data-rr="1">${[['display','Display'],['in-article','In-article'],['sticky','Mobile sticky'],['video','Outstream video']].map(([v,l])=>`<option value="${v}" ${v===n.fmt?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -201,8 +201,8 @@ VIEWS['pub-queue'] = () => { const q=reviewQueue();
 function resolveQ(key, approve, reason){ const [kind,id]=key.split(':');
   if (kind==='pub'){ const s=siteById(id); s.status = approve?'ready':'rejected'; if (approve && !PUB.units.some(u=>u.site===id)) PUB.units.push({id:'tq-u-'+(1001+PUB.units.length), name:'Auto ads (whole site)', site:id, fmt:'auto', size:'Automatic', created:iso(TODAY)}); return s.domain; }
   const p=NET_PUBS.find(x=>x.id===id); p.status = approve?'Live':'Rejected'; if (approve) p.safety=p.safety||93; return p.domain; }
-ACT['q-approve'] = el => { const d=resolveQ(el.dataset.k, true); audit('reviewer@torque','Admin','Approved publisher site',d); toast(d+' approved — ads start serving within an hour'); render(); };
-ACT['q-reject'] = el => { const d=resolveQ(el.dataset.k, false); audit('reviewer@torque','Admin','Rejected publisher site',`${d} · ${el.dataset.r}`); toast(`${d} rejected (${el.dataset.r}) — publisher notified with the reason`); render(); };
+ACT['q-approve'] = el => { const d=resolveQ(el.dataset.k, true); audit('reviewer@reachiq','Admin','Approved publisher site',d); toast(d+' approved — ads start serving within an hour'); render(); };
+ACT['q-reject'] = el => { const d=resolveQ(el.dataset.k, false); audit('reviewer@reachiq','Admin','Rejected publisher site',`${d} · ${el.dataset.r}`); toast(`${d} rejected (${el.dataset.r}) — publisher notified with the reason`); render(); };
 
 /* ---------- ADMIN: Publisher payouts ---------- */
 VIEWS['pub-payouts'] = () => { const rows = [...netLive().map(p=>{ const r=rng(p.id+'pay'); const g=p.pv*2.4*.41*OFFSITE.media.network/1000*p.share; const ivt=g*(r()*.02); return [p.name, 'pub-'+(4812063900+ +p.id.slice(1)), g, ivt, (g-ivt)*.01, r()<.9?'Ready':'Hold: KYC']; }),
@@ -211,6 +211,6 @@ VIEWS['pub-payouts'] = () => { const rows = [...netLive().map(p=>{ const r=rng(p
   return kpis([['Publishers to pay',rows.filter(r=>r[5]==='Ready').length,`${rows.length} with earnings`],[`Total payout (${MON(-1,'short')})`,fmtINRx(tot),'after TDS and IVT'],['Invalid traffic withheld',fmtINRx(sum(rows.map(r=>r[3]))),'returned to advertisers'],['Payout date',`21 ${MY(0)}`,'bulk NEFT']])
   + panel(`${MON(-1)} ${_mo(-1).getFullYear()} payout run`, `<div class="tbl-wrap"><table><thead><tr><th>Publisher</th><th>ID</th><th class="n">Gross earnings</th><th class="n">IVT deducted</th><th class="n">TDS</th><th class="n">Net payout</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${r[1]}</td><td class="n">${fmtINRx(r[2])}</td><td class="n">${fmtINRx(r[3])}</td><td class="n">${fmtINRx(r[4])}</td><td class="n"><b style="font-weight:500">${fmtINRx(r[2]-r[3]-r[4])}</b></td><td><span class="pill ${r[5]==='Ready'?'live':'limited'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:'<button class="btn pri" data-act="payout-run">Approve payout run</button>'})
   + `<div class="note">Payouts go through a bulk-payout provider (e.g. RazorpayX) with TDS deducted as applicable and a monthly statement to each publisher. Publishers without verified PAN and bank details are held until KYC completes. Rates and TDS treatment to be confirmed with finance.</div>`; };
-ACT['payout-run'] = () => { audit('finance@torque','Admin','Approved publisher payout run',MY(-1)); toast(`Payout run approved — transfers scheduled for 21 ${MON(0,'short')}`); };
+ACT['payout-run'] = () => { audit('finance@reachiq','Admin','Approved publisher payout run',MY(-1)); toast(`Payout run approved — transfers scheduled for 21 ${MON(0,'short')}`); };
 
 render();

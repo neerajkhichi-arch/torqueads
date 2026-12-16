@@ -1,5 +1,5 @@
 /* =====================================================================
-   Audience pricing engine — Torque sets the CPM, the advertiser can't edit it.
+   Audience pricing engine — ReachIQ sets the CPM, the advertiser can't edit it.
    CPM = channel base rate × audience premium (price segment, intent, recency,
    model/brand conquest, location, scarcity), capped, and never below the
    margin floor over expected media cost. Locked on the campaign at launch.
@@ -109,10 +109,10 @@ const pkgRange = p => { const q = priceQuote(p.aud, []); const v = LIVE_CH.map(c
 PACKAGES.forEach(p=>{ Object.defineProperty(p, 'cpm', {get(){ return pkgRange(p).replace(/^₹/,''); }, set(){}, configurable:true}); });
 
 // ----- admin: rate card & pricing engine -----
-VIEWS.pricing = () => `<p class="muted" style="margin:0;max-width:80ch">Advertisers never set a price. Torque quotes a fixed CPM from the audience they build: channel base rate × audience premium, never below the margin floor. The quote is locked on the campaign at launch.</p>
+VIEWS.pricing = () => `<p class="muted" style="margin:0;max-width:80ch">Advertisers never set a price. ReachIQ quotes a fixed CPM from the audience they build: channel base rate × audience premium, never below the margin floor. The quote is locked on the campaign at launch.</p>
   ${panel('Learned buying cost — 2026 campaigns', `<div class="tbl-wrap"><table><thead><tr><th>Source (1 Jan – 8 Dec 2026)</th><th class="n">Impressions</th><th class="n">Spend</th><th class="n">Avg CPM</th><th class="n">Median</th><th class="n">75th pct</th></tr></thead><tbody>
     ${[['Google · MS-Cars-2026 · Demand Gen','167M','₹88L','₹53','₹61','₹86'],['Google · Audience-Layering · Demand Gen','58M','₹11.8L','₹20','₹22','₹28'],['Google · Audience-Layering · YouTube Video','6.4M','₹4.0L','₹63','₹40','₹42'],['Meta · Media Sales -AUTO (all objectives)','1.83B','₹6.69 Cr','₹36','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="muted" style="margin:10px 16px 14px;font-size:12.5px">Expected cost is set near the 75th percentile so most campaigns land under it. Luxury brands bought at ~1.2–1.5× mass brands (BMW ₹82, Citroen ₹91 vs Tata ₹47, Honda ₹53), so most of the audience premium is margin. Refresh weekly from live Torque delivery.</p>`, {pad:false, sub:'Feeds expected media cost below'})}
+    <p class="muted" style="margin:10px 16px 14px;font-size:12.5px">Expected cost is set near the 75th percentile so most campaigns land under it. Luxury brands bought at ~1.2–1.5× mass brands (BMW ₹82, Citroen ₹91 vs Tata ₹47, Honda ₹53), so most of the audience premium is margin. Refresh weekly from live ReachIQ delivery.</p>`, {pad:false, sub:'Feeds expected media cost below'})}
   ${panel('Base rates and margin floor', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n">Base sell CPM (₹)</th><th class="n">Expected media cost</th><th class="n">Floor (cost + ${pct(PRICING.minMargin,0)})</th><th class="n">Margin at base</th></tr></thead><tbody>
     ${LIVE_CH.map(c=>`<tr><td>${chTag(c)}</td><td class="n"><input type="number" min="1" id="pb-${c}" aria-label="${CH[c].name} base CPM" value="${PRICING.base[c]}" data-act-change="px-base" data-ch="${c}" style="width:90px;text-align:right;padding:4px 6px"></td><td class="n">₹${PRICING.cost[c]}</td><td class="n">₹${r5(PRICING.cost[c]*(1+PRICING.minMargin)+2)}</td><td class="n">${pct(1-PRICING.cost[c]/PRICING.base[c],0)}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, sub:`Base = cost × ${PRICING.markup} · premium capped at ×${PRICING.cap} · festive +${Math.round(PRICING.festive*100)}% in Oct–Nov`})}
   <div class="grid g2">${panel('Audience premiums', `<div class="tbl-wrap"><table><thead><tr><th>Driver</th><th>Values</th></tr></thead><tbody>
@@ -123,7 +123,7 @@ VIEWS.pricing = () => `<p class="muted" style="margin:0;max-width:80ch">Advertis
     <tr><td>Niche audience</td><td class="ink2" style="font-size:12.5px">&lt;2% of visitors <b>+20%</b> · &lt;5% <b>+12%</b> · &lt;15% <b>+5%</b></td></tr></tbody></table></div>`, {pad:false})}
   ${panel('Package quotes', `<div class="tbl-wrap"><table><thead><tr><th>Package</th><th class="n">Premium</th>${LIVE_CH.map(c=>`<th class="n">${CH[c].name}</th>`).join('')}<th class="n">Margin</th></tr></thead><tbody>
     ${PACKAGES.map(p=>{ const q=priceQuote(p.aud,[]); const mg = 1 - sum(LIVE_CH.map(c=>PRICING.cost[c]))/sum(LIVE_CH.map(c=>q.cpm[c])); return `<tr><td><b>${p.name}</b></td><td class="n">×${q.mult.toFixed(2)}</td>${LIVE_CH.map(c=>`<td class="n">₹${q.cpm[c]}</td>`).join('')}<td class="n">${pct(mg,0)}</td></tr>`; }).join('')}</tbody></table></div>`, {pad:false, sub:'Margin = sell CPM vs expected media cost'})}</div>`;
-ACT_CHANGE['px-base'] = el => { const v = +el.value; if (v>0){ PRICING.base[el.dataset.ch] = v; audit('adops@torque','Ad Ops','Changed base CPM',`${CH[el.dataset.ch].name} ₹${v}`); toast(`${CH[el.dataset.ch].name} base CPM set to ₹${v}`); render(); } };
+ACT_CHANGE['px-base'] = el => { const v = +el.value; if (v>0){ PRICING.base[el.dataset.ch] = v; audit('adops@reachiq','Ad Ops','Changed base CPM',`${CH[el.dataset.ch].name} ₹${v}`); toast(`${CH[el.dataset.ch].name} base CPM set to ₹${v}`); render(); } };
 
 // styles
 document.head.insertAdjacentHTML('beforeend', `<style>

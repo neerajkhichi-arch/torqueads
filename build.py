@@ -38,7 +38,7 @@ aud = {
 }
 tier = sh["tier"]
 vals = {
-  "BRAND": "Torque Ads", "ASOF": d["asOf"],
+  "BRAND": "ReachIQ", "ASOF": d["asOf"],
   "MONTHLY": M(ppl("30", "cd") + ppl("30", "bd")),
   "HIGH": M(pool * lv["high"]),
   "NONMETRO": f"{round((1 - tier['metro']) * 100)}%",

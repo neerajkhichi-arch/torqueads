@@ -61,7 +61,7 @@ function propDraft(){ const p=S.prop; const a = audFromKey(p.aud)||PACKAGES[0];
 function proposalDoc(){ const p=S.prop, d=propDraft(), pr=projection(d), t=tierOf(d.audience), m=movCheck(d); const users = cohortPool(d.audience);
   const vdate = new Date(TODAY); vdate.setDate(vdate.getDate()+(+p.valid||15));
   return `<article class="proposal" id="proposal">
-    <header class="pp-h"><div><div class="pp-logo"><span class="tq">Torque</span> Ads</div><div class="muted" style="font-size:12px">by CarDekho Group</div></div>
+    <header class="pp-h"><div><div class="pp-logo">Reach<span class="tq">IQ</span></div><div class="muted" style="font-size:12px">by CarDekho Group</div></div>
       <div style="text-align:right"><div class="eyebrow">Media proposal</div><b>${esc(p.client)}</b><div class="muted" style="font-size:12px">${dstr(iso(TODAY))} · valid until ${dstr(iso(vdate))}</div></div></header>
     <h1 class="pp-t">${esc(p.brand)} — ${esc(p.objective)}</h1>
     <p class="pp-lead">Reach ${fmtN(users)} in-market ${esc(d.audienceName.replace(/ Audience$/,'').toLowerCase())} shoppers from CarDekho, BikeDekho and ZigWheels on ${d.channels.map(c=>CH[c].name).join(' and ')}, ${dstr(p.start)} – ${dstr(p.end)} (${pr.days} days).</p>
@@ -89,7 +89,7 @@ VIEWS.proposals = () => { const p=S.prop;
   const list = `<div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Client</th><th>Proposal</th><th class="n">Investment</th><th>Status</th><th>Owner</th><th>Date</th></tr></thead><tbody>${S.proposals.map(x=>`<tr><td class="mono">${x.id}</td><td>${esc(x.client)}</td><td>${esc(x.title)}</td><td class="n">${fmtINR(x.budget)}</td><td><span class="pill ${x.status==='Accepted'?'live':x.status==='Sent'?'limited':''}">${x.status}</span></td><td>${x.by}</td><td>${dstr(x.date)}</td></tr>`).join('')}</tbody></table></div>`;
   return `<div class="grid g-side prop-wrap">${panel('Build a proposal', form, {sub:'Uses the live pricing and projection'})}<div>${proposalDoc()}</div></div>${panel('Recent proposals', list, {pad:false})}`; };
 ACT['prop-print'] = () => { document.body.classList.add('printing-prop'); setTimeout(()=>{ window.print(); document.body.classList.remove('printing-prop'); }, 50); };
-ACT['prop-save'] = () => { const p=S.prop; const id='P-'+(2040+S.proposals.length-3); S.proposals.unshift({id, client:p.client, title:`${p.brand} — ${p.objective}`, budget:+p.budget, status:'Draft', date:iso(TODAY), by:'You'}); audit('sales@torque','Sales','Saved proposal',`${id} · ${p.client} · ${fmtINR(p.budget)}`); toast(`${id} saved as draft`); render(); };
+ACT['prop-save'] = () => { const p=S.prop; const id='P-'+(2040+S.proposals.length-3); S.proposals.unshift({id, client:p.client, title:`${p.brand} — ${p.objective}`, budget:+p.budget, status:'Draft', date:iso(TODAY), by:'You'}); audit('sales@reachiq','Sales','Saved proposal',`${id} · ${p.client} · ${fmtINR(p.budget)}`); toast(`${id} saved as draft`); render(); };
 ACT['prop-convert'] = () => { const d = propDraft(); d.audSrc = S.prop.aud.startsWith('pkg:')?'package':'saved'; S.draft = d; S.wiz = 4; S.console='adv'; go('create'); toast('Draft campaign created from the proposal'); };
 
 /* ---------- 4. Client access and visibility levels ---------- */
@@ -98,8 +98,8 @@ const ROLES = [
   ['Campaign manager','Plans, launches and edits campaigns.'],
   ['Viewer','Read-only reports for stakeholders.'],
   ['Agency','Manages several advertiser accounts.'],
-  ['Torque sales','Proposals, client accounts, negotiated terms.'],
-  ['Torque ad ops','Trafficking, QA, delivery, pricing.'],
+  ['ReachIQ sales','Proposals, client accounts, negotiated terms.'],
+  ['ReachIQ ad ops','Trafficking, QA, delivery, pricing.'],
 ];
 const PERMS = [
   ['See campaign results (impressions, reach, clicks, views)', [1,1,1,1,1,1]],
@@ -140,7 +140,7 @@ VIEWS.pricing = () => `<div class="row" style="gap:12px;align-items:center"><spa
   ${panel('Minimum order value', `<div class="grid g2"><label class="f">Per campaign (₹)<input type="number" min="0" step="10000" value="${PRICING.mov}" data-act-change="mov" data-k="mov"></label><label class="f">Per channel (₹)<input type="number" min="0" step="5000" value="${PRICING.movCh}" data-act-change="mov" data-k="movCh"></label></div><p class="muted" style="margin:8px 0 0;font-size:12.5px">Placeholder values — to be confirmed with sales. Campaigns and proposals below these can't be launched or sent.</p>`)}
   ${_prc()}`;
 ACT.set = (_set => el => { if (el.dataset.path==='pxmode'){ PRICING.mode = el.dataset.val; render(); return; } _set(el); })(ACT.set);
-ACT_CHANGE.mov = el => { const v=+el.value; if (v>=0){ PRICING[el.dataset.k]=v; audit('adops@torque','Ad Ops','Changed minimum order',`${el.dataset.k} ${fmtINRx(v)}`); toast('Minimum order updated'); } };
+ACT_CHANGE.mov = el => { const v=+el.value; if (v>=0){ PRICING[el.dataset.k]=v; audit('adops@reachiq','Ad Ops','Changed minimum order',`${el.dataset.k} ${fmtINRx(v)}`); toast('Minimum order updated'); } };
 
 /* ---------- navigation ---------- */
 ADM_RAIL.splice(1, 0, {key:'sales', icon:'request_quote', label:'Sales', items:[['proposals','Proposals'],['access','Client access']]});

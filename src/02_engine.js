@@ -1,5 +1,5 @@
 /* =========================================================
-   TORQUE — first-party automotive ad platform (prototype)
+   REACHIQ — first-party automotive ad platform (prototype)
    Everything below runs in the browser on generated sample data.
    ========================================================= */
 /* "Today" is the real date. Sample data was written around 23 Sep 2026; sd() moves each sample date by the
@@ -336,12 +336,12 @@ function decide(req, opts={}){
 
 /* ---------- audit log ---------- */
 const AUDIT = [
-  ['2026-09-23 10:42','ritika.s@torque','Admin','Raised floor CPM','CarDekho · Car model · Billboard 970x250 → ₹121'],
+  ['2026-09-23 10:42','ritika.s@reachiq','Admin','Raised floor CPM','CarDekho · Car model · Billboard 970x250 → ₹121'],
   ['2026-09-23 09:15','ops@voltra','Advertiser','Viewed report','C-1042 · audience breakdown (aggregated)'],
-  ['2026-09-22 18:03','aman.k@torque','Admin','Approved creative','C-1044 · Storm 450 video 16:9'],
+  ['2026-09-22 18:03','aman.k@reachiq','Admin','Approved creative','C-1044 · Storm 450 video 16:9'],
   ['2026-09-22 16:27','system','Governance','Suppressed report rows','3 rows below k=100 impressions (C-1046)'],
   ['2026-09-22 11:10','marketing@apex','Advertiser','Saved audience','Premium SUV Intenders · est. 312K users'],
   ['2026-09-21 02:00','system','Governance','Retention purge','Raw event logs older than 90 days deleted (412M rows)'],
-  ['2026-09-20 14:55','farhan.m@torque','Admin','Blocked audience rule','“Model considered” with <1,000 users rejected for C-1046'],
+  ['2026-09-20 14:55','farhan.m@reachiq','Admin','Blocked audience rule','“Model considered” with <1,000 users rejected for C-1046'],
 ];
 function audit(actor, role, action, detail){ const d=new Date(); AUDIT.unshift([`${iso(TODAY)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`, actor, role, action, detail]); }

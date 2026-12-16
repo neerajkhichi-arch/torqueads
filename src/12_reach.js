@@ -148,7 +148,7 @@ proposalDoc = function(){ const p=S.prop, d=propDraft(), m=reachModel(d), t=tier
   const vdate = new Date(); vdate.setDate(vdate.getDate()+(+p.valid||15)); const today = new Date().toISOString().slice(0,10);
   const yt = m.yt; const fmts = ch => ch==='youtube' ? (d.yt?.formats||[]).map(k=>k==='instream'?`Skippable (${(SKIP_LEN.find(x=>x[0]===+d.ytLen)||[0,'15 s'])[1]})`:PLACEMENTS.youtube[k]?.[0]).join(', ') : (d.meta?.placements||[]).map(k=>PLACEMENTS.meta[k]?.[0]).join(', ');
   return `<article class="proposal" id="proposal">
-    <header class="pp-h"><div><div class="pp-logo"><span class="tq">Torque</span> Ads</div><div class="muted" style="font-size:12px">ReachIQ by CarDekho Group</div></div>
+    <header class="pp-h"><div><div class="pp-logo">Reach<span class="tq">IQ</span></div><div class="muted" style="font-size:12px">by CarDekho Group</div></div>
       <div style="text-align:right"><div class="eyebrow">Reach proposal</div><b>${esc(p.client)}</b><div class="muted" style="font-size:12px">${dstr(today)} · valid until ${dstr(vdate.toISOString().slice(0,10))}</div></div></header>
     <h1 class="pp-t">${esc(p.brand)} — ${esc(p.objective)}</h1>
     <p class="pp-lead">Your cohort across CarDekho, BikeDekho and ZigWheels is <b>${fmtN(m.cohort)}</b> in-market ${esc(d.audienceName.replace(/ Audience$/,''))} shoppers. ${m.rows.map(r=>`<b>${fmtN(r.matched)}</b> are matched on ${CH[r.ch].name}`).join(' and ')}. With ${fmtINRx(d.budget)} over ${m.days} days we estimate reaching <b>${xrng(...band(m.reach, m.cohort))}</b> unique people (${pctS(m.reach/Math.max(1,m.cohort))} of the cohort) at an average frequency of <b>${fx(m.freq)}</b>.</p>

@@ -19,3 +19,4 @@ service-account*.json
 .idea/
 .pytest_cache/
 .tmp_*
+Claude outputs/
