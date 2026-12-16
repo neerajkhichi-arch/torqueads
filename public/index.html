@@ -270,7 +270,7 @@ section{padding:104px 0}
 .ex-sel span{background:#fff;border:1px solid #C7D5F7;color:var(--a2);border-radius:999px;padding:4px 10px;font:500 12.5px var(--disp);display:flex;gap:4px;align-items:center;cursor:pointer}
 .ex-sel span:hover{border-color:var(--a)}
 .ex-act{display:flex;gap:10px}
-@media (max-width:960px){.ex{grid-template-columns:1fr}.ex-tabs{grid-template-columns:repeat(3,1fr)}.xt small{display:none}.rings,.legend{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){.xt{padding-right:16px}.tnum{display:none}.ex{grid-template-columns:1fr}.ex-tabs{grid-template-columns:repeat(3,1fr)}.xt small{display:none}.rings,.legend{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.tiles{grid-template-columns:1fr 1fr}.ex-src{align-self:flex-start}.ex-head,.ex-body,.ex-foot{padding-left:18px;padding-right:18px}.ex-tabs{grid-template-columns:1fr 1fr}.xt .ic{display:none}.cols{gap:4px}.col .cl{font-size:11px}.ex-head{flex-direction:column}.fl .fb{min-width:0}}
 .iq{font-style:normal;background:linear-gradient(100deg,#7C6CFF,#2457D6 55%,#14B8E6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lk-yt{height:17px;width:auto;margin:0 14px 0 6px;vertical-align:middle}.lk-mt{height:17px;width:auto;vertical-align:middle}
@@ -320,8 +320,9 @@ section{padding:104px 0}
 .bchip.on{background:linear-gradient(120deg,#7C6CFF,#2457D6 60%,#14B8E6);border-color:transparent}
 .pop{animation:popin .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}}
-.xt{overflow:hidden}
-.tnum{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 52px/1 var(--disp);letter-spacing:-.05em;background:linear-gradient(160deg,#7C6CFF,#2457D6 50%,#14B8E6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.07;transition:opacity .35s;pointer-events:none}
+.xt{overflow:hidden;padding-right:78px}
+.xt>span:not(.tnum){position:relative;z-index:1}
+.tnum{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:800 46px/1 var(--disp);letter-spacing:-.05em;background:linear-gradient(160deg,#7C6CFF,#2457D6 50%,#14B8E6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.07;transition:opacity .35s;pointer-events:none}
 .xt.on .tnum,.xt:hover .tnum{opacity:.2}
 .xt.on .ic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6)!important}
 .xt .cnt{position:relative;z-index:1}
