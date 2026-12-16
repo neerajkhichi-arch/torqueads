@@ -1,3 +1,4 @@
+import re
 """Assemble src/ parts into torque_prototype.html. Run: python3 build.py"""
 from pathlib import Path
 src = Path(__file__).parent / "src"
@@ -80,5 +81,14 @@ for k, v in vals.items():
     landing = landing.replace("{{" + k + "}}", v)
 (site / "app").mkdir(exist_ok=True)
 (site / "app" / "index.html").write_text(html)
+# Official channel logos (src/brand): full logos on the landing page
+yt_full, meta_full = logos.get("youtube_full"), logos.get("meta")
+if yt_full and meta_full:
+    landing = landing.replace('<span class="mono yt">YT</span><span class="mono mt">M</span>Delivered on YouTube and Meta',
+        f'Delivered on <img class="lk-yt" src="{yt_full}" alt="YouTube"><img class="lk-mt" src="{meta_full}" alt="Meta">')
+    landing = landing.replace('<div class="chc"><span class="mono yt">YT</span><div><h3>YouTube</h3>',
+        f'<div class="chc"><div><img class="lk-big" src="{yt_full}" alt="YouTube"><h3 class="vh">YouTube</h3>')
+    landing = landing.replace('<div class="chc"><span class="mono mt">M</span><div><h3>Meta</h3>',
+        f'<div class="chc"><div><img class="lk-big" src="{meta_full}" alt="Meta"><h3 class="vh">Meta</h3>')
 (site / "index.html").write_text(landing)
 print("Wrote public/index.html (landing) and public/app/index.html (app)")

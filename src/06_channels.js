@@ -12,7 +12,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .chtag{padding:3px 10px 3px 4px;gap:7px;background:var(--surface);font-weight:500}
 .chmono{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:6px;background:var(--chc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1}
 .chmono.sm{min-width:16px;height:16px;font-size:9px;border-radius:5px;padding:0 3px}
-.chlogo{flex:none;height:20px;width:auto;max-width:28px;object-fit:contain}.chlogo.sm{height:16px;max-width:22px}
+.chlogo{flex:none;height:20px;width:auto;max-width:28px;object-fit:contain}.chlogo.sm{height:16px;max-width:22px}.chlogo.wide{max-width:none;height:15px}.chlogo.wide.sm{height:12px}.chtag.lk{padding:5px 12px}
 h3 .chmono,h3 .chlogo,b .chmono,b .chlogo{margin-right:2px}
 .chcard{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
 .chcard h3{margin:0;font-family:var(--display);font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
@@ -120,11 +120,13 @@ const netLive = () => NET_PUBS.filter(p=>p.status==='Live');
 /* Channel badge: the official logo when src/brand/<channel>.svg|png exists (BRAND_LOGOS, injected by build.py),
    else a neutral monogram in the platform colour. We don't redraw trademarked logos. */
 const CH_MONO = {youtube:['YT','#E5322D'], meta:['M','#0866FF'], owned:['CD','#2457D6'], network:['PN','#5B6472']};
+const WIDE_LOGO = {meta:1};   // Meta only ships the full lockup (symbol + wordmark): show it whole, never cropped
 const chBadge = (ch, sm) => { const L = (typeof BRAND_LOGOS!=='undefined') && BRAND_LOGOS[ch];
-  if (L) return `<img class="chlogo${sm?' sm':''}" src="${L}" alt="" aria-hidden="true">`;
+  if (L) return `<img class="chlogo${sm?' sm':''}${WIDE_LOGO[ch]?' wide':''}" src="${L}" alt="${WIDE_LOGO[ch]?(CH[ch]||{}).name||'':''}"${WIDE_LOGO[ch]?'':' aria-hidden="true"'}>`;
   const [t, c] = CH_MONO[ch] || ['•', '#5B6472']; return `<span class="chmono${sm?' sm':''}" style="--chc:${c}" aria-hidden="true">${t}</span>`; };
 const chIcons = c => `<span class="chrow" title="${(c.channels||['owned']).map(x=>CH[x].name).join(', ')}">${(c.channels||['owned']).map(x=>chBadge(x, 1)).join('')}</span>`;
-const chTag = ch => `<span class="chtag">${chBadge(ch)}${CH[ch].name}</span>`;
+const chFull = ch => (typeof BRAND_LOGOS!=='undefined') && (BRAND_LOGOS[ch+'_full'] || (WIDE_LOGO[ch] && BRAND_LOGOS[ch]));
+const chTag = ch => chFull(ch) ? `<span class="chtag lk" title="${CH[ch].name}"><img class="chlogo wide" src="${chFull(ch)}" alt="${CH[ch].name}"></span>` : `<span class="chtag">${chBadge(ch)}${CH[ch].name}</span>`;
 
 /* ---------- existing sample campaigns get channels ---------- */
 const CH_SEED = {
