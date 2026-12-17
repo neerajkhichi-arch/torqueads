@@ -3608,6 +3608,67 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 @media (max-width:1100px){.aq-grid{grid-template-columns:1fr 1fr}.kanban{grid-template-columns:1fr 1fr}.split,.gl-grid{grid-template-columns:1fr}}
 </style>`);
 
+/* ================= Admin look: its own shell (dark sidebar, dense workspace) ================= */
+S.adm.more = false;
+const ADM_ICON = {'adm-home':'space_dashboard', signups:'how_to_reg', advertisers:'store', access:'key', golive:'rocket_launch', delivery:'speed', proposals:'request_quote',
+  dataops:'database', activation:'hub', filters:'tune', revenue:'payments', pricing:'sell'};
+const admBadge = v => v==='signups' ? SIGNUPS.filter(s=>s.status==='New'||s.status==='Verifying').length : v==='golive' ? CAMPAIGNS.filter(c=>glOf(c)&&glOf(c).stage<2).length : 0;
+const _admRender = render;
+render = function(){
+  _admRender();
+  const on = S.console==='adm'; document.body.classList.toggle('adm-ui', on);
+  if (!on) return;
+  const sec = ADM_RAIL.find(r => r.items.some(i => i[0]===S.view)) || ADM_RAIL[0];
+  const logo = document.querySelector('.gbar .logo svg')?.outerHTML || '';
+  const item = ([v,l]) => { const n = admBadge(v); return `<button class="as-i" data-act="go" data-v="${v}" ${S.view===v?'aria-current="page"':''}>${msi(ADM_ICON[v]||'chevron_right')}<span>${l}</span>${n?`<em>${n}</em>`:''}</button>`; };
+  $('#rail').innerHTML = `<div class="as-brand">${logo}<b>Reach<span>IQ</span></b><i>Admin</i></div>
+    ${ADM_RAIL.filter(r=>r.key!=='more').map(r => `<div class="as-sec">${r.label}</div>${r.items.map(item).join('')}`).join('')}
+    <button class="as-sec as-more" data-act="adm-more">More ${msi(S.adm.more||sec.key==='more'?'expand_less':'expand_more')}</button>
+    ${S.adm.more||sec.key==='more' ? ADM_RAIL.find(r=>r.key==='more').items.map(item).join('') : ''}
+    <div class="as-foot"><div class="as-who"><span class="av">AO</span><span><b>ReachIQ Ad Ops</b><small>Platform admin</small></span></div>
+      <button class="as-sw" data-act="to-console" data-c="adv">${msi('open_in_new')} Advertiser view</button></div>`;
+  $('#title').innerHTML = `<span class="crumb">Admin <i>/</i> ${sec.label}</span>${esc(VIEW_TITLE[S.view]||'')}`;
+};
+ACT['adm-more'] = () => { S.adm.more = !S.adm.more; render(); };
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+body.adm-ui{background:#F3F5F9!important;padding-left:252px}
+body.adm-ui .shell{grid-template-columns:minmax(0,1fr)!important}
+body.adm-ui .subnav{display:none!important}
+body.adm-ui .rail{position:fixed!important;left:0;top:0;bottom:0;width:252px;max-height:none!important;z-index:40;background:#0B1220;color:#CBD5E1;
+  display:flex!important;flex-direction:column;align-items:stretch!important;gap:2px!important;padding:16px 12px!important;overflow-y:auto!important}
+.as-brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.as-brand svg{width:30px;height:30px}.as-brand b{font:700 20px var(--display);color:#fff;letter-spacing:-.3px}.as-brand b span{background:linear-gradient(100deg,#A5B4FC,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.as-brand i{font-style:normal;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#0B1220;background:linear-gradient(100deg,#A5B4FC,#7DD3FC);border-radius:6px;padding:3px 7px;margin-left:auto}
+.as-sec{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:#64748B;padding:14px 10px 6px;background:none;border:0;text-align:left;display:flex;align-items:center;justify-content:space-between;cursor:default}
+.as-more{cursor:pointer}.as-more:hover{color:#CBD5E1}
+.as-i{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#CBD5E1;font:500 14px var(--body);padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.as-i .msi{font-size:20px;color:#7C8BA5;transition:color .15s}.as-i span{flex:1}
+.as-i:hover{background:rgba(255,255,255,.06);color:#fff}.as-i:hover .msi{color:#fff}
+.as-i[aria-current="page"]{background:linear-gradient(100deg,rgba(124,108,255,.28),rgba(36,87,214,.28));color:#fff;box-shadow:inset 3px 0 0 #7DD3FC}
+.as-i[aria-current="page"] .msi{color:#7DD3FC}
+.as-i em{font-style:normal;font:700 11px var(--body);background:#F43F5E;color:#fff;border-radius:99px;padding:1px 7px}
+.as-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:10px}
+.as-who{display:flex;gap:10px;align-items:center;padding:0 6px}.as-who .av{width:34px;height:34px;font-size:12px}.as-who b{display:block;color:#fff;font-size:13.5px;font-weight:600}.as-who small{color:#64748B;font-size:12px}
+.as-sw{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:none;color:#CBD5E1;border-radius:10px;padding:9px;font:500 13px var(--body);cursor:pointer}.as-sw:hover{background:rgba(255,255,255,.06);color:#fff}.as-sw .msi{font-size:17px}
+body.adm-ui .gbar{background:#fff!important;backdrop-filter:none!important;border-bottom:1px solid #E5E9F0;min-height:60px!important;padding:8px 24px!important}
+body.adm-ui .gbar .logo,body.adm-ui #hamb{display:none!important}
+body.adm-ui .main{padding:0 28px 60px!important}
+body.adm-ui .phead{padding-top:18px}
+body.adm-ui #title{font:650 24px var(--display);letter-spacing:-.3px;display:grid;gap:2px}
+.crumb{font:500 12.5px var(--body);color:#64748B;letter-spacing:0}.crumb i{font-style:normal;margin:0 4px;color:#CBD5E1}
+body.adm-ui .phead .help{display:none}
+body.adm-ui .panel,body.adm-ui .kpi,body.adm-ui .aq,body.adm-ui .sudetail,body.adm-ui .sucard{border-radius:12px!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;border-color:#E5E9F0!important}
+body.adm-ui .panel header{padding:12px 16px!important}
+body.adm-ui table{font-size:13px}body.adm-ui th{font-size:11.5px!important;text-transform:uppercase;letter-spacing:.05em;color:#64748B!important;background:#F8FAFC}
+body.adm-ui td,body.adm-ui th{padding-top:9px!important;padding-bottom:9px!important}
+body.adm-ui .kpi .v{font-size:26px!important}
+body.adm-ui .kcol{background:#E9EDF4}
+body.adm-ui .gl-btn{left:268px!important}
+.as-i{padding:7px 10px}.as-sec{padding-top:12px}
+@media (max-width:900px){body.adm-ui{padding-left:0}body.adm-ui .gl-btn{left:14px!important}body.adm-ui .rail{position:static!important;width:auto;flex-direction:row!important;overflow-x:auto!important}.as-sec,.as-foot,.as-brand{display:none}}
+</style>`);
+
 /* ---------- Visual polish: modern look, motion, count-up numbers ----------
    Loaded last so it sits on top of every other stylesheet. Respects reduced motion. */
 document.head.insertAdjacentHTML('beforeend', `<style>
