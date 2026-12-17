@@ -49,6 +49,7 @@ vals = {
   "MONTHLY": M(vis60),
   "HIGH": M(vis60 * lv["high"]),
   "ZWVIS": M(zw_vis60).rstrip("+"),
+  "VIS": f"{vis60/1e6:.1f}M",
   "NONMETRO": f"{round((1 - tier['metro']) * 100)}%",
   "SUV": f"{round(sh['body_car']['SUV'] * 100)}%",
   "PH": M(pool * lv["high"]).rstrip("+"), "PM": M(pool * lv["medium"]).rstrip("+"), "PL": M(pool * lv["low"]).rstrip("+"),
@@ -68,7 +69,7 @@ bodyic = {"SUV":"directions_car","Hatchback":"directions_car","Sedan":"direction
 def plab(k, unit):
     return {"u5":"<5L","50+":"50L+","u1":"<1L","5+":"5L+"}.get(k, k.replace("-", "–") + "L")
 ordered = lambda dct: sorted(dct.items(), key=lambda kv: -kv[1])
-expl = {"pool": pool, "base": {"cd": cd, "bd": bd, "all": pool}, "dims": {
+expl = {"pool": pool, "vis": vis60, "base": {"cd": cd, "bd": bd, "all": pool}, "dims": {
   "body": {"items": [{"id":k,"n":k,"s":v,"b":"cd","ic":bodyic.get(k,"directions_car")} for k,v in ordered(sh["body_car"]) if k!="Pickup"] +
                     [{"id":k,"n":k,"s":v,"b":"bd","ic":bodyic.get(k,"two_wheeler")} for k,v in ordered(sh["body_bike"])]},
   "price": {"items": [{"id":"c"+k,"n":"₹"+plab(k,"car"),"s":v,"b":"cd"} for k,v in sh["price_car"].items()] +

@@ -327,6 +327,11 @@ section{padding:104px 0}
 .xt.on .ic{background:linear-gradient(135deg,#7C6CFF,#2457D6 60%,#14B8E6)!important}
 .xt .cnt{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.pinfo{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;font:700 10px/1 var(--disp);text-transform:none;letter-spacing:0;cursor:help;margin-left:4px;vertical-align:1px}
+.ptip{position:absolute;left:-12px;bottom:calc(100% + 10px);transform:translateY(4px);width:300px;background:#0F172A;color:#E2E8F0;font:400 13px/1.5 Inter,sans-serif;text-transform:none;letter-spacing:0;padding:12px 14px;border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:20;text-align:left}
+.ptip b{color:#fff!important;font:600 13px/1.5 Inter,sans-serif!important;letter-spacing:0!important}
+.ptip:after{content:"";position:absolute;top:100%;left:14px;border:6px solid transparent;border-top-color:#0F172A}
+.pinfo:hover .ptip,.pinfo:focus .ptip{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -391,7 +396,7 @@ section{padding:104px 0}
       <div class="ex-head"><div><h3 id="xt"></h3><p id="xd"></p></div><span class="ex-src"><span class="msi">verified</span>Measured · {{ASOF}}</span></div>
       <div class="ex-body" id="xb"></div>
       <div class="ex-foot">
-        <div><span class="ex-l">Your audience</span><b class="num" id="xn">–</b><span class="ex-s" id="xs">people in the last 60 days</span></div>
+        <div><span class="ex-l">Your audience <span class="pinfo" tabindex="0" aria-label="People vs visitors">i<span class="ptip"><b>People, not visitors.</b> The headline counts visitors (devices): {{VIS}} in the last 60 days. Many people visit on more than one device, so we count about 0.7 people per device. People is what a campaign can actually reach, so audience sizes and forecasts use it.</span></span></span><b class="num" id="xn">–</b><span class="ex-s" id="xs">people in the last 60 days</span></div>
         <div class="ex-sel" id="xsel"></div>
         <div class="ex-act"><button class="btn g" id="xclr">Clear</button><button class="btn p" data-open="signup">Build this audience <span class="msi">arrow_forward</span></button></div>
       </div>
@@ -555,7 +560,7 @@ let shown=0;
 function animate(to){ const from=shown, t0=performance.now(); const step=t=>{const p=Math.min(1,(t-t0)/600), e=1-Math.pow(1-p,3); const v=from+(to-from)*e; document.getElementById('xn').textContent=fmtP(v); if(p<1)requestAnimationFrame(step); else shown=to;}; requestAnimationFrame(step); }
 function foot(){
   const {n,any}=total(); animate(n);
-  document.getElementById('xs').textContent = any ? 'estimated people · last 60 days' : 'all auto shoppers · last 60 days';
+  document.getElementById('xs').textContent = any ? 'people in your cohort · last 60 days' : 'people (from '+Math.floor(X.vis/1e6)+'M+ visitors) · last 60 days';
   const chips=[]; for(const d of DIMS){ const sel=SEL[d.k]; if(sel) items(d.k).filter(i=>sel.has(i.id)).forEach(i=>chips.push(`<span data-d="${d.k}" data-i="${i.id}">${i.n}<span class="msi" style="font-size:15px">close</span></span>`)); }
   const box=document.getElementById('xsel'); box.innerHTML=chips.join('')||'<span style="border-style:dashed;cursor:default">Nothing picked yet: tap anything above</span>';
   box.querySelectorAll('span[data-d]').forEach(c=>c.onclick=()=>{SEL[c.dataset.d].delete(c.dataset.i); render();});
