@@ -72,7 +72,7 @@ function render(){
     : S.console==='adv'
     ? `<span class="a-top">ReachIQ · CarDekho Group ${msi('chevron_right','s18')}</span><span class="a-main">${esc(a.name)} <small>${ADV_IDS[a.id]}</small></span>${CHEV}
        <select id="acct-pick" aria-label="Switch advertiser account" data-bind="advId" data-rr="1">${ADVERTISERS.filter(x=>x.status==='Active').map(x=>`<option value="${x.id}" ${x.id===S.advId?'selected':''}>${esc(x.name)} · ${ADV_IDS[x.id]}</option>`).join('')}</select>`
-    : `<span class="a-top">ReachIQ ${msi('chevron_right','s18')}</span><span class="a-main">Publisher admin <small>CarDekho · BikeDekho · ZigWheels</small></span>`;
+    : `<span class="a-top">ReachIQ ${msi('chevron_right','s18')}</span><span class="a-main">Admin console <small>CarDekho · BikeDekho · ZigWheels</small></span>`;
   $('#who').innerHTML = S.console==='adv' ? `${esc(a.name)}<small>Advertiser admin</small>` : S.console==='pub' ? `${esc(PUB.name)}<small>Publisher · ${PUB.id}</small>` : `ReachIQ Ad Ops<small>Platform admin</small>`;
   $('#avatar').textContent = S.console==='adv' ? a.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase() : S.console==='pub' ? 'DR' : 'AO';
   const swl=$('#sw-lbl'); if (swl) swl.textContent = CONSOLES[S.console][0];
