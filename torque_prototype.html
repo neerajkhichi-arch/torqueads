@@ -3669,6 +3669,66 @@ body.adm-ui .gl-btn{left:268px!important}
 @media (max-width:900px){body.adm-ui{padding-left:0}body.adm-ui .gl-btn{left:14px!important}body.adm-ui .rail{position:static!important;width:auto;flex-direction:row!important;overflow-x:auto!important}.as-sec,.as-foot,.as-brand{display:none}}
 </style>`);
 
+/* ================= Admin sign-in (prototype gate) =================
+   Admin is reached at /app/#admin. Advertisers never see the admin console in their menus.
+   Prototype only: checks the email domain, no real password check. Production: Google Workspace SSO. */
+const ADMIN_DOMAINS = ['girnarsoft.com','cardekho.com','girnarcare.com'];
+const admAuthed = () => { try { return !!sessionStorage.getItem('riq_admin'); } catch(e){ return !!S.admUser; } };
+function admLogin(show){
+  let el = document.getElementById('adm-login');
+  if (!show){ if (el) el.remove(); return; }
+  if (el) return;
+  const logo = document.querySelector('.gbar .logo svg')?.outerHTML || '';
+  document.body.insertAdjacentHTML('beforeend', `<div id="adm-login" role="dialog" aria-modal="true" aria-labelledby="al-t"><div class="al-card">
+    <div class="al-brand">${logo}<b>Reach<span>IQ</span></b><i>Admin</i></div>
+    <h2 id="al-t">Team sign-in</h2><p>For the ReachIQ team at CarDekho Group.</p>
+    <form id="al-f" novalidate>
+      <label>Work email<input name="email" type="email" autocomplete="username" placeholder="you@girnarsoft.com" required></label>
+      <label>Password<input name="pw" type="password" autocomplete="current-password" required></label>
+      <div class="al-err" id="al-err" hidden></div>
+      <button class="al-go" type="submit">Sign in ${msi('arrow_forward')}</button>
+    </form>
+    <a class="al-back" href="../">${msi('arrow_back')} Back to ReachIQ</a>
+  </div></div>`);
+  document.getElementById('al-f').onsubmit = e => { e.preventDefault(); const f = e.target, em = f.email.value.trim().toLowerCase(), er = document.getElementById('al-err');
+    const dom = em.split('@')[1] || '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !f.pw.value){ er.textContent = 'Enter your work email and password.'; er.hidden = false; return; }
+    if (!ADMIN_DOMAINS.includes(dom)){ er.textContent = 'Use your CarDekho Group email. Advertisers sign in from the ReachIQ home page.'; er.hidden = false; return; }
+    f.pw.value = ''; try { sessionStorage.setItem('riq_admin', em); } catch(x){ S.admUser = em; }
+    audit(em, 'Admin', 'Signed in to admin', ''); admLogin(false); S.console = 'adm'; go('adm-home'); };
+  setTimeout(() => document.querySelector('#al-f input')?.focus(), 50);
+}
+const _toConsole = ACT['to-console'];
+ACT['to-console'] = el => { if (el.dataset.c === 'adm' && !admAuthed()){ S.pop = null; admLogin(true); return; } _toConsole(el); };
+ACT['adm-signout'] = () => { try { sessionStorage.removeItem('riq_admin'); } catch(e){} S.admUser = null; S.console = 'adv'; S.view = 'campaigns'; render(); location.hash = ''; toast('Signed out of admin'); };
+const _admRender2 = render;
+render = function(){
+  if (S.console === 'adm' && !admAuthed()){ S.console = 'adv'; S.view = 'campaigns'; }
+  _admRender2();
+  if (!admAuthed()) document.querySelectorAll('[data-c="adm"]').forEach(b => b.remove());   // advertisers never see the admin console
+  if (S.console === 'adm'){ const who = admAuthed() ? (()=>{ try { return sessionStorage.getItem('riq_admin'); } catch(e){ return S.admUser; } })() : '';
+    const w = document.querySelector('.as-who'); if (w && who) w.innerHTML = `<span class="av">${esc(who[0].toUpperCase())}</span><span><b>${esc(who.split('@')[0])}</b><small>${esc(who.split('@')[1])}</small></span><button class="as-out" data-act="adm-signout" title="Sign out">${msi('logout')}</button>`; }
+};
+window.addEventListener('load', () => { if (location.hash === '#admin'){ if (admAuthed()){ S.console = 'adm'; go('adm-home'); } else admLogin(true); } });
+window.addEventListener('hashchange', () => { if (location.hash === '#admin' && !admAuthed()) admLogin(true); });
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+#adm-login{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 80% -10%,rgba(124,108,255,.35),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(20,184,230,.25),transparent 60%),#0B1220}
+.al-card{width:100%;max-width:400px;background:#111A2E;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px;color:#CBD5E1;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.al-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}.al-brand svg{width:32px;height:32px}
+.al-brand b{font:700 21px var(--display);color:#fff}.al-brand b span{background:linear-gradient(100deg,#A5B4FC,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.al-brand i{font-style:normal;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#0B1220;background:linear-gradient(100deg,#A5B4FC,#7DD3FC);border-radius:6px;padding:3px 7px}
+.al-card h2{color:#fff;font:650 22px var(--display);margin:0 0 4px}.al-card>p{margin:0 0 20px;font-size:13.5px;color:#8A9AB5}
+#al-f{display:grid;gap:14px}#al-f label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:#94A3B8}
+#al-f input{font:15px var(--body);padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0B1220;color:#fff;outline:none}
+#al-f input:focus{border-color:#7DD3FC;box-shadow:0 0 0 3px rgba(125,211,252,.2)}
+.al-err{font-size:13px;color:#FCA5A5}
+.al-go{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px;font:600 15px var(--body);color:#fff;cursor:pointer;background:linear-gradient(100deg,#6C5CFF,#2457D6 55%,#1497D6)}
+.al-go .msi{font-size:19px}
+.al-back{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;color:#8A9AB5;text-decoration:none}.al-back:hover{color:#fff}.al-back .msi{font-size:16px}
+.as-who{position:relative}.as-out{margin-left:auto;border:0;background:none;color:#7C8BA5;cursor:pointer;border-radius:8px;padding:4px;display:grid;place-items:center}.as-out:hover{color:#fff;background:rgba(255,255,255,.08)}
+</style>`);
+
 /* ---------- Visual polish: modern look, motion, count-up numbers ----------
    Loaded last so it sits on top of every other stylesheet. Respects reduced motion. */
 document.head.insertAdjacentHTML('beforeend', `<style>
