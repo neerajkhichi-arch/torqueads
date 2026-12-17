@@ -12,6 +12,7 @@ SEG_DIMS, INT_DIMS, PRE_DIMS = set(T["SEG_DIMS"]), set(T["INT_DIMS"]), set(T["PR
 GEOS, GEO_SHARE = T["GEOS"], T["GEO_SHARE"]
 LIVE_CH, GA4_READY = T["LIVE_CH"], set(T["GA4_READY"])
 META_C100, REACHABLE, SPREAD, RQ_SUPPLY, BQ_MATCH_YT = T["META_C100"], T["REACHABLE"], T["SPREAD"], T["RQ_SUPPLY"], T["BQ_MATCH_YT"]
+PPD_REACH = T.get("PPD_REACH", 1)   # visitors (devices) → people, applied before platform matching
 PACKAGES = {p["id"]: p for p in T["PACKAGES"]}
 AUDIENCES = {a["id"]: a for a in T["AUDIENCES"]}
 

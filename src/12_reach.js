@@ -81,7 +81,7 @@ const SRC_TAG = {meas:['Measured','q-meas'], est:['Estimated','q-est'], model:['
 const srcTag = k => `<span class="srctag s-${k}">${SRC_TAG[k][0]}<span class="gl-i" role="button" tabindex="0" data-gl-term="${SRC_TAG[k][1]}" aria-label="What does ${SRC_TAG[k][0]} mean?"><span class="msi" aria-hidden="true">info</span></span></span>`;
 function funnelHTML(d, m){ const chs = m.rows;
   return `<div class="rfun">
-    <div class="rf-step"><span class="rf-k">1 · Cohort</span>${srcTag('meas')}<b>${fmtN(m.cohort)}</b><small>${esc(d.audienceName||'Custom audience')} · CarDekho, BikeDekho, ZigWheels (est.)${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
+    <div class="rf-step"><span class="rf-k">1 · Cohort</span>${srcTag('meas')}<b>${fmtN(m.cohort)}</b><small>visitors · ${esc(d.audienceName||'Custom audience')} · CarDekho, BikeDekho, ZigWheels (est.)${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
     <div class="rf-step"><span class="rf-k">2 · Matched audience</span>${srcTag('est')}${chs.map(r=>`<div class="rf-ch"><span>${CH[r.ch].name}</span><b>${fmtN(r.matched)}</b><small>${pctS(r.matched/Math.max(1,m.cohort))} of cohort</small></div>`).join('')}</div>
     <div class="rf-step hi"><span class="rf-k">3 · Estimated reach at ${fmtINR(d.budget)}</span>${srcTag('model')}<b>${xrng(...band(m.reach, m.cohort))}</b><small>${pctS(m.reach/Math.max(1,m.cohort))} of cohort · ${fx(m.freq)} avg frequency</small></div></div>`; }
 function warnHTML(d, m){ const out=[];

@@ -7,7 +7,7 @@ BigQuerySizes — real counts from reachiq_audiences.cohort_sizes, written night
 import os
 
 from .audience import estimate_audience, ga4_ready
-from .taxonomy import BQ_MATCH_YT, OFFSITE
+from .taxonomy import BQ_MATCH_YT, OFFSITE, PPD_REACH
 
 
 class ModelSizes:
@@ -17,6 +17,7 @@ class ModelSizes:
         return estimate_audience(d.get("audience"), ["cd", "bd", "zw"])
 
     def matched(self, ch, d, pool):
+        pool = pool * PPD_REACH          # cohort is in visitors; platforms match people
         if ch == "meta":
             return pool * OFFSITE["consent"] * OFFSITE["identifiable"] * OFFSITE["match"]["meta"]
         bq = pool * OFFSITE["consent"] * OFFSITE["identifiable"] * BQ_MATCH_YT          # BigQuery customer list

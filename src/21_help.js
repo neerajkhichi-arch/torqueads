@@ -5,7 +5,7 @@
    Definitions read live values (pricing, live data) so they never drift from the product. */
 const INR = n => fmtINRx(n);
 const GLOSSARY = [
-  {k:'cohort', t:'Cohort', m:/\bcohorts?\b/i, d:()=>`Everyone on our sites who matched your audience rules in the lookback window (60 days for Warm). It is the pool we can target, not the number we will reach. Sizes come from our own data in BigQuery.`},
+  {k:'cohort', t:'Cohort', m:/\bcohorts?\b/i, d:()=>`Visitors on our sites who matched your audience rules in the lookback window (60 days for Warm), counted like unique visitors in our traffic reports. It is the pool we can target, not the number we will reach. Sizes come from our own data in BigQuery.`},
   {k:'matched', t:'Matched audience', m:/\bmatched( audience| users)?\b/i, d:()=>`The part of the cohort YouTube or Meta can actually find, after consent and identity matching (usually 20–60% of the cohort). Reach can never be higher than this.`},
   {k:'reach', t:'Reach', m:/\b(est\.? |estimated )?reach(ed)?\b(?! planner)/i, d:()=>`Unique people who see the ad at least once during the flight. Shown as a range because delivery varies day to day. Reach across YouTube and Meta is counted once per person.`},
   {k:'impr', t:'Impressions', m:/\bimpr(\.|essions)\b/i, d:()=>`Number of times the ad was shown. One person can see it several times, so impressions ÷ reach = frequency.`},
@@ -21,7 +21,7 @@ const GLOSSARY = [
   {k:'intent', t:'Intent level', m:/\b(high|medium|low)[ -]intent\b|\bintent level\b/i, d:()=>`${INTENT_DEF.high} ${INTENT_DEF.medium} ${INTENT_DEF.low}`},
   {k:'tier', t:'Targeting tier', m:/\btier [1-4]\b|\btargeting (depth|tier)\b|\b(broad|segment|precision)\b(?= ·| tier|$)/i, d:()=>`How deep the targeting goes; each tier adds a CPM premium. ${TIERS.map(t=>`Tier ${t.k} ${t.name} (×${t.up}): ${t.desc}.`).join(' ')}`},
   {k:'recency', t:'Lookback / recency', m:/\b(lookback|recency|last activity)\b/i, d:()=>`How recently someone must have been active to count: 7, 14, 30 or 60 days. Shorter = smaller but hotter audience.`},
-  {k:'pool', t:'Cohort size bar', m:/\bin cohort\b/i, d:()=>`People in this audience over the lookback, from our BigQuery data (people ≈ 0.75 per device ID). The bar compares it with the largest audience shown.`},
+  {k:'pool', t:'Cohort size bar', m:/\bin cohort\b/i, d:()=>`Visitors in this audience over the lookback (GA4 device IDs, same as unique visitors in our traffic reports), from our BigQuery data. The bar compares it with the largest audience shown.`},
   {k:'skippable', t:'Skippable in-stream', m:/\bskippable\b(?!-)|\bin-stream\b/i, d:()=>`YouTube ads that can be skipped after 5 seconds. You pay per view (30 s, or the full ad if shorter). Lengths 6–180 s; longer ads cost more per view and complete less often.`},
   {k:'nonskip', t:'Non-skippable', m:/\bnon-?skippable\b/i, d:()=>`15-second YouTube ads that can't be skipped. Paid by CPM, with ~85% completion; good for a message that must be seen in full.`},
   {k:'bumper', t:'Bumper', m:/\bbumpers?\b/i, d:()=>`6-second non-skippable YouTube ads. Cheapest reach and frequency; best paired with a longer film.`},
@@ -45,7 +45,7 @@ const GLOSSARY = [
   {k:'dedupe', t:'De-duplicated', m:/\bde-?duplicat(ed|ion)\b|\bunique people\b/i, d:()=>`People reached on both YouTube and Meta are counted once, so combined reach is less than the two added together.`},
 ];
 GLOSSARY.push(
-  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Device IDs are converted to people (0.70 per device for 60 days). ZigWheels is still an estimate until its data is in BigQuery.`},
+  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Cohort sizes are visitors (device IDs); for YouTube and Meta reach they are converted to people at ${LIVE.PPD_REACH||0.7} per device, because platforms reach people. ZigWheels is still an estimate until its data is in BigQuery.`},
   {k:'q-est', t:'Estimated', m:/(?!)/, d:()=>`Based on assumed rates, not yet measured: share of the cohort who consented to personalised ads, share we can identify (logged in, with email or phone), and YouTube / Meta match rates. Becomes measured once hashed contacts are connected and the platforms report match rates.`},
   {k:'q-model', t:'Model', m:/(?!)/, d:()=>`Calculated from your budget, CPM, flight, frequency cap and creative length, using a reach curve and platform supply based on typical YouTube / Meta delivery. It will be calibrated with real delivery after the first ReachIQ campaign.`});
 const GL = Object.fromEntries(GLOSSARY.map(g=>[g.k,g]));

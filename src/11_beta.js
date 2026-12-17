@@ -154,7 +154,7 @@ VIEWS.clientview = () => { const list = CAMPAIGNS.filter(c=>!c.approval||c.appro
   return `<div class="row" style="gap:10px;align-items:center"><span class="muted">Preview as client:</span><select data-bind="cvId" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(advName(x.adv))} — ${esc(x.name)}</option>`).join('')}</select></div>
   <div class="note">${msi('visibility','s20')} <b>Read-only client view.</b> ReachIQ is run by CarDekho; clients see their setup, cohort and reporting, and can't edit, see media cost or other advertisers.</div>
   <div class="grid g2">${panel('Campaign setup', `<div class="funnel">${[['Campaign',esc(c.name)],['Objective',c.objective],['Flight',`${dstr(c.start)} – ${dstr(c.end)}`],['Budget',fmtINRx(c.budget)],['Channels',c.channels.filter(x=>LIVE_CH.includes(x)).map(chTag).join(' ')],['Formats',formats.join(', ')||'—'],['Buying model',c.ytBuy==='CPV'?'YouTube CPV · Meta CPM':'CPM'],['Changes used',`${used} of ${allowed} included`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div>`)}
-  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' people (60-day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','BigQuery (GA4 data) · CarDekho, BikeDekho; ZigWheels estimated'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
+  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' visitors (60-day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','BigQuery (GA4 data) · CarDekho, BikeDekho; ZigWheels estimated'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
   ${transparency(c)}`; };
 
 /* ---------- navigation + styles ---------- */
@@ -172,11 +172,11 @@ const BQ = {matchYT:.52};   // customer-list match rate on Google (typ. 20–60%
 const _chA = chAudience;
 chAudience = function(ch, d){
   if (ch!=='youtube') return _chA(ch, d);
-  const pool = cohortPool(d.audience);
+  const pool = cohortPool(d.audience) * PPDR();   // visitors → people
   const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT;       // logged-in users via BigQuery
   return ga4State(d).ready ? Math.max(_chA(ch, d), bq) : bq;                    // GA4 list (anonymous too) when the cohort has one
 };
-ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience);
+ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience) * PPDR();
   const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT, ga = pool * OFFSITE.consent * OFFSITE.googleMatch;
   const row = (ok, icon, title, sub) => `<div class="ga4row"><span class="msi" style="color:${ok?'var(--good)':'var(--warn)'}">${icon}</span><div><b style="font-weight:500">${title}</b><div class="muted" style="font-size:12.5px">${sub}</div></div></div>`;
   return row(g.ready, g.ready?'check_circle':'block', `GA4 audience${g.ready?': '+esc(g.key):' — not used'}`, g.ready ? `Ready · reaches every consented visitor Google recognises, logged in or not (~${fmtN(ga)})` : 'Custom cohorts skip GA4 (limited audience slots per property)')

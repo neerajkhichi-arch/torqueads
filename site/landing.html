@@ -361,7 +361,7 @@ section{padding:104px 0}
       <span class="chip on" data-k="suv">SUV</span><span class="chip" data-k="hatch">Hatchback</span><span class="chip" data-k="ev">EV</span><span class="chip" data-k="bike">Two-wheeler</span><span class="chip" data-k="lux">₹30L+</span>
     </div>
     <div class="big num" id="aud">–</div>
-    <div class="sub" id="audsub">people in the last 60 days · CarDekho + BikeDekho</div>
+    <div class="sub" id="audsub">visitors in the last 60 days · CarDekho + BikeDekho</div>
     <div class="bars">
       <div class="bar"><span>High intent</span><b><i id="b1"></i></b><span id="v1" class="num"></span></div>
       <div class="bar"><span>Medium intent</span><b><i id="b2"></i></b><span id="v2" class="num"></span></div>
@@ -396,7 +396,7 @@ section{padding:104px 0}
       <div class="ex-head"><div><h3 id="xt"></h3><p id="xd"></p></div><span class="ex-src"><span class="msi">verified</span>Measured · {{ASOF}}</span></div>
       <div class="ex-body" id="xb"></div>
       <div class="ex-foot">
-        <div><span class="ex-l">Your audience <span class="pinfo" tabindex="0" aria-label="People vs visitors">i<span class="ptip"><b>People, not visitors.</b> The headline counts visitors (devices): {{VIS}} in the last 60 days. Many people visit on more than one device, so we count about 0.7 people per device. People is what a campaign can actually reach, so audience sizes and forecasts use it.</span></span></span><b class="num" id="xn">–</b><span class="ex-s" id="xs">people in the last 60 days</span></div>
+        <div><span class="ex-l">Your audience <span class="pinfo" tabindex="0" aria-label="About unique visitors">i<span class="ptip"><b>Unique visitors.</b> Counted like the unique visitors in our traffic reports: GA4 visitors on CarDekho and BikeDekho, website and app, in the last 60 days. Campaign forecasts show <b>people reached</b>, which is lower, because one person often visits on more than one device.</span></span></span><b class="num" id="xn">–</b><span class="ex-s" id="xs">unique visitors · last 60 days</span></div>
         <div class="ex-sel" id="xsel"></div>
         <div class="ex-act"><button class="btn g" id="xclr">Clear</button><button class="btn p" data-open="signup">Build this audience <span class="msi">arrow_forward</span></button></div>
       </div>
@@ -490,7 +490,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const fmt = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : Math.round(n/1e3)+'K';
 function show(k){
   const a=D[k]; document.getElementById('aud').textContent=fmt(a.n);
-  document.getElementById('audsub').textContent=a.label+' · people in the last 60 days';
+  document.getElementById('audsub').textContent=a.label+' · visitors in the last 60 days';
   [['1',D._lv.high],['2',D._lv.medium],['3',D._lv.low]].forEach(([i,v])=>{document.getElementById('b'+i).style.width=Math.max(4,v*100)+'%';document.getElementById('v'+i).textContent=fmt(a.n*v);});
 }
 document.querySelectorAll('#pick .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#pick .chip').forEach(x=>x.classList.toggle('on',x===c));show(c.dataset.k);});
@@ -560,7 +560,7 @@ let shown=0;
 function animate(to){ const from=shown, t0=performance.now(); const step=t=>{const p=Math.min(1,(t-t0)/600), e=1-Math.pow(1-p,3); const v=from+(to-from)*e; document.getElementById('xn').textContent=fmtP(v); if(p<1)requestAnimationFrame(step); else shown=to;}; requestAnimationFrame(step); }
 function foot(){
   const {n,any}=total(); animate(n);
-  document.getElementById('xs').textContent = any ? 'people in your cohort · last 60 days' : 'people (from '+Math.floor(X.vis/1e6)+'M+ visitors) · last 60 days';
+  document.getElementById('xs').textContent = any ? 'visitors in your cohort · last 60 days' : 'unique visitors · last 60 days';
   const chips=[]; for(const d of DIMS){ const sel=SEL[d.k]; if(sel) items(d.k).filter(i=>sel.has(i.id)).forEach(i=>chips.push(`<span data-d="${d.k}" data-i="${i.id}">${i.n}<span class="msi" style="font-size:15px">close</span></span>`)); }
   const box=document.getElementById('xsel'); box.innerHTML=chips.join('')||'<span style="border-style:dashed;cursor:default">Nothing picked yet: tap anything above</span>';
   box.querySelectorAll('span[data-d]').forEach(c=>c.onclick=()=>{SEL[c.dataset.d].delete(c.dataset.i); render();});
@@ -574,10 +574,10 @@ function body(k){
     return `<div class="grp">Car shoppers</div>${tiles(g('cd'))}<div class="grp">Two-wheeler shoppers</div>${tiles(g('bd'))}`; }
   if(k==='price'){ const cols=a=>{const mx=Math.max(...a.map(i=>i.s)); return `<div class="cols">${a.map(i=>`<button class="col ${on(k,i.id)?'on':''}" data-i="${i.id}"><span class="cv">${pc(i.s)}</span><span class="cb" style="height:${i.s/mx*150}px"></span><span class="cl">${i.n}</span></button>`).join('')}</div>`;};
     return `<div class="grp">Cars · share of car shoppers</div>${cols(it.filter(i=>i.b==='cd'))}<div class="grp">Two-wheelers · share of bike shoppers</div>${cols(it.filter(i=>i.b==='bd'))}`; }
-  if(k==='fuel'){ const C=2*Math.PI*44; return `<div class="rings">${it.map(i=>`<button class="ring ${on(k,i.id)?'on':''}" data-i="${i.id}"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="44"/><circle class="fg" cx="55" cy="55" r="44" transform="rotate(-90 55 55)" stroke-dasharray="0 ${C}" data-to="${i.s*C} ${C}"/><text x="55" y="63" text-anchor="middle">${pc(i.s)}</text></svg><b>${i.n}</b><small>${fmtP(i.s*X.base[i.b])} people</small></button>`).join('')}</div>`; }
+  if(k==='fuel'){ const C=2*Math.PI*44; return `<div class="rings">${it.map(i=>`<button class="ring ${on(k,i.id)?'on':''}" data-i="${i.id}"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="44"/><circle class="fg" cx="55" cy="55" r="44" transform="rotate(-90 55 55)" stroke-dasharray="0 ${C}" data-to="${i.s*C} ${C}"/><text x="55" y="63" text-anchor="middle">${pc(i.s)}</text></svg><b>${i.n}</b><small>${fmtP(i.s*X.base[i.b])} visitors</small></button>`).join('')}</div>`; }
   if(k==='brand') return `<div class="bchips">${it.map(i=>`<button class="bchip ${on(k,i.id)?'on':''}" data-i="${i.id}"><i>${i.n.slice(0,2).toUpperCase()}</i>${i.n}</button>`).join('')}</div><p style="margin-top:18px;font-size:13.5px;color:var(--ink3)">Model-level audiences (e.g. Creta, Nexon, Thar, Classic 350) are available once you sign in.</p>`;
   if(k==='tier'){ const col={metro:'#1B44AA',tier1:'#2457D6',tier2:'#5B86F2'}; const none=!(SEL.tier&&SEL.tier.size);
-    return `<div class="stack">${it.map(i=>`<button class="seg ${on(k,i.id)||none?'on':''}" data-i="${i.id}" style="flex:${i.s};background:${col[i.id]}">${pc(i.s)}</button>`).join('')}</div><div class="legend">${it.map(i=>`<button class="lg ${on(k,i.id)?'on':''}" data-i="${i.id}"><b><i style="background:${col[i.id]}"></i>${i.n}</b><span>${fmtP(i.s*X.base[i.b])} people · ${i.d}</span></button>`).join('')}</div>`; }
+    return `<div class="stack">${it.map(i=>`<button class="seg ${on(k,i.id)||none?'on':''}" data-i="${i.id}" style="flex:${i.s};background:${col[i.id]}">${pc(i.s)}</button>`).join('')}</div><div class="legend">${it.map(i=>`<button class="lg ${on(k,i.id)?'on':''}" data-i="${i.id}"><b><i style="background:${col[i.id]}"></i>${i.n}</b><span>${fmtP(i.s*X.base[i.b])} visitors · ${i.d}</span></button>`).join('')}</div>`; }
   if(k==='intent'){ const col={high:'#D93025',medium:'#E37400',low:'#2457D6'}; const none=!(SEL.intent&&SEL.intent.size); const order=['low','medium','high'];
     return `<div class="funnel">${order.map(id=>it.find(i=>i.id===id)).map((i,ix)=>`<button class="fl ${on(k,i.id)||none?'on':''}" data-i="${i.id}"><span class="fb" style="width:${[100,72,50][ix]}%;background:${col[i.id]}"><span>${i.n}</span><b>${fmtP(i.s*X.base[i.b])}</b></span><p>${i.d}</p></button>`).join('')}</div>`; }
 }

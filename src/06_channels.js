@@ -142,13 +142,15 @@ const CH_SEED = {
 CAMPAIGNS.forEach(c=>{ Object.assign(c, {channels:['youtube','meta'], split:{youtube:50,meta:50}, yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']}, net:{cats:['Auto'],exchange:false,safety:'strict'}}, CH_SEED[c.id]||{}); });
 
 /* ---------- reach & forecast per channel ---------- */
+const PPDR = () => (typeof LIVE!=='undefined' && LIVE.PPD_REACH) || 1;   // visitors → people
 const cohortPool = aud => estimateAudience(aud, ['cd','bd','zw']).users;
 function effSplit(d){
   const chs = d.channels||['owned']; const raw = chs.map(ch=>Math.max(0, +(d.split?.[ch])||0)); const tot = sum(raw);
   const out = {}; chs.forEach((ch,i)=> out[ch] = tot ? raw[i]/tot : 1/chs.length); return out;
 }
 function chAudience(ch, d){
-  const pool = cohortPool(d.audience);
+  // cohort is counted in visitors; platforms match and reach people, so convert before matching
+  const pool = cohortPool(d.audience) * PPDR();
   if (ch==='owned') return estimateAudience(d.audience, d.sites?.length? d.sites : ['cd','bd','zw']).users;
   if (ch==='youtube') return pool * OFFSITE.consent * OFFSITE.googleMatch;   // GA4 audience: every consented visitor, no login needed
   if (ch==='meta') return pool * OFFSITE.consent * OFFSITE.identifiable * OFFSITE.match[ch];
@@ -361,7 +363,7 @@ VIEWS.reach = () => {
     return {ch, users, cpm, imps, rate, ok: users>=min}; });
   const opts=[...PACKAGES.map(p=>['pkg:'+p.id,p.name]),...AUDIENCES.map(a=>['aud:'+a.id,a.name])];
   return `<div class="row"><label class="f" for="rp-aud" style="min-width:300px">Audience<select id="rp-aud" data-bind="rp.aud" data-rr="1">${opts.map(([v,l])=>`<option value="${v}" ${v===S.rp.aud?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
-  ${kpis([['Cohort',fmtN(pool),'60-day audience, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
+  ${kpis([['Cohort',fmtN(pool),'60-day visitors, 3 sites'],['Consented for off-site',fmtN(pool*PPDR()*OFFSITE.consent),pct(OFFSITE.consent,0)+' of people in the cohort'],['Matchable (hashed ID)',fmtN(pool*PPDR()*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
   ${panel('Where this audience can run', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n m">Reachable users</th><th class="n m">Match / coverage</th><th class="n m">Monthly impressions</th><th class="n m">Buying CPM</th><th>Formats</th><th>Status</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${!LIVE_CH.includes(r.ch)?'<span class="pill">Coming later</span>':r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
   ${panel('How your audience travels — without leaving ReachIQ', `<div class="flow">${[

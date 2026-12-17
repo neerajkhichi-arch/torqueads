@@ -213,9 +213,10 @@ def main():
 
     # backend copy
     t = json.loads(TAXONOMY.read_text())
-    ppd = new["people_per_device"]   # 60-day factor
+    # audience sizes are visitors (GA4 devices), same basis as the app and the website
     for s in ("cd", "bd"):
-        t["SITES"][s]["uv"] = round((new["devices"][s]["web"] + new["devices"][s]["app"]) * ppd)
+        t["SITES"][s]["uv"] = round(new["devices"][s]["web"] + new["devices"][s]["app"])
+    t["PPD_REACH"] = new["people_per_device"]
     for d, vals in shares.items():
         if d not in t["DIMS"]:
             continue

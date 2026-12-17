@@ -12,9 +12,14 @@ const LIVE = { asOf: LIVE_DATA.asOf, window: LIVE_DATA.window, PEOPLE_PER_DEVICE
   // base pool = the Warm window (60 days); ZigWheels has no flat table yet: its sample monthly size is scaled by
   // the window ratio measured on CarDekho + BikeDekho, and stays marked as an estimate
   const W = LIVE_DATA.devices_by_window, P = LIVE_DATA.people_per_device_by_window || {};
-  const pw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + (W[w][s].web + W[w][s].app) * (P[w] || LIVE.PEOPLE_PER_DEVICE), 0) : 0;
-  const zwScale = pw('30') ? pw(String(LIVE.window)) / pw('30') : 1;   // ZigWheels sample is a 30-day figure
-  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd'); SITES.zw.uv = Math.round(SITES.zw.uv * zwScale); SITES.zw.estimate = true;
+  // Audience sizes are VISITORS (GA4 devices), the same basis as the website headline and our UU reports.
+  // Off-site reach converts visitors to people with PPD_REACH (see chAudience), because platforms reach people.
+  const vis = s => Math.round(LIVE.devices[s].web + LIVE.devices[s].app);
+  const vw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + W[w][s].web + W[w][s].app, 0) : 0;
+  const zwScale = vw('30') ? vw(String(LIVE.window)) / vw('30') : 1;   // ZigWheels sample is a 30-day figure
+  LIVE.PPD_REACH = P[String(LIVE.window)] || LIVE.PEOPLE_PER_DEVICE;
+  SITES.cd.uv = vis('cd'); SITES.bd.uv = vis('bd');
+  SITES.zw.uv = Math.round(SITES.zw.uv / (P['30'] || LIVE.PEOPLE_PER_DEVICE) * zwScale); SITES.zw.estimate = true;   // sample is people → visitors
   for (const [dim, vals] of Object.entries(LIVE_DATA.shares)) { const d = DIMS[dim]; if (!d) continue;
     for (const [k, v] of Object.entries(vals)) { if (d.vals[k]) d.vals[k][1] = v; else d.vals[k] = [LIVE_DATA.labels?.[dim]?.[k] || k, v]; }
     d.live = true; }

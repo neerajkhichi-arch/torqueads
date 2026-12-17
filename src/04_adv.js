@@ -167,7 +167,7 @@ ACT['edit-aud'] = el => { const x=AUDIENCES.find(a=>a.id===el.dataset.id); S.aud
 VIEWS.packages = () => `<p class="muted" style="margin:0;max-width:70ch">Ready-made cohorts you can buy directly. Prices are rate-card CPMs; audience size is 30-day de-duplicated users across the package's websites.</p>
   <div class="grid g3">${PACKAGES.map(p=>{ const e=estimateAudience(p.aud,p.sites); const imps = e.users*sum(p.sites.map(s=>SITES[s].pv*2.6))/sum(p.sites.map(s=>SITES[s].uv));
     return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">${(q=>`₹${q.cpm.meta}–${q.cpm.youtube} CPM`)(priceQuote(p.aud,[]))}</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
-     <div class="meta"><span>${fmtN(e.users)} in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
+     <div class="meta"><span>${fmtN(e.users)} visitors in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
 ACT['use-pkg'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); S.draft=newDraft({sites:p.sites.slice(), audienceName:p.name, audience:clone(p.aud), bid:p.cpm, pageTypes:[]}); S.wiz=2; go('create'); };
 
 /* ---- Inventory & forecasting (advertiser) ---- */

@@ -24,7 +24,9 @@ print(f"Wrote {out} ({len(html):,} bytes)")
 d = json.loads((src / "live_data.json").read_text())
 ppd, dev, sh = d["people_per_device_by_window"], d["devices_by_window"], d["shares"]
 ppl = lambda w, s: (dev[w][s]["web"] + dev[w][s]["app"]) * ppd[w]
-cd, bd = ppl("60", "cd"), ppl("60", "bd")
+# All audience sizes on the site are VISITORS (GA4 devices, 60 days) — same basis as our UU reports
+visw = lambda w, s: d["devices_by_window"][w][s]["web"] + d["devices_by_window"][w][s]["app"]
+cd, bd = visw("60", "cd"), visw("60", "bd")
 pool = cd + bd
 lv = {"high": 0.1195, "medium": 0.1277, "low": 0.7528}
 def M(n):  # round down, so a "+" figure is never overstated

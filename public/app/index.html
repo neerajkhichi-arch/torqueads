@@ -756,9 +756,14 @@ const LIVE = { asOf: LIVE_DATA.asOf, window: LIVE_DATA.window, PEOPLE_PER_DEVICE
   // base pool = the Warm window (60 days); ZigWheels has no flat table yet: its sample monthly size is scaled by
   // the window ratio measured on CarDekho + BikeDekho, and stays marked as an estimate
   const W = LIVE_DATA.devices_by_window, P = LIVE_DATA.people_per_device_by_window || {};
-  const pw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + (W[w][s].web + W[w][s].app) * (P[w] || LIVE.PEOPLE_PER_DEVICE), 0) : 0;
-  const zwScale = pw('30') ? pw(String(LIVE.window)) / pw('30') : 1;   // ZigWheels sample is a 30-day figure
-  SITES.cd.uv = ppl('cd'); SITES.bd.uv = ppl('bd'); SITES.zw.uv = Math.round(SITES.zw.uv * zwScale); SITES.zw.estimate = true;
+  // Audience sizes are VISITORS (GA4 devices), the same basis as the website headline and our UU reports.
+  // Off-site reach converts visitors to people with PPD_REACH (see chAudience), because platforms reach people.
+  const vis = s => Math.round(LIVE.devices[s].web + LIVE.devices[s].app);
+  const vw = w => W && W[w] ? ['cd','bd'].reduce((a, s) => a + W[w][s].web + W[w][s].app, 0) : 0;
+  const zwScale = vw('30') ? vw(String(LIVE.window)) / vw('30') : 1;   // ZigWheels sample is a 30-day figure
+  LIVE.PPD_REACH = P[String(LIVE.window)] || LIVE.PEOPLE_PER_DEVICE;
+  SITES.cd.uv = vis('cd'); SITES.bd.uv = vis('bd');
+  SITES.zw.uv = Math.round(SITES.zw.uv / (P['30'] || LIVE.PEOPLE_PER_DEVICE) * zwScale); SITES.zw.estimate = true;   // sample is people → visitors
   for (const [dim, vals] of Object.entries(LIVE_DATA.shares)) { const d = DIMS[dim]; if (!d) continue;
     for (const [k, v] of Object.entries(vals)) { if (d.vals[k]) d.vals[k][1] = v; else d.vals[k] = [LIVE_DATA.labels?.[dim]?.[k] || k, v]; }
     d.live = true; }
@@ -1246,7 +1251,7 @@ ACT['edit-aud'] = el => { const x=AUDIENCES.find(a=>a.id===el.dataset.id); S.aud
 VIEWS.packages = () => `<p class="muted" style="margin:0;max-width:70ch">Ready-made cohorts you can buy directly. Prices are rate-card CPMs; audience size is 30-day de-duplicated users across the package's websites.</p>
   <div class="grid g3">${PACKAGES.map(p=>{ const e=estimateAudience(p.aud,p.sites); const imps = e.users*sum(p.sites.map(s=>SITES[s].pv*2.6))/sum(p.sites.map(s=>SITES[s].uv));
     return `<div class="pkg"><div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="price">${(q=>`₹${q.cpm.meta}–${q.cpm.youtube} CPM`)(priceQuote(p.aud,[]))}</span></div><p>${p.desc}</p><div class="row" style="gap:4px">${p.sites.map(siteTag).join('')}</div>
-     <div class="meta"><span>${fmtN(e.users)} in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
+     <div class="meta"><span>${fmtN(e.users)} visitors in cohort (60 days)</span><span>Tier ${tierOf(p.aud).k} · ${tierOf(p.aud).name}</span></div><button class="btn" data-act="use-pkg" data-id="${p.id}">Use in a campaign</button></div>`; }).join('')}</div>`;
 ACT['use-pkg'] = el => { const p=PACKAGES.find(x=>x.id===el.dataset.id); S.draft=newDraft({sites:p.sites.slice(), audienceName:p.name, audience:clone(p.aud), bid:p.cpm, pageTypes:[]}); S.wiz=2; go('create'); };
 
 /* ---- Inventory & forecasting (advertiser) ---- */
@@ -1715,13 +1720,15 @@ const CH_SEED = {
 CAMPAIGNS.forEach(c=>{ Object.assign(c, {channels:['youtube','meta'], split:{youtube:50,meta:50}, yt:{formats:['instream','bumper']}, meta:{platforms:['fb','ig'],placements:['feed','reels']}, net:{cats:['Auto'],exchange:false,safety:'strict'}}, CH_SEED[c.id]||{}); });
 
 /* ---------- reach & forecast per channel ---------- */
+const PPDR = () => (typeof LIVE!=='undefined' && LIVE.PPD_REACH) || 1;   // visitors → people
 const cohortPool = aud => estimateAudience(aud, ['cd','bd','zw']).users;
 function effSplit(d){
   const chs = d.channels||['owned']; const raw = chs.map(ch=>Math.max(0, +(d.split?.[ch])||0)); const tot = sum(raw);
   const out = {}; chs.forEach((ch,i)=> out[ch] = tot ? raw[i]/tot : 1/chs.length); return out;
 }
 function chAudience(ch, d){
-  const pool = cohortPool(d.audience);
+  // cohort is counted in visitors; platforms match and reach people, so convert before matching
+  const pool = cohortPool(d.audience) * PPDR();
   if (ch==='owned') return estimateAudience(d.audience, d.sites?.length? d.sites : ['cd','bd','zw']).users;
   if (ch==='youtube') return pool * OFFSITE.consent * OFFSITE.googleMatch;   // GA4 audience: every consented visitor, no login needed
   if (ch==='meta') return pool * OFFSITE.consent * OFFSITE.identifiable * OFFSITE.match[ch];
@@ -1934,7 +1941,7 @@ VIEWS.reach = () => {
     return {ch, users, cpm, imps, rate, ok: users>=min}; });
   const opts=[...PACKAGES.map(p=>['pkg:'+p.id,p.name]),...AUDIENCES.map(a=>['aud:'+a.id,a.name])];
   return `<div class="row"><label class="f" for="rp-aud" style="min-width:300px">Audience<select id="rp-aud" data-bind="rp.aud" data-rr="1">${opts.map(([v,l])=>`<option value="${v}" ${v===S.rp.aud?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
-  ${kpis([['Cohort',fmtN(pool),'60-day audience, 3 sites'],['Consented for off-site',fmtN(pool*OFFSITE.consent),pct(OFFSITE.consent,0)+' of cohort'],['Matchable (hashed ID)',fmtN(pool*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
+  ${kpis([['Cohort',fmtN(pool),'60-day visitors, 3 sites'],['Consented for off-site',fmtN(pool*PPDR()*OFFSITE.consent),pct(OFFSITE.consent,0)+' of people in the cohort'],['Matchable (hashed ID)',fmtN(pool*PPDR()*OFFSITE.consent*OFFSITE.identifiable),pct(OFFSITE.identifiable,0)+' have ID on file'],['Max reach, all channels',fmtN(forecastChannels(Object.assign({},d,{budget:5e7})).reach),'with ₹5Cr, 30 days']])}
   ${panel('Where this audience can run', `<div class="tbl-wrap"><table><thead><tr><th>Channel</th><th class="n m">Reachable users</th><th class="n m">Match / coverage</th><th class="n m">Monthly impressions</th><th class="n m">Buying CPM</th><th>Formats</th><th>Status</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${chTag(r.ch)}</td><td class="n">${fmtN(r.users)}</td><td class="n">${pct(r.rate,0)}</td><td class="n">${fmtN(r.imps)}</td><td class="n">₹${Math.round(r.cpm)}</td><td class="ink2" style="font-size:12.5px">${{owned:'Display, native, video, rich media',youtube:'In-stream, bumper, Shorts, in-feed',meta:'Feed, Stories, Reels',network:'Display, native, video'}[r.ch]}</td><td>${!LIVE_CH.includes(r.ch)?'<span class="pill">Coming later</span>':r.ok?'<span class="pill live">Available</span>':'<span class="pill bad">Too small</span>'}</td></tr>`).join('')}</tbody></table></div>`, {pad:false, actions:`<button class="btn pri" data-act="rp-plan">Plan a campaign on all channels</button>`})}
   ${panel('How your audience travels — without leaving ReachIQ', `<div class="flow">${[
@@ -2799,7 +2806,7 @@ VIEWS.clientview = () => { const list = CAMPAIGNS.filter(c=>!c.approval||c.appro
   return `<div class="row" style="gap:10px;align-items:center"><span class="muted">Preview as client:</span><select data-bind="cvId" data-rr="1">${list.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(advName(x.adv))} — ${esc(x.name)}</option>`).join('')}</select></div>
   <div class="note">${msi('visibility','s20')} <b>Read-only client view.</b> ReachIQ is run by CarDekho; clients see their setup, cohort and reporting, and can't edit, see media cost or other advertisers.</div>
   <div class="grid g2">${panel('Campaign setup', `<div class="funnel">${[['Campaign',esc(c.name)],['Objective',c.objective],['Flight',`${dstr(c.start)} – ${dstr(c.end)}`],['Budget',fmtINRx(c.budget)],['Channels',c.channels.filter(x=>LIVE_CH.includes(x)).map(chTag).join(' ')],['Formats',formats.join(', ')||'—'],['Buying model',c.ytBuy==='CPV'?'YouTube CPV · Meta CPM':'CPM'],['Changes used',`${used} of ${allowed} included`]].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div>`)}
-  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' people (60-day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','BigQuery (GA4 data) · CarDekho, BikeDekho; ZigWheels estimated'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
+  ${panel('Cohort definition', `<div class="stack" style="gap:8px"><b>${esc(c.audienceName)}</b><p class="muted" style="margin:0">${esc(audSummary(c.audience))}</p><div class="funnel">${[['Cohort size',fmtN(cohortPool(c.audience))+' visitors (60-day lookback)'],['Targeting depth',`Tier ${tierOf(c.audience).k} · ${tierOf(c.audience).name}`],['Source','BigQuery (GA4 data) · CarDekho, BikeDekho; ZigWheels estimated'],['Privacy','Aggregated only; the list is never shared']].map(([l,v])=>`<div class="fr"><span class="muted">${l}</span><b style="text-align:right;font-weight:500">${v}</b></div>`).join('')}</div></div>`)}</div>
   ${transparency(c)}`; };
 
 /* ---------- navigation + styles ---------- */
@@ -2817,11 +2824,11 @@ const BQ = {matchYT:.52};   // customer-list match rate on Google (typ. 20–60%
 const _chA = chAudience;
 chAudience = function(ch, d){
   if (ch!=='youtube') return _chA(ch, d);
-  const pool = cohortPool(d.audience);
+  const pool = cohortPool(d.audience) * PPDR();   // visitors → people
   const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT;       // logged-in users via BigQuery
   return ga4State(d).ready ? Math.max(_chA(ch, d), bq) : bq;                    // GA4 list (anonymous too) when the cohort has one
 };
-ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience);
+ga4Card = function(d){ const g = ga4State(d); const pool = cohortPool(d.audience) * PPDR();
   const bq = pool * OFFSITE.consent * OFFSITE.identifiable * BQ.matchYT, ga = pool * OFFSITE.consent * OFFSITE.googleMatch;
   const row = (ok, icon, title, sub) => `<div class="ga4row"><span class="msi" style="color:${ok?'var(--good)':'var(--warn)'}">${icon}</span><div><b style="font-weight:500">${title}</b><div class="muted" style="font-size:12.5px">${sub}</div></div></div>`;
   return row(g.ready, g.ready?'check_circle':'block', `GA4 audience${g.ready?': '+esc(g.key):' — not used'}`, g.ready ? `Ready · reaches every consented visitor Google recognises, logged in or not (~${fmtN(ga)})` : 'Custom cohorts skip GA4 (limited audience slots per property)')
@@ -2913,7 +2920,7 @@ const SRC_TAG = {meas:['Measured','q-meas'], est:['Estimated','q-est'], model:['
 const srcTag = k => `<span class="srctag s-${k}">${SRC_TAG[k][0]}<span class="gl-i" role="button" tabindex="0" data-gl-term="${SRC_TAG[k][1]}" aria-label="What does ${SRC_TAG[k][0]} mean?"><span class="msi" aria-hidden="true">info</span></span></span>`;
 function funnelHTML(d, m){ const chs = m.rows;
   return `<div class="rfun">
-    <div class="rf-step"><span class="rf-k">1 · Cohort</span>${srcTag('meas')}<b>${fmtN(m.cohort)}</b><small>${esc(d.audienceName||'Custom audience')} · CarDekho, BikeDekho, ZigWheels (est.)${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
+    <div class="rf-step"><span class="rf-k">1 · Cohort</span>${srcTag('meas')}<b>${fmtN(m.cohort)}</b><small>visitors · ${esc(d.audienceName||'Custom audience')} · CarDekho, BikeDekho, ZigWheels (est.)${m.geo<1?` · ${pctS(m.geo)} in selected cities`:''}</small></div>
     <div class="rf-step"><span class="rf-k">2 · Matched audience</span>${srcTag('est')}${chs.map(r=>`<div class="rf-ch"><span>${CH[r.ch].name}</span><b>${fmtN(r.matched)}</b><small>${pctS(r.matched/Math.max(1,m.cohort))} of cohort</small></div>`).join('')}</div>
     <div class="rf-step hi"><span class="rf-k">3 · Estimated reach at ${fmtINR(d.budget)}</span>${srcTag('model')}<b>${xrng(...band(m.reach, m.cohort))}</b><small>${pctS(m.reach/Math.max(1,m.cohort))} of cohort · ${fx(m.freq)} avg frequency</small></div></div>`; }
 function warnHTML(d, m){ const out=[];
@@ -3756,7 +3763,7 @@ new MutationObserver(()=>{ try { _unitize(); } catch(e){} }).observe(document.bo
    Definitions read live values (pricing, live data) so they never drift from the product. */
 const INR = n => fmtINRx(n);
 const GLOSSARY = [
-  {k:'cohort', t:'Cohort', m:/\bcohorts?\b/i, d:()=>`Everyone on our sites who matched your audience rules in the lookback window (60 days for Warm). It is the pool we can target, not the number we will reach. Sizes come from our own data in BigQuery.`},
+  {k:'cohort', t:'Cohort', m:/\bcohorts?\b/i, d:()=>`Visitors on our sites who matched your audience rules in the lookback window (60 days for Warm), counted like unique visitors in our traffic reports. It is the pool we can target, not the number we will reach. Sizes come from our own data in BigQuery.`},
   {k:'matched', t:'Matched audience', m:/\bmatched( audience| users)?\b/i, d:()=>`The part of the cohort YouTube or Meta can actually find, after consent and identity matching (usually 20–60% of the cohort). Reach can never be higher than this.`},
   {k:'reach', t:'Reach', m:/\b(est\.? |estimated )?reach(ed)?\b(?! planner)/i, d:()=>`Unique people who see the ad at least once during the flight. Shown as a range because delivery varies day to day. Reach across YouTube and Meta is counted once per person.`},
   {k:'impr', t:'Impressions', m:/\bimpr(\.|essions)\b/i, d:()=>`Number of times the ad was shown. One person can see it several times, so impressions ÷ reach = frequency.`},
@@ -3772,7 +3779,7 @@ const GLOSSARY = [
   {k:'intent', t:'Intent level', m:/\b(high|medium|low)[ -]intent\b|\bintent level\b/i, d:()=>`${INTENT_DEF.high} ${INTENT_DEF.medium} ${INTENT_DEF.low}`},
   {k:'tier', t:'Targeting tier', m:/\btier [1-4]\b|\btargeting (depth|tier)\b|\b(broad|segment|precision)\b(?= ·| tier|$)/i, d:()=>`How deep the targeting goes; each tier adds a CPM premium. ${TIERS.map(t=>`Tier ${t.k} ${t.name} (×${t.up}): ${t.desc}.`).join(' ')}`},
   {k:'recency', t:'Lookback / recency', m:/\b(lookback|recency|last activity)\b/i, d:()=>`How recently someone must have been active to count: 7, 14, 30 or 60 days. Shorter = smaller but hotter audience.`},
-  {k:'pool', t:'Cohort size bar', m:/\bin cohort\b/i, d:()=>`People in this audience over the lookback, from our BigQuery data (people ≈ 0.75 per device ID). The bar compares it with the largest audience shown.`},
+  {k:'pool', t:'Cohort size bar', m:/\bin cohort\b/i, d:()=>`Visitors in this audience over the lookback (GA4 device IDs, same as unique visitors in our traffic reports), from our BigQuery data. The bar compares it with the largest audience shown.`},
   {k:'skippable', t:'Skippable in-stream', m:/\bskippable\b(?!-)|\bin-stream\b/i, d:()=>`YouTube ads that can be skipped after 5 seconds. You pay per view (30 s, or the full ad if shorter). Lengths 6–180 s; longer ads cost more per view and complete less often.`},
   {k:'nonskip', t:'Non-skippable', m:/\bnon-?skippable\b/i, d:()=>`15-second YouTube ads that can't be skipped. Paid by CPM, with ~85% completion; good for a message that must be seen in full.`},
   {k:'bumper', t:'Bumper', m:/\bbumpers?\b/i, d:()=>`6-second non-skippable YouTube ads. Cheapest reach and frequency; best paired with a longer film.`},
@@ -3796,7 +3803,7 @@ const GLOSSARY = [
   {k:'dedupe', t:'De-duplicated', m:/\bde-?duplicat(ed|ion)\b|\bunique people\b/i, d:()=>`People reached on both YouTube and Meta are counted once, so combined reach is less than the two added together.`},
 ];
 GLOSSARY.push(
-  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Device IDs are converted to people (0.70 per device for 60 days). ZigWheels is still an estimate until its data is in BigQuery.`},
+  {k:'q-meas', t:'Measured', m:/(?!)/, d:()=>`From our own GA4 data in BigQuery: CarDekho and BikeDekho visitors in the window (60 days for Warm, 14 days of high intent for Hot, 180 days for Warm + Cool), as of ${LIVE.asOf}. Cohort sizes are visitors (device IDs); for YouTube and Meta reach they are converted to people at ${LIVE.PPD_REACH||0.7} per device, because platforms reach people. ZigWheels is still an estimate until its data is in BigQuery.`},
   {k:'q-est', t:'Estimated', m:/(?!)/, d:()=>`Based on assumed rates, not yet measured: share of the cohort who consented to personalised ads, share we can identify (logged in, with email or phone), and YouTube / Meta match rates. Becomes measured once hashed contacts are connected and the platforms report match rates.`},
   {k:'q-model', t:'Model', m:/(?!)/, d:()=>`Calculated from your budget, CPM, flight, frequency cap and creative length, using a reach curve and platform supply based on typical YouTube / Meta delivery. It will be calibrated with real delivery after the first ReachIQ campaign.`});
 const GL = Object.fromEntries(GLOSSARY.map(g=>[g.k,g]));
