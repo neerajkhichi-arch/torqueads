@@ -27,7 +27,9 @@ ppl = lambda w, s: (dev[w][s]["web"] + dev[w][s]["app"]) * ppd[w]
 cd, bd = ppl("60", "cd"), ppl("60", "bd")
 pool = cd + bd
 lv = {"high": 0.1195, "medium": 0.1277, "low": 0.7528}
-def M(n): return (f"{n/1e6:.0f}M" if n >= 1e7 else f"{n/1e6:.1f}M") + "+"
+def M(n):  # round down, so a "+" figure is never overstated
+    import math
+    return (f"{math.floor(n/1e6)}M" if n >= 1e7 else f"{math.floor(n/1e5)/10:.1f}M") + "+"
 pc = sh["price_car"]
 aud = {
   "_lv": lv,
@@ -38,10 +40,15 @@ aud = {
   "lux":   {"n": cd * (1 - (1 - pc["30-50"]) * (1 - pc["50+"])), "label": "Cars priced ₹30 lakh and above"},
 }
 tier = sh["tier"]
+vis60 = sum(d["devices_by_window"]["60"][s]["web"] + d["devices_by_window"]["60"][s]["app"] for s in ("cd", "bd"))
+# ZigWheels has no BigQuery table yet: its 30-day sample (9.2M) scaled by CarDekho+BikeDekho's measured 60d/30d visitor ratio
+vis30 = sum(d["devices_by_window"]["30"][s]["web"] + d["devices_by_window"]["30"][s]["app"] for s in ("cd", "bd"))
+zw_vis60 = 9.2e6 / ppd["30"] * (vis60 / vis30)
 vals = {
   "BRAND": "ReachIQ", "ASOF": d["asOf"],
-  "MONTHLY": M(ppl("30", "cd") + ppl("30", "bd")),
-  "HIGH": M(pool * lv["high"]),
+  "MONTHLY": M(vis60),
+  "HIGH": M(vis60 * lv["high"]),
+  "ZWVIS": M(zw_vis60).rstrip("+"),
   "NONMETRO": f"{round((1 - tier['metro']) * 100)}%",
   "SUV": f"{round(sh['body_car']['SUV'] * 100)}%",
   "PH": M(pool * lv["high"]).rstrip("+"), "PM": M(pool * lv["medium"]).rstrip("+"), "PL": M(pool * lv["low"]).rstrip("+"),
