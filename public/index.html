@@ -468,12 +468,12 @@ section{padding:104px 0}
 </div></header>
 
 <div class="stats"><div class="wrap">
-  <div class="stat"><b class="num">56M+</b><span>unique visitors in the last 60 days</span></div>
-  <div class="stat"><b class="num">6.7M+</b><span>high-intent visitors (last 60 days)</span></div>
+  <div class="stat"><b class="num">56.6M</b><span>unique visitors in the last 60 days</span></div>
+  <div class="stat"><b class="num">6.7M</b><span>high-intent visitors (last 60 days)</span></div>
   <div class="stat"><b class="num">63%</b><span>outside the metros</span></div>
   <div class="stat"><b class="num">59%</b><span>of car shoppers look at SUVs</span></div>
 </div></div>
-<p class="src">Source: CarDekho and BikeDekho first-party analytics, website and app, 60 days to 13 Dec 2026. ZigWheels adds about 23M more visitors (estimated).</p>
+<p class="src">Source: CarDekho and BikeDekho first-party analytics, website and app, 60 days to 13 Dec 2026. ZigWheels adds about 23.5M more visitors (estimated).</p>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset=".55" stop-color="#2457D6"/><stop offset="1" stop-color="#14B8E6"/></linearGradient></defs></svg>
 <section id="audiences"><div class="wrap">
@@ -556,7 +556,7 @@ section{padding:104px 0}
     <aside class="mside" aria-hidden="true">
       <div class="ms-glow"></div>
       <h3>Reach in-market auto buyers</h3>
-      <div class="ms-stats"><div><b>56M+</b><span>visitors · 60 days</span></div><div><b>6.7M+</b><span>high intent</span></div></div>
+      <div class="ms-stats"><div><b>56.6M</b><span>visitors · 60 days</span></div><div><b>6.7M</b><span>high intent</span></div></div>
       <div class="crowd" id="crowd"></div>
       <div class="ms-chips">
         <div class="ms-chip c2"><span class="dot"></span>EV shoppers<b id="mschip2"></b></div>
@@ -599,7 +599,8 @@ section{padding:104px 0}
 const APP_URL = "app/";
 const D = {"_lv": {"high": 0.1195, "medium": 0.1277, "low": 0.7528}, "suv": {"n": 22258932.879, "label": "SUV shoppers"}, "hatch": {"n": 6854696.757999999, "label": "Hatchback shoppers"}, "ev": {"n": 7079032.0, "label": "EV shoppers, cars and bikes"}, "bike": {"n": 18969087, "label": "Two-wheeler shoppers"}, "lux": {"n": 6132467.829255999, "label": "Cars priced ₹30 lakh and above"}};
 document.getElementById('yr').textContent = new Date().getFullYear();
-const fmt = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : Math.round(n/1e3)+'K';
+const _tr=(n,d)=>{const v=Math.floor(n/d*10)/10;return String(v.toFixed(1)).replace(/\.0$/,'');};
+const fmt = n => n>=1e6 ? _tr(n,1e6)+'M' : n>=1e3 ? Math.floor(n/1e3)+'K' : Math.floor(n)+'';   // same rule as headline + app: 1 decimal, rounded down
 function show(k){
   const a=D[k]; document.getElementById('aud').textContent=fmt(a.n);
   document.getElementById('audsub').textContent=a.label+' · visitors in the last 60 days';
@@ -646,7 +647,7 @@ document.getElementById('f-login').onsubmit=e=>{e.preventDefault();const f=e.tar
 // ---- audience explorer ----
 const X = {"pool": 56632256, "vis": 56632256, "base": {"cd": 37663169, "bd": 18969087, "all": 56632256}, "dims": {"body": {"items": [{"id": "SUV", "n": "SUV", "s": 0.591, "b": "cd", "ic": "directions_car"}, {"id": "Hatchback", "n": "Hatchback", "s": 0.182, "b": "cd", "ic": "directions_car"}, {"id": "Sedan", "n": "Sedan", "s": 0.14, "b": "cd", "ic": "directions_car"}, {"id": "MUV", "n": "MUV", "s": 0.127, "b": "cd", "ic": "airport_shuttle"}, {"id": "Luxury", "n": "Luxury", "s": 0.019, "b": "cd", "ic": "diamond"}, {"id": "Sports", "n": "Sports", "s": 0.28, "b": "bd", "ic": "sports_motorsports"}, {"id": "Premium", "n": "Premium", "s": 0.194, "b": "bd", "ic": "workspace_premium"}, {"id": "Scooter", "n": "Scooter", "s": 0.193, "b": "bd", "ic": "moped"}, {"id": "Commuter", "n": "Commuter", "s": 0.133, "b": "bd", "ic": "two_wheeler"}, {"id": "Cruiser", "n": "Cruiser", "s": 0.061, "b": "bd", "ic": "motorcycle"}, {"id": "Adventure", "n": "Adventure", "s": 0.044, "b": "bd", "ic": "landscape"}]}, "price": {"items": [{"id": "cu5", "n": "₹<5L", "s": 0.101, "b": "cd"}, {"id": "c5-10", "n": "₹5–10L", "s": 0.415, "b": "cd"}, {"id": "c10-15", "n": "₹10–15L", "s": 0.468, "b": "cd"}, {"id": "c15-20", "n": "₹15–20L", "s": 0.388, "b": "cd"}, {"id": "c20-30", "n": "₹20–30L", "s": 0.278, "b": "cd"}, {"id": "c30-50", "n": "₹30–50L", "s": 0.078, "b": "cd"}, {"id": "c50+", "n": "₹50L+", "s": 0.092, "b": "cd"}, {"id": "bu1", "n": "₹<1L", "s": 0.254, "b": "bd"}, {"id": "b1-2", "n": "₹1–2L", "s": 0.317, "b": "bd"}, {"id": "b2-3", "n": "₹2–3L", "s": 0.199, "b": "bd"}, {"id": "b3-5", "n": "₹3–5L", "s": 0.134, "b": "bd"}, {"id": "b5+", "n": "₹5L+", "s": 0.06, "b": "bd"}]}, "fuel": {"items": [{"id": "EV", "n": "Electric", "s": 0.125, "b": "all"}, {"id": "Petrol", "n": "Petrol", "s": 0.626, "b": "all"}, {"id": "Diesel", "n": "Diesel", "s": 0.257, "b": "all"}, {"id": "CNG", "n": "CNG", "s": 0.214, "b": "all"}]}, "brand": {"items": [{"id": "Maruti", "n": "Maruti", "s": 0.156, "b": "all"}, {"id": "Tata", "n": "Tata", "s": 0.14, "b": "all"}, {"id": "Mahindra", "n": "Mahindra", "s": 0.136, "b": "all"}, {"id": "Toyota", "n": "Toyota", "s": 0.09, "b": "all"}, {"id": "Hyundai", "n": "Hyundai", "s": 0.088, "b": "all"}, {"id": "Honda", "n": "Honda", "s": 0.07, "b": "all"}, {"id": "Kia", "n": "Kia", "s": 0.053, "b": "all"}, {"id": "Skoda", "n": "Skoda", "s": 0.053, "b": "all"}, {"id": "TVS", "n": "TVS", "s": 0.045, "b": "all"}, {"id": "Hero", "n": "Hero", "s": 0.041, "b": "all"}, {"id": "Bajaj", "n": "Bajaj", "s": 0.04, "b": "all"}, {"id": "RE", "n": "Royal Enfield", "s": 0.034, "b": "all"}, {"id": "MG", "n": "MG", "s": 0.029, "b": "all"}, {"id": "Yamaha", "n": "Yamaha", "s": 0.026, "b": "all"}, {"id": "Renault", "n": "Renault", "s": 0.022, "b": "all"}, {"id": "BMW", "n": "BMW", "s": 0.021, "b": "all"}, {"id": "Nissan", "n": "Nissan", "s": 0.017, "b": "all"}, {"id": "LandRover", "n": "Land Rover", "s": 0.015, "b": "all"}]}, "tier": {"excl": true, "items": [{"id": "metro", "n": "Metros", "s": 0.37, "b": "all", "d": "Delhi NCR, Mumbai, Bengaluru…"}, {"id": "tier1", "n": "Tier 1 cities", "s": 0.383, "b": "all", "d": "Jaipur, Lucknow, Indore…"}, {"id": "tier2", "n": "Tier 2 & beyond", "s": 0.247, "b": "all", "d": "Smaller cities and towns"}]}, "intent": {"excl": true, "items": [{"id": "high", "n": "High intent", "s": 0.1195, "b": "all", "d": "Last 14 days: on-road price, EMI or finance, dealers, comparisons"}, {"id": "medium", "n": "Medium intent", "s": 0.1277, "b": "all", "d": "Model or variant pages on 2+ days, or 3+ models"}, {"id": "low", "n": "Low intent", "s": 0.7528, "b": "all", "d": "Browsing the category in the last 60 days"}]}}};
 const P = X.pool, SEL = {};
-const fmtP = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : n>=1e3 ? Math.round(n/1e3)+'K' : Math.round(n)+'';
+const fmtP = fmt;
 const pc = s => (s*100>=10?Math.round(s*100):(s*100).toFixed(1))+'%';
 const DIMS = [
  {k:'body',ic:'directions_car',t:'Body type & segment',d:'SUVs, hatchbacks, sedans, scooters, sports bikes…',h:'What kind of vehicle people are researching. Tap to add to your audience.'},

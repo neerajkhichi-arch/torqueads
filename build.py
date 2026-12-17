@@ -29,9 +29,10 @@ visw = lambda w, s: d["devices_by_window"][w][s]["web"] + d["devices_by_window"]
 cd, bd = visw("60", "cd"), visw("60", "bd")
 pool = cd + bd
 lv = {"high": 0.1195, "medium": 0.1277, "low": 0.7528}
-def M(n):  # round down, so a "+" figure is never overstated
+def M(n):  # one rule everywhere (site + app): millions with one decimal, rounded DOWN, ".0" dropped
     import math
-    return (f"{math.floor(n/1e6)}M" if n >= 1e7 else f"{math.floor(n/1e5)/10:.1f}M") + "+"
+    v = math.floor(n / 1e5) / 10
+    return (f"{v:.1f}".rstrip("0").rstrip(".")) + "M"
 pc = sh["price_car"]
 aud = {
   "_lv": lv,
@@ -50,11 +51,11 @@ vals = {
   "BRAND": "ReachIQ", "ASOF": d["asOf"],
   "MONTHLY": M(vis60),
   "HIGH": M(vis60 * lv["high"]),
-  "ZWVIS": M(zw_vis60).rstrip("+"),
-  "VIS": f"{vis60/1e6:.1f}M",
+  "ZWVIS": M(zw_vis60),
+  "VIS": M(vis60),
   "NONMETRO": f"{round((1 - tier['metro']) * 100)}%",
   "SUV": f"{round(sh['body_car']['SUV'] * 100)}%",
-  "PH": M(pool * lv["high"]).rstrip("+"), "PM": M(pool * lv["medium"]).rstrip("+"), "PL": M(pool * lv["low"]).rstrip("+"),
+  "PH": M(pool * lv["high"]), "PM": M(pool * lv["medium"]), "PL": M(pool * lv["low"]),
   "AUD": json.dumps(aud, ensure_ascii=False),
 }
 sd = Path(__file__).parent / "site"

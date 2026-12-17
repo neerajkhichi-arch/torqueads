@@ -569,7 +569,8 @@ section{padding:104px 0}
 const APP_URL = "app/";
 const D = {{AUD}};
 document.getElementById('yr').textContent = new Date().getFullYear();
-const fmt = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : Math.round(n/1e3)+'K';
+const _tr=(n,d)=>{const v=Math.floor(n/d*10)/10;return String(v.toFixed(1)).replace(/\.0$/,'');};
+const fmt = n => n>=1e6 ? _tr(n,1e6)+'M' : n>=1e3 ? Math.floor(n/1e3)+'K' : Math.floor(n)+'';   // same rule as headline + app: 1 decimal, rounded down
 function show(k){
   const a=D[k]; document.getElementById('aud').textContent=fmt(a.n);
   document.getElementById('audsub').textContent=a.label+' · visitors in the last 60 days';
@@ -616,7 +617,7 @@ document.getElementById('f-login').onsubmit=e=>{e.preventDefault();const f=e.tar
 // ---- audience explorer ----
 const X = {{EXPL}};
 const P = X.pool, SEL = {};
-const fmtP = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+'M' : n>=1e3 ? Math.round(n/1e3)+'K' : Math.round(n)+'';
+const fmtP = fmt;
 const pc = s => (s*100>=10?Math.round(s*100):(s*100).toFixed(1))+'%';
 const DIMS = [
  {k:'body',ic:'directions_car',t:'Body type & segment',d:'SUVs, hatchbacks, sedans, scooters, sports bikes…',h:'What kind of vehicle people are researching. Tap to add to your audience.'},
