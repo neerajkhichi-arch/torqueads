@@ -135,3 +135,17 @@ Every API call is printed, not sent (`DRY_RUN=1`).
 * [Google Ads API: Customer Match changes (Mar 2026)](https://ads-developers.googleblog.com/2026/03/changes-to-customer-match-support-in.html)
 * [Google Ads API: Demand Gen](https://developers.google.com/google-ads/api/docs/demand-gen/overview) · [Video campaigns are read-only](https://developers.google.com/google-ads/api/docs/video/overview)
 * [Meta Marketing API: Customer File Custom Audiences](https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences/)
+
+## Script 2: cohorts → GA4 → YouTube (`ga4_cohort_push.py`)
+Reaches every visitor in a cohort (anonymous too): BigQuery's GA4 ID (`user_pseudo_id`) gets a
+`reachiq_cohort` event (param `cohort` = short code, e.g. `c13`) via the GA4 Measurement Protocol.
+A GA4 audience per cohort (`audiences` prints the definitions) flows to Google Ads through the GA4 link.
+Only new joins are sent each night (`reachiq_audiences.cohort_pushed` keeps the log).
+
+    export BQ_PROJECT=product-dashboard-487908 GOOGLE_APPLICATION_CREDENTIALS=~/.config/reachiq/key.json
+    export GA4_MID_CARDEKHO=G-… GA4_SECRET_CARDEKHO=…   # from the analytics team
+    DRY_RUN=1 python3 ga4_cohort_push.py build car.suv.10_20l.high.30d    # review SQL
+    DRY_RUN=0 python3 ga4_cohort_push.py build car.suv.10_20l.high.30d    # membership table (~50 GB scan)
+    DRY_RUN=0 python3 ga4_cohort_push.py push --validate                  # debug endpoint, records nothing
+    DRY_RUN=0 python3 ga4_cohort_push.py push --limit 50000               # one-cohort test
+Web streams only for now; app streams need firebase_app_id + an app API secret.
