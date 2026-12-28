@@ -45,6 +45,7 @@ SITES = {   # web streams; app streams can be added with firebase_app_id + app s
     "bikedekho": {"mid": os.getenv("GA4_MID_BIKEDEKHO", "G-7E99GHYDBR"), "secret": os.getenv("GA4_SECRET_BIKEDEKHO", "")},
 }
 MP_URL = "https://www.google-analytics.com/{dbg}mp/collect?measurement_id={mid}&api_secret={secret}"
+BACKDATE_HOURS = int(os.getenv("MP_BACKDATE_HOURS", "70"))   # GA4 accepts events up to 72h in the past
 MAX_EVENTS_PER_REQUEST = 25          # Measurement Protocol limit
 PAUSE = float(os.getenv("MP_PAUSE", "0.002"))   # gentle pacing between requests
 
@@ -86,7 +87,7 @@ def build_sql(keys):
         body = bqc.cohort_sql(k)                         # "WITH visitors AS (...)" over the flat tables
         parts.append(f"""(
 {body}
-SELECT DISTINCT site, user_pseudo_id, '{cmap[k]}' AS code, '{k}' AS cohort_key FROM visitors
+SELECT site, user_pseudo_id, MAX(last_seen) AS last_seen, '{cmap[k]}' AS code, '{k}' AS cohort_key FROM visitors GROUP BY 1, 2
 )""")
     day = date.today().strftime("%Y%m%d")
     return day, (f"CREATE OR REPLACE TABLE {OUT}.cohort_members_{day}`\n"
@@ -100,10 +101,12 @@ def joins_sql(limit=None):
     day = date.today().strftime("%Y%m%d")
     lim = f"\nLIMIT {int(limit)}" if limit else ""
     return f"""CREATE TABLE IF NOT EXISTS {OUT}.cohort_pushed` (site STRING, user_pseudo_id STRING, code STRING, pushed_on DATE);
-SELECT m.site, m.user_pseudo_id, ARRAY_AGG(DISTINCT m.code) AS codes
+SELECT m.site, m.user_pseudo_id, UNIX_MICROS(MAX(m.last_seen)) AS ts, ARRAY_AGG(DISTINCT m.code) AS codes
 FROM {OUT}.cohort_members_{day}` m
 LEFT JOIN {OUT}.cohort_pushed` p USING (site, user_pseudo_id, code)
 WHERE p.user_pseudo_id IS NULL
+  AND m.last_seen >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL {BACKDATE_HOURS} HOUR)   -- only visitors seen recently (GA4 backdating limit)
+  AND REGEXP_CONTAINS(m.user_pseudo_id, r'^[0-9]+\\.[0-9]+$')                             -- real web client IDs only
 GROUP BY 1, 2{lim}"""
 
 
@@ -113,9 +116,13 @@ SELECT site, user_pseudo_id, code, CURRENT_DATE('Asia/Kolkata') FROM {rows_table
 
 
 # ---------- Measurement Protocol ----------
-def payload(client_id, code_list):
+def payload(client_id, code_list, ts=None):
+    # No session_id and no engagement_time_msec: the event stays outside sessions and engagement.
+    # timestamp_micros = the visitor's own last real visit, so they are counted only on a day they actually came.
     events = [{"name": EVENT, "params": {"cohort": c, "source": "reachiq"}} for c in code_list[:MAX_EVENTS_PER_REQUEST]]
-    return {"client_id": client_id, "events": events}   # no consent / personalisation override: GA4 uses what the site tag collected
+    body = {"client_id": client_id, "events": events}
+    if ts: body["timestamp_micros"] = int(ts)
+    return body   # no consent / personalisation override: GA4 uses what the site tag collected
 
 
 def send(site, body, validate=False):
@@ -134,12 +141,12 @@ def push(limit=None, validate=False):
     if DRY_RUN:
         print(f"── DRY_RUN · joins to send ──\n{sql}\n")
         print("── DRY_RUN · sample Measurement Protocol request ──")
-        print(json.dumps(payload("1234567890.1702400000", ["c01", "c05"]), indent=1))
+        print(json.dumps(payload("1234567890.1702400000", ["c01", "c05"], 1798400000000000), indent=1))
         return
     rows = list(_client().query(sql).result())
     by_site = defaultdict(int); sent = []; errors = 0
     for i, r in enumerate(rows):
-        body = payload(r["user_pseudo_id"], list(r["codes"]))
+        body = payload(r["user_pseudo_id"], list(r["codes"]), r["ts"])
         try:
             res = send(r["site"], body, validate)
             if validate:
