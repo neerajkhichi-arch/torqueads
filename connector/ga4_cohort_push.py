@@ -41,8 +41,8 @@ PROJECT = os.getenv("BQ_PROJECT", "product-dashboard-487908")
 OUT = f"`{PROJECT}.{BQ_OUT_DATASET}"
 EVENT = "reachiq_cohort"
 SITES = {   # web streams; app streams can be added with firebase_app_id + app secret
-    "cardekho":  {"mid": os.getenv("GA4_MID_CARDEKHO", ""),  "secret": os.getenv("GA4_SECRET_CARDEKHO", "")},
-    "bikedekho": {"mid": os.getenv("GA4_MID_BIKEDEKHO", ""), "secret": os.getenv("GA4_SECRET_BIKEDEKHO", "")},
+    "cardekho":  {"mid": os.getenv("GA4_MID_CARDEKHO", "G-ZSZQ04WHM3"),  "secret": os.getenv("GA4_SECRET_CARDEKHO", "")},
+    "bikedekho": {"mid": os.getenv("GA4_MID_BIKEDEKHO", "G-7E99GHYDBR"), "secret": os.getenv("GA4_SECRET_BIKEDEKHO", "")},
 }
 MP_URL = "https://www.google-analytics.com/{dbg}mp/collect?measurement_id={mid}&api_secret={secret}"
 MAX_EVENTS_PER_REQUEST = 25          # Measurement Protocol limit

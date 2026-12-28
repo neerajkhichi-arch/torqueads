@@ -68,7 +68,7 @@ SITE_RULES = {
         "intent": ("template_name_new", {"price": ["pricetab"], "compare": ["compare"], "reviews": ["review"]}),
     },
     "bikedekho": {
-        "property_id": os.getenv("GA4_PROP_BIKEDEKHO", "346078998"),
+        "property_id": os.getenv("GA4_PROP_BIKEDEKHO", "153539185"),   # BikeDekho WEBSITE property (346078998 is the app),
         "host": "www.bikedekho.com",
         "category": {"commuter": ("vehicleSegment", ["commuter"]), "sports": ("vehicleSegment", ["sports"]),
                      "scooter": ("vehicleSegment", ["scooter"]), "cruiser": ("vehicleSegment", ["cruiser"]),
